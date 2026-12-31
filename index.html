@@ -1016,7 +1016,7 @@
         <div class="brand">
           <span class="brand-tag">ruang-irgi.github.io</span>
           <h1><span class="prompt">&gt;</span>Ruang Irgi</h1>
-          <p>Kumpulan alat bantu sederhana, catatan matematika, dan latihan SKD TIU Figural.</p>
+          <p>Kumpulan latihan SKD TIU Figural, alat bantu sederhana, dan catatan matematika.</p>
         </div>
 
         <div class="bg-control">
@@ -1082,270 +1082,22 @@
               type="search"
               id="searchInput"
               class="search-input"
-              placeholder="Cari kalkulator, cayley, figural..."
+              placeholder="Cari figural, kalkulator, cayley..."
               autocomplete="off"
             >
           </div>
           <div class="status-group">
-            <span class="progress-pill" id="progressSummary">Progres: 0/1 selesai</span>
-            <span id="resultCount">Menampilkan 6 dari 6 item</span>
+            <span class="progress-pill" id="progressSummary" hidden>Progres: 0/0 selesai</span>
+            <span id="resultCount">Memuat...</span>
           </div>
         </div>
 
-        <div class="filter-bar" id="filterBar" role="group" aria-label="Filter kategori">
-          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Semua</button>
-          <button type="button" class="filter-btn" data-filter="alat" aria-pressed="false">Alat &amp; Utilitas</button>
-          <button type="button" class="filter-btn" data-filter="matematika" aria-pressed="false">Matematika</button>
-          <button type="button" class="filter-btn" data-filter="skd" aria-pressed="false">SKD TIU Figural</button>
-        </div>
+        <!-- Tombol filter dirender otomatis mengikuti urutan array KATEGORI -->
+        <div class="filter-bar" id="filterBar" role="group" aria-label="Filter kategori"></div>
       </section>
 
-      <!-- Kategori: Alat & Utilitas -->
-      <section class="category-section" data-section="alat">
-        <h2 class="section-title"><span class="slash">//</span> Alat &amp; Utilitas</h2>
-        <div class="card-grid">
-          <article class="card" data-id="calc_irgi" data-title="Kalkulator" data-cat-label="Alat &amp; Utilitas" data-href="https://ruang-irgi.github.io/calc_irgi.html" data-category="alat" data-keywords="kalkulator hitung matematika alat">
-            <a href="https://ruang-irgi.github.io/calc_irgi.html" class="card-link" data-track-open>
-              <div class="card-thumb">
-                <img
-                  src="https://ruang-irgi.github.io/g2.jpg"
-                  alt="Pratinjau Kalkulator"
-                  loading="lazy"
-                  data-fallback-img
-                  onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.removeAttribute('hidden');"
-                >
-                <svg class="thumb-fallback" viewBox="0 0 320 200" aria-hidden="true" hidden>
-                  <rect width="320" height="200" fill="var(--surface-alt)"></rect>
-                  <g transform="translate(106, 20)">
-                    <rect x="0" y="0" width="108" height="160" rx="10" fill="none" stroke="var(--accent)" stroke-width="2.5"></rect>
-                    <rect x="14" y="14" width="80" height="32" rx="4" fill="var(--accent-dim)" stroke="var(--border)" stroke-width="1.5"></rect>
-                    <text x="86" y="36" font-family="monospace" font-size="16" font-weight="700" text-anchor="end" fill="var(--accent)">128</text>
-                    <rect x="14" y="60" width="22" height="22" rx="4" fill="none" stroke="var(--border)" stroke-width="1.8"></rect>
-                    <rect x="43" y="60" width="22" height="22" rx="4" fill="none" stroke="var(--border)" stroke-width="1.8"></rect>
-                    <rect x="72" y="60" width="22" height="22" rx="4" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="1.8"></rect>
-                    <rect x="14" y="90" width="22" height="22" rx="4" fill="none" stroke="var(--border)" stroke-width="1.8"></rect>
-                    <rect x="43" y="90" width="22" height="22" rx="4" fill="none" stroke="var(--border)" stroke-width="1.8"></rect>
-                    <rect x="72" y="90" width="22" height="22" rx="4" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="1.8"></rect>
-                    <rect x="14" y="120" width="51" height="24" rx="4" fill="none" stroke="var(--border)" stroke-width="1.8"></rect>
-                    <rect x="72" y="120" width="22" height="24" rx="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.8"></rect>
-                  </g>
-                </svg>
-              </div>
-              <div class="card-body">
-                <span class="card-meta">Alat &amp; Utilitas</span>
-                <h3 class="card-title">Kalkulator</h3>
-                <p class="card-desc">Alat hitung cepat berbasis web untuk kebutuhan perhitungan sehari-hari.</p>
-              </div>
-            </a>
-            <div class="card-foot">
-              <a href="https://ruang-irgi.github.io/calc_irgi.html" class="card-action" data-track-open>Buka &rarr;</a>
-            </div>
-          </article>
-
-          <article class="card" data-id="quotes_irgi" data-title="Quote Acak" data-cat-label="Alat &amp; Utilitas" data-href="https://ruang-irgi.github.io/quotes_irgi.html" data-category="alat" data-keywords="quote acak kutipan random motivasi">
-            <a href="https://ruang-irgi.github.io/quotes_irgi.html" class="card-link" data-track-open>
-              <div class="card-thumb">
-                <img
-                  src="https://ruang-irgi.github.io/g3.jpg"
-                  alt="Pratinjau Quote Acak"
-                  loading="lazy"
-                  data-fallback-img
-                  onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.removeAttribute('hidden');"
-                >
-                <svg class="thumb-fallback" viewBox="0 0 320 200" aria-hidden="true" hidden>
-                  <rect width="320" height="200" fill="var(--surface-alt)"></rect>
-                  <rect x="52" y="34" width="216" height="132" rx="12" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="2"></rect>
-                  <text x="72" y="88" font-family="Georgia, serif" font-size="64" font-weight="700" fill="var(--accent)">&ldquo;</text>
-                  <line x1="86" y1="104" x2="234" y2="104" stroke="var(--text-primary)" stroke-width="4" stroke-linecap="round" opacity="0.85"></line>
-                  <line x1="86" y1="124" x2="206" y2="124" stroke="var(--text-secondary)" stroke-width="4" stroke-linecap="round" opacity="0.7"></line>
-                  <line x1="86" y1="144" x2="150" y2="144" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"></line>
-                </svg>
-              </div>
-              <div class="card-body">
-                <span class="card-meta">Alat &amp; Utilitas</span>
-                <h3 class="card-title">Quote Acak</h3>
-                <p class="card-desc">Generator kutipan acak yang bisa dibuka kapan saja saat butuh bacaan singkat.</p>
-              </div>
-            </a>
-            <div class="card-foot">
-              <a href="https://ruang-irgi.github.io/quotes_irgi.html" class="card-action" data-track-open>Buka &rarr;</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Kategori: Matematika -->
-      <section class="category-section" data-section="matematika">
-        <h2 class="section-title"><span class="slash">//</span> Matematika</h2>
-        <div class="card-grid">
-          <article class="card" data-id="cayley" data-title="Tabel Cayley" data-cat-label="Matematika" data-href="https://ruang-irgi.github.io/cayley.html" data-category="matematika" data-keywords="tabel cayley aljabar abstrak grup operasi">
-            <a href="https://ruang-irgi.github.io/cayley.html" class="card-link" data-track-open>
-              <div class="card-thumb">
-                <span class="badge badge-done">SELESAI</span>
-                <span class="badge badge-new">BARU</span>
-                <svg viewBox="0 0 320 200" aria-hidden="true">
-                  <rect width="320" height="200" fill="var(--surface-alt)"></rect>
-                  <g transform="translate(80, 20)" font-family="monospace" font-size="16" text-anchor="middle" dominant-baseline="central">
-                    <rect x="0" y="0" width="160" height="160" fill="none" stroke="var(--accent)" stroke-width="2"></rect>
-                    <line x1="40" y1="0" x2="40" y2="160" stroke="var(--border)" stroke-width="1.5"></line>
-                    <line x1="80" y1="0" x2="80" y2="160" stroke="var(--border)" stroke-width="1.5"></line>
-                    <line x1="120" y1="0" x2="120" y2="160" stroke="var(--border)" stroke-width="1.5"></line>
-                    <line x1="0" y1="40" x2="160" y2="40" stroke="var(--border)" stroke-width="1.5"></line>
-                    <line x1="0" y1="80" x2="160" y2="80" stroke="var(--border)" stroke-width="1.5"></line>
-                    <line x1="0" y1="120" x2="160" y2="120" stroke="var(--border)" stroke-width="1.5"></line>
-                    <rect x="0" y="0" width="40" height="40" fill="var(--accent-dim)"></rect>
-                    <text x="20" y="20" fill="var(--accent)" font-weight="700">*</text>
-                    <text x="60" y="20" fill="var(--accent)" font-weight="700">e</text>
-                    <text x="100" y="20" fill="var(--accent)" font-weight="700">a</text>
-                    <text x="140" y="20" fill="var(--accent)" font-weight="700">b</text>
-                    <text x="20" y="60" fill="var(--accent)" font-weight="700">e</text>
-                    <text x="60" y="60" fill="var(--text-primary)">e</text>
-                    <text x="100" y="60" fill="var(--text-primary)">a</text>
-                    <text x="140" y="60" fill="var(--text-primary)">b</text>
-                    <text x="20" y="100" fill="var(--accent)" font-weight="700">a</text>
-                    <text x="60" y="100" fill="var(--text-primary)">a</text>
-                    <text x="100" y="100" fill="var(--text-primary)">b</text>
-                    <text x="140" y="100" fill="var(--text-primary)">e</text>
-                    <text x="20" y="140" fill="var(--accent)" font-weight="700">b</text>
-                    <text x="60" y="140" fill="var(--text-primary)">b</text>
-                    <text x="100" y="140" fill="var(--text-primary)">e</text>
-                    <text x="140" y="140" fill="var(--text-primary)">a</text>
-                  </g>
-                </svg>
-              </div>
-              <div class="card-body">
-                <span class="card-meta">Matematika</span>
-                <h3 class="card-title">Tabel Cayley</h3>
-                <p class="card-desc">Bantu menyusun dan memeriksa tabel operasi biner pada struktur aljabar/grup.</p>
-              </div>
-            </a>
-            <div class="card-foot">
-              <a href="https://ruang-irgi.github.io/cayley.html" class="card-action" data-track-open>Buka &rarr;</a>
-              <button type="button" class="done-btn" data-done-toggle="cayley" aria-pressed="false">
-                <span class="done-icon" aria-hidden="true">[ ]</span>
-                <span class="done-text">Tandai</span>
-              </button>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Kategori: Latihan SKD TIU Figural -->
-      <section class="category-section" data-section="skd">
-        <h2 class="section-title"><span class="slash">//</span> Latihan SKD — TIU Figural</h2>
-        <div class="card-grid">
-          <!--
-            CARA MENGAKTIFKAN KARTU LATIHAN SKD + PROGRES [✓]:
-            1. Hapus class "card-soon" pada <article> dan isi data-href="https://ruang-irgi.github.io/nama_file.html"
-            2. Bungkus .card-thumb dan .card-body dengan <a href="https://ruang-irgi.github.io/nama_file.html" class="card-link" data-track-open>...</a>
-            3. Hapus <span class="badge badge-soon">SEGERA</span> dan tambahkan <span class="badge badge-done">SELESAI</span>
-            4. Pada .card-foot, ganti <span class="card-action">Belum diunggah</span> menjadi
-               <a href="https://ruang-irgi.github.io/nama_file.html" class="card-action" data-track-open>Mulai Latihan &rarr;</a>
-               dan tambahkan tombol:
-               <button type="button" class="done-btn" data-done-toggle="figural_01" aria-pressed="false"><span class="done-icon" aria-hidden="true">[ ]</span><span class="done-text">Tandai</span></button>
-          -->
-          <article class="card card-soon" data-id="figural_01" data-title="Latihan Figural 01" data-cat-label="SKD TIU Figural" data-href="" data-category="skd" data-keywords="skd cpns tiu figural deret rotasi serial latihan 1">
-            <div class="card-thumb">
-              <span class="badge badge-soon">SEGERA</span>
-              <svg viewBox="0 0 320 200" aria-hidden="true">
-                <rect width="320" height="200" fill="var(--surface-alt)"></rect>
-                <g transform="translate(24, 66)">
-                  <rect x="0" y="0" width="56" height="56" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>
-                  <path d="M28 12v28M18 22l10-10 10 10" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
-
-                  <rect x="72" y="0" width="56" height="56" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>
-                  <path d="M84 28h28M102 18l10 10-10 10" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
-
-                  <rect x="144" y="0" width="56" height="56" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>
-                  <path d="M172 16v28M162 34l10 10 10-10" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
-
-                  <rect x="216" y="0" width="56" height="56" rx="6" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"></rect>
-                  <text x="244" y="34" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle" fill="var(--accent)">?</text>
-                </g>
-              </svg>
-            </div>
-            <div class="card-body">
-              <span class="card-meta">SKD TIU Figural</span>
-              <h3 class="card-title">Latihan Figural 01</h3>
-              <p class="card-desc">Slot siap pakai untuk file HTML latihan serial dan pola rotasi gambar.</p>
-            </div>
-            <div class="card-foot">
-              <span class="card-action">Belum diunggah</span>
-            </div>
-          </article>
-
-          <article class="card card-soon" data-id="figural_02" data-title="Latihan Figural 02" data-cat-label="SKD TIU Figural" data-href="" data-category="skd" data-keywords="skd cpns tiu figural analogi perbandingan latihan 2">
-            <div class="card-thumb">
-              <span class="badge badge-soon">SEGERA</span>
-              <svg viewBox="0 0 320 200" aria-hidden="true">
-                <rect width="320" height="200" fill="var(--surface-alt)"></rect>
-                <g transform="translate(28, 66)">
-                  <rect x="0" y="0" width="52" height="52" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>
-                  <circle cx="26" cy="26" r="13" fill="none" stroke="var(--accent)" stroke-width="2.5"></circle>
-
-                  <line x1="60" y1="26" x2="72" y2="26" stroke="var(--text-muted)" stroke-width="2"></line>
-
-                  <rect x="80" y="0" width="52" height="52" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>
-                  <circle cx="106" cy="26" r="13" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"></circle>
-
-                  <text x="148" y="33" font-family="monospace" font-size="20" text-anchor="middle" fill="var(--text-muted)">:</text>
-
-                  <rect x="164" y="0" width="52" height="52" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>
-                  <polygon points="190,12 204,38 176,38" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"></polygon>
-
-                  <rect x="224" y="0" width="44" height="52" rx="6" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"></rect>
-                  <text x="246" y="34" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle" fill="var(--accent)">?</text>
-                </g>
-              </svg>
-            </div>
-            <div class="card-body">
-              <span class="card-meta">SKD TIU Figural</span>
-              <h3 class="card-title">Latihan Figural 02</h3>
-              <p class="card-desc">Slot siap pakai untuk file HTML latihan analogi gambar dan perubahan bentuk.</p>
-            </div>
-            <div class="card-foot">
-              <span class="card-action">Belum diunggah</span>
-            </div>
-          </article>
-
-          <article class="card card-soon" data-id="figural_03" data-title="Latihan Figural 03" data-cat-label="SKD TIU Figural" data-href="" data-category="skd" data-keywords="skd cpns tiu figural matriks ketidaksamaan latihan 3">
-            <div class="card-thumb">
-              <span class="badge badge-soon">SEGERA</span>
-              <svg viewBox="0 0 320 200" aria-hidden="true">
-                <rect width="320" height="200" fill="var(--surface-alt)"></rect>
-                <g transform="translate(88, 28)">
-                  <rect x="0" y="0" width="144" height="144" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>
-                  <line x1="48" y1="0" x2="48" y2="144" stroke="var(--border)" stroke-width="1.5"></line>
-                  <line x1="96" y1="0" x2="96" y2="144" stroke="var(--border)" stroke-width="1.5"></line>
-                  <line x1="0" y1="48" x2="144" y2="48" stroke="var(--border)" stroke-width="1.5"></line>
-                  <line x1="0" y1="96" x2="144" y2="96" stroke="var(--border)" stroke-width="1.5"></line>
-
-                  <circle cx="24" cy="24" r="10" fill="none" stroke="var(--accent)" stroke-width="2"></circle>
-                  <rect x="62" y="14" width="20" height="20" fill="none" stroke="var(--accent)" stroke-width="2"></rect>
-                  <polygon points="120,13 131,34 109,34" fill="none" stroke="var(--accent)" stroke-width="2"></polygon>
-
-                  <rect x="14" y="62" width="20" height="20" fill="none" stroke="var(--accent)" stroke-width="2"></rect>
-                  <polygon points="72,61 83,82 61,82" fill="none" stroke="var(--accent)" stroke-width="2"></polygon>
-                  <circle cx="120" cy="72" r="10" fill="none" stroke="var(--accent)" stroke-width="2"></circle>
-
-                  <polygon points="24,109 35,130 13,130" fill="none" stroke="var(--accent)" stroke-width="2"></polygon>
-                  <circle cx="72" cy="120" r="10" fill="none" stroke="var(--accent)" stroke-width="2"></circle>
-                  <rect x="97" y="97" width="46" height="46" fill="var(--accent-dim)"></rect>
-                  <text x="120" y="128" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle" fill="var(--accent)">?</text>
-                </g>
-              </svg>
-            </div>
-            <div class="card-body">
-              <span class="card-meta">SKD TIU Figural</span>
-              <h3 class="card-title">Latihan Figural 03</h3>
-              <p class="card-desc">Slot siap pakai untuk file HTML latihan matriks atau ketidaksamaan gambar.</p>
-            </div>
-            <div class="card-foot">
-              <span class="card-action">Belum diunggah</span>
-            </div>
-          </article>
-        </div>
-      </section>
+      <!-- Semua seksi & kartu dirender otomatis dari array KATEGORI dan ITEM_LIST -->
+      <div id="contentArea"></div>
 
       <!-- Pesan Kosong Saat Pencarian Tidak Ditemukan -->
       <div class="empty-state" id="emptyState" hidden>
@@ -1367,6 +1119,100 @@
   </footer>
 
   <script>
+    /* =====================================================================
+     * AREA EDIT UTAMA (Cukup ubah bagian ini saja untuk menambah konten!)
+     * ===================================================================== */
+
+    // 1. Urutan kategori tampil & tombol filter mengikuti urutan baris di bawah.
+    //    Saat ini "SKD TIU Figural" sudah berada paling atas.
+    var KATEGORI = [
+      { id: 'skd',        label: 'SKD TIU Figural', judul: 'Latihan SKD — TIU Figural' },
+      { id: 'alat',       label: 'Alat & Utilitas', judul: 'Alat & Utilitas' },
+      { id: 'matematika', label: 'Matematika',      judul: 'Matematika' }
+    ];
+
+    // 2. Daftar semua kartu.
+    //    - Aktifkan slot SKD : isi `href` (contoh: 'https://ruang-irgi.github.io/figural_01.html')
+    //                          lalu ubah `segera: false` (atau hapus baris `segera`).
+    //    - Tambah latihan baru: cukup salin 1 blok { ... }, beri `id` yang unik (mis. 'figural_04').
+    //    - Opsi `ikon`       : 'serial', 'analogi', 'matriks', 'cayley', 'kalkulator', 'quote', 'default'.
+    //    - Opsi `gambar`     : URL gambar thumbnail (opsional; otomatis fallback ke `ikon` jika gagal dimuat).
+    //    - Opsi `baru`       : true untuk menampilkan badge BARU.
+    //    - Opsi `bisaDitandai`: otomatis true untuk kategori 'skd' & 'matematika', false untuk lainnya.
+    var ITEM_LIST = [
+      // --- SKD TIU Figural ---
+      {
+        id: 'figural_01',
+        kategori: 'skd',
+        judul: 'Latihan Figural 01',
+        deskripsi: 'Slot siap pakai untuk file HTML latihan serial dan pola rotasi gambar.',
+        kataKunci: 'skd cpns tiu figural deret rotasi serial latihan 1',
+        href: '',
+        segera: true,
+        ikon: 'serial'
+      },
+      {
+        id: 'figural_02',
+        kategori: 'skd',
+        judul: 'Latihan Figural 02',
+        deskripsi: 'Slot siap pakai untuk file HTML latihan analogi gambar dan perubahan bentuk.',
+        kataKunci: 'skd cpns tiu figural analogi perbandingan latihan 2',
+        href: '',
+        segera: true,
+        ikon: 'analogi'
+      },
+      {
+        id: 'figural_03',
+        kategori: 'skd',
+        judul: 'Latihan Figural 03',
+        deskripsi: 'Slot siap pakai untuk file HTML latihan matriks atau ketidaksamaan gambar.',
+        kataKunci: 'skd cpns tiu figural matriks ketidaksamaan latihan 3',
+        href: '',
+        segera: true,
+        ikon: 'matriks'
+      },
+
+      // --- Alat & Utilitas ---
+      {
+        id: 'calc_irgi',
+        kategori: 'alat',
+        judul: 'Kalkulator',
+        deskripsi: 'Alat hitung cepat berbasis web untuk kebutuhan perhitungan sehari-hari.',
+        kataKunci: 'kalkulator hitung matematika alat',
+        href: 'https://ruang-irgi.github.io/calc_irgi.html',
+        gambar: 'https://ruang-irgi.github.io/g2.jpg',
+        ikon: 'kalkulator',
+        bisaDitandai: false
+      },
+      {
+        id: 'quotes_irgi',
+        kategori: 'alat',
+        judul: 'Quote Acak',
+        deskripsi: 'Generator kutipan acak yang bisa dibuka kapan saja saat butuh bacaan singkat.',
+        kataKunci: 'quote acak kutipan random motivasi',
+        href: 'https://ruang-irgi.github.io/quotes_irgi.html',
+        gambar: 'https://ruang-irgi.github.io/g3.jpg',
+        ikon: 'quote',
+        bisaDitandai: false
+      },
+
+      // --- Matematika ---
+      {
+        id: 'cayley',
+        kategori: 'matematika',
+        judul: 'Tabel Cayley',
+        deskripsi: 'Bantu menyusun dan memeriksa tabel operasi biner pada struktur aljabar/grup.',
+        kataKunci: 'tabel cayley aljabar abstrak grup operasi',
+        href: 'https://ruang-irgi.github.io/cayley.html',
+        baru: true,
+        ikon: 'cayley',
+        bisaDitandai: true
+      }
+    ];
+
+    /* =====================================================================
+     * MESIN HALAMAN (Tidak perlu diubah saat menambah konten biasa)
+     * ===================================================================== */
     (function () {
       var VALID_THEMES = ['cyber-dark', 'cyber-light', 'glass', 'ungu-pink', 'senja'];
       var META_COLORS = {
@@ -1388,6 +1234,129 @@
       };
       var BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
+      var SVG_IKON = {
+        serial:
+          '<svg viewBox="0 0 320 200" aria-hidden="true">' +
+            '<rect width="320" height="200" fill="var(--surface-alt)"></rect>' +
+            '<g transform="translate(24, 66)">' +
+              '<rect x="0" y="0" width="56" height="56" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>' +
+              '<path d="M28 12v28M18 22l10-10 10 10" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>' +
+              '<rect x="72" y="0" width="56" height="56" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>' +
+              '<path d="M84 28h28M102 18l10 10-10 10" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>' +
+              '<rect x="144" y="0" width="56" height="56" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>' +
+              '<path d="M172 16v28M162 34l10 10 10-10" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>' +
+              '<rect x="216" y="0" width="56" height="56" rx="6" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"></rect>' +
+              '<text x="244" y="34" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle" fill="var(--accent)">?</text>' +
+            '</g>' +
+          '</svg>',
+
+        analogi:
+          '<svg viewBox="0 0 320 200" aria-hidden="true">' +
+            '<rect width="320" height="200" fill="var(--surface-alt)"></rect>' +
+            '<g transform="translate(28, 66)">' +
+              '<rect x="0" y="0" width="52" height="52" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>' +
+              '<circle cx="26" cy="26" r="13" fill="none" stroke="var(--accent)" stroke-width="2.5"></circle>' +
+              '<line x1="60" y1="26" x2="72" y2="26" stroke="var(--text-muted)" stroke-width="2"></line>' +
+              '<rect x="80" y="0" width="52" height="52" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>' +
+              '<circle cx="106" cy="26" r="13" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"></circle>' +
+              '<text x="148" y="33" font-family="monospace" font-size="20" text-anchor="middle" fill="var(--text-muted)">:</text>' +
+              '<rect x="164" y="0" width="52" height="52" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>' +
+              '<polygon points="190,12 204,38 176,38" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"></polygon>' +
+              '<rect x="224" y="0" width="44" height="52" rx="6" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"></rect>' +
+              '<text x="246" y="34" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle" fill="var(--accent)">?</text>' +
+            '</g>' +
+          '</svg>',
+
+        matriks:
+          '<svg viewBox="0 0 320 200" aria-hidden="true">' +
+            '<rect width="320" height="200" fill="var(--surface-alt)"></rect>' +
+            '<g transform="translate(88, 28)">' +
+              '<rect x="0" y="0" width="144" height="144" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>' +
+              '<line x1="48" y1="0" x2="48" y2="144" stroke="var(--border)" stroke-width="1.5"></line>' +
+              '<line x1="96" y1="0" x2="96" y2="144" stroke="var(--border)" stroke-width="1.5"></line>' +
+              '<line x1="0" y1="48" x2="144" y2="48" stroke="var(--border)" stroke-width="1.5"></line>' +
+              '<line x1="0" y1="96" x2="144" y2="96" stroke="var(--border)" stroke-width="1.5"></line>' +
+              '<circle cx="24" cy="24" r="10" fill="none" stroke="var(--accent)" stroke-width="2"></circle>' +
+              '<rect x="62" y="14" width="20" height="20" fill="none" stroke="var(--accent)" stroke-width="2"></rect>' +
+              '<polygon points="120,13 131,34 109,34" fill="none" stroke="var(--accent)" stroke-width="2"></polygon>' +
+              '<rect x="14" y="62" width="20" height="20" fill="none" stroke="var(--accent)" stroke-width="2"></rect>' +
+              '<polygon points="72,61 83,82 61,82" fill="none" stroke="var(--accent)" stroke-width="2"></polygon>' +
+              '<circle cx="120" cy="72" r="10" fill="none" stroke="var(--accent)" stroke-width="2"></circle>' +
+              '<polygon points="24,109 35,130 13,130" fill="none" stroke="var(--accent)" stroke-width="2"></polygon>' +
+              '<circle cx="72" cy="120" r="10" fill="none" stroke="var(--accent)" stroke-width="2"></circle>' +
+              '<rect x="97" y="97" width="46" height="46" fill="var(--accent-dim)"></rect>' +
+              '<text x="120" y="128" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle" fill="var(--accent)">?</text>' +
+            '</g>' +
+          '</svg>',
+
+        cayley:
+          '<svg viewBox="0 0 320 200" aria-hidden="true">' +
+            '<rect width="320" height="200" fill="var(--surface-alt)"></rect>' +
+            '<g transform="translate(80, 20)" font-family="monospace" font-size="16" text-anchor="middle" dominant-baseline="central">' +
+              '<rect x="0" y="0" width="160" height="160" fill="none" stroke="var(--accent)" stroke-width="2"></rect>' +
+              '<line x1="40" y1="0" x2="40" y2="160" stroke="var(--border)" stroke-width="1.5"></line>' +
+              '<line x1="80" y1="0" x2="80" y2="160" stroke="var(--border)" stroke-width="1.5"></line>' +
+              '<line x1="120" y1="0" x2="120" y2="160" stroke="var(--border)" stroke-width="1.5"></line>' +
+              '<line x1="0" y1="40" x2="160" y2="40" stroke="var(--border)" stroke-width="1.5"></line>' +
+              '<line x1="0" y1="80" x2="160" y2="80" stroke="var(--border)" stroke-width="1.5"></line>' +
+              '<line x1="0" y1="120" x2="160" y2="120" stroke="var(--border)" stroke-width="1.5"></line>' +
+              '<rect x="0" y="0" width="40" height="40" fill="var(--accent-dim)"></rect>' +
+              '<text x="20" y="20" fill="var(--accent)" font-weight="700">*</text>' +
+              '<text x="60" y="20" fill="var(--accent)" font-weight="700">e</text>' +
+              '<text x="100" y="20" fill="var(--accent)" font-weight="700">a</text>' +
+              '<text x="140" y="20" fill="var(--accent)" font-weight="700">b</text>' +
+              '<text x="20" y="60" fill="var(--accent)" font-weight="700">e</text>' +
+              '<text x="60" y="60" fill="var(--text-primary)">e</text>' +
+              '<text x="100" y="60" fill="var(--text-primary)">a</text>' +
+              '<text x="140" y="60" fill="var(--text-primary)">b</text>' +
+              '<text x="20" y="100" fill="var(--accent)" font-weight="700">a</text>' +
+              '<text x="60" y="100" fill="var(--text-primary)">a</text>' +
+              '<text x="100" y="100" fill="var(--text-primary)">b</text>' +
+              '<text x="140" y="100" fill="var(--text-primary)">e</text>' +
+              '<text x="20" y="140" fill="var(--accent)" font-weight="700">b</text>' +
+              '<text x="60" y="140" fill="var(--text-primary)">b</text>' +
+              '<text x="100" y="140" fill="var(--text-primary)">e</text>' +
+              '<text x="140" y="140" fill="var(--text-primary)">a</text>' +
+            '</g>' +
+          '</svg>',
+
+        kalkulator:
+          '<svg viewBox="0 0 320 200" aria-hidden="true">' +
+            '<rect width="320" height="200" fill="var(--surface-alt)"></rect>' +
+            '<g transform="translate(106, 20)">' +
+              '<rect x="0" y="0" width="108" height="160" rx="10" fill="none" stroke="var(--accent)" stroke-width="2.5"></rect>' +
+              '<rect x="14" y="14" width="80" height="32" rx="4" fill="var(--accent-dim)" stroke="var(--border)" stroke-width="1.5"></rect>' +
+              '<text x="86" y="36" font-family="monospace" font-size="16" font-weight="700" text-anchor="end" fill="var(--accent)">128</text>' +
+              '<rect x="14" y="60" width="22" height="22" rx="4" fill="none" stroke="var(--border)" stroke-width="1.8"></rect>' +
+              '<rect x="43" y="60" width="22" height="22" rx="4" fill="none" stroke="var(--border)" stroke-width="1.8"></rect>' +
+              '<rect x="72" y="60" width="22" height="22" rx="4" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="1.8"></rect>' +
+              '<rect x="14" y="90" width="22" height="22" rx="4" fill="none" stroke="var(--border)" stroke-width="1.8"></rect>' +
+              '<rect x="43" y="90" width="22" height="22" rx="4" fill="none" stroke="var(--border)" stroke-width="1.8"></rect>' +
+              '<rect x="72" y="90" width="22" height="22" rx="4" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="1.8"></rect>' +
+              '<rect x="14" y="120" width="51" height="24" rx="4" fill="none" stroke="var(--border)" stroke-width="1.8"></rect>' +
+              '<rect x="72" y="120" width="22" height="24" rx="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.8"></rect>' +
+            '</g>' +
+          '</svg>',
+
+        quote:
+          '<svg viewBox="0 0 320 200" aria-hidden="true">' +
+            '<rect width="320" height="200" fill="var(--surface-alt)"></rect>' +
+            '<rect x="52" y="34" width="216" height="132" rx="12" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="2"></rect>' +
+            '<text x="72" y="88" font-family="Georgia, serif" font-size="64" font-weight="700" fill="var(--accent)">\u201C</text>' +
+            '<line x1="86" y1="104" x2="234" y2="104" stroke="var(--text-primary)" stroke-width="4" stroke-linecap="round" opacity="0.85"></line>' +
+            '<line x1="86" y1="124" x2="206" y2="124" stroke="var(--text-secondary)" stroke-width="4" stroke-linecap="round" opacity="0.7"></line>' +
+            '<line x1="86" y1="144" x2="150" y2="144" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"></line>' +
+          '</svg>',
+
+        default:
+          '<svg viewBox="0 0 320 200" aria-hidden="true">' +
+            '<rect width="320" height="200" fill="var(--surface-alt)"></rect>' +
+            '<rect x="96" y="36" width="128" height="128" rx="16" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="2.5"></rect>' +
+            '<path d="M132 76l26 24-26 24" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>' +
+            '<line x1="166" y1="124" x2="192" y2="124" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"></line>' +
+          '</svg>'
+      };
+
       var htmlEl = document.documentElement;
       var bodyEl = document.body;
       var metaThemeColor = document.getElementById('metaThemeColor');
@@ -1400,10 +1369,8 @@
       var resumeLink = document.getElementById('resumeLink');
       var clearResumeBtn = document.getElementById('clearResumeBtn');
       var searchInput = document.getElementById('searchInput');
-      var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
-      var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
-      var sections = Array.prototype.slice.call(document.querySelectorAll('.category-section'));
-      var doneButtons = Array.prototype.slice.call(document.querySelectorAll('.done-btn'));
+      var filterBar = document.getElementById('filterBar');
+      var contentArea = document.getElementById('contentArea');
       var progressSummary = document.getElementById('progressSummary');
       var resultCount = document.getElementById('resultCount');
       var emptyState = document.getElementById('emptyState');
@@ -1412,6 +1379,12 @@
 
       var activeFilter = 'all';
       var bgRequestToken = 0;
+      var itemMap = {};
+      var catMap = {};
+      var cards = [];
+      var sections = [];
+      var doneButtons = [];
+      var filterBtns = [];
 
       var systemLightMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
 
@@ -1427,6 +1400,234 @@
         try { localStorage.removeItem(key); } catch (e) {}
       }
 
+      function getItemHref(item) {
+        return typeof item.href === 'string' ? item.href.trim() : '';
+      }
+
+      function isItemSoon(item) {
+        return Boolean(item.segera) || !getItemHref(item);
+      }
+
+      function isItemTrackable(item) {
+        if (typeof item.bisaDitandai === 'boolean') return item.bisaDitandai;
+        return item.kategori === 'skd' || item.kategori === 'matematika';
+      }
+
+      function buildSvgElement(iconKey) {
+        var wrap = document.createElement('div');
+        wrap.innerHTML = SVG_IKON[iconKey] || SVG_IKON.default;
+        return wrap.firstChild;
+      }
+
+      function indexData() {
+        itemMap = {};
+        catMap = {};
+        KATEGORI.forEach(function (cat) {
+          catMap[cat.id] = cat;
+        });
+        ITEM_LIST.forEach(function (item) {
+          if (item && item.id) {
+            itemMap[item.id] = { item: item, cat: catMap[item.kategori] || { id: item.kategori, label: item.kategori, judul: item.kategori } };
+          }
+        });
+      }
+
+      function createBadge(text, className) {
+        var span = document.createElement('span');
+        span.className = 'badge ' + className;
+        span.textContent = text;
+        return span;
+      }
+
+      function buildCard(item, cat) {
+        var href = getItemHref(item);
+        var isSoon = isItemSoon(item);
+        var canTrackDone = !isSoon && isItemTrackable(item);
+        var btnLabel = item.teksTombol || (item.kategori === 'skd' ? 'Mulai Latihan' : 'Buka');
+
+        var article = document.createElement('article');
+        article.className = isSoon ? 'card card-soon' : 'card';
+        article.setAttribute('data-id', item.id);
+        article.setAttribute('data-category', item.kategori);
+        article.setAttribute(
+          'data-search',
+          [item.judul, item.deskripsi, item.kataKunci || '', cat.label, cat.judul].join(' ').toLowerCase()
+        );
+
+        var thumb = document.createElement('div');
+        thumb.className = 'card-thumb';
+
+        if (isSoon) {
+          thumb.appendChild(createBadge('SEGERA', 'badge-soon'));
+        } else {
+          if (canTrackDone) thumb.appendChild(createBadge('SELESAI', 'badge-done'));
+          if (item.baru) thumb.appendChild(createBadge('BARU', 'badge-new'));
+        }
+
+        if (item.gambar) {
+          var img = document.createElement('img');
+          img.alt = 'Pratinjau ' + item.judul;
+          img.loading = 'lazy';
+          img.setAttribute('data-fallback-img', '');
+
+          var fallbackSvg = buildSvgElement(item.ikon);
+          fallbackSvg.classList.add('thumb-fallback');
+          fallbackSvg.setAttribute('hidden', '');
+
+          img.addEventListener('error', function () {
+            img.hidden = true;
+            fallbackSvg.removeAttribute('hidden');
+          });
+          img.src = item.gambar;
+
+          thumb.appendChild(img);
+          thumb.appendChild(fallbackSvg);
+        } else {
+          thumb.appendChild(buildSvgElement(item.ikon));
+        }
+
+        var body = document.createElement('div');
+        body.className = 'card-body';
+
+        var meta = document.createElement('span');
+        meta.className = 'card-meta';
+        meta.textContent = item.labelMeta || cat.label;
+
+        var title = document.createElement('h3');
+        title.className = 'card-title';
+        title.textContent = item.judul;
+
+        var desc = document.createElement('p');
+        desc.className = 'card-desc';
+        desc.textContent = item.deskripsi || '';
+
+        body.appendChild(meta);
+        body.appendChild(title);
+        body.appendChild(desc);
+
+        var foot = document.createElement('div');
+        foot.className = 'card-foot';
+
+        if (isSoon) {
+          article.appendChild(thumb);
+          article.appendChild(body);
+
+          var soonAction = document.createElement('span');
+          soonAction.className = 'card-action';
+          soonAction.textContent = 'Belum diunggah';
+          foot.appendChild(soonAction);
+        } else {
+          var link = document.createElement('a');
+          link.className = 'card-link';
+          link.href = href;
+          link.setAttribute('data-track-open', '');
+          link.appendChild(thumb);
+          link.appendChild(body);
+          article.appendChild(link);
+
+          var actionLink = document.createElement('a');
+          actionLink.className = 'card-action';
+          actionLink.href = href;
+          actionLink.setAttribute('data-track-open', '');
+          actionLink.textContent = btnLabel + ' \u2192';
+          foot.appendChild(actionLink);
+
+          if (canTrackDone) {
+            var doneBtn = document.createElement('button');
+            doneBtn.type = 'button';
+            doneBtn.className = 'done-btn';
+            doneBtn.setAttribute('data-done-toggle', item.id);
+            doneBtn.setAttribute('aria-pressed', 'false');
+
+            var doneIcon = document.createElement('span');
+            doneIcon.className = 'done-icon';
+            doneIcon.setAttribute('aria-hidden', 'true');
+            doneIcon.textContent = '[ ]';
+
+            var doneText = document.createElement('span');
+            doneText.className = 'done-text';
+            doneText.textContent = 'Tandai';
+
+            doneBtn.appendChild(doneIcon);
+            doneBtn.appendChild(doneText);
+            foot.appendChild(doneBtn);
+          }
+        }
+
+        article.appendChild(foot);
+        return article;
+      }
+
+      function renderFilterBar() {
+        filterBar.innerHTML = '';
+
+        var allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'filter-btn active';
+        allBtn.setAttribute('data-filter', 'all');
+        allBtn.setAttribute('aria-pressed', 'true');
+        allBtn.textContent = 'Semua';
+        filterBar.appendChild(allBtn);
+
+        KATEGORI.forEach(function (cat) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-btn';
+          btn.setAttribute('data-filter', cat.id);
+          btn.setAttribute('aria-pressed', 'false');
+          btn.textContent = cat.label;
+          filterBar.appendChild(btn);
+        });
+
+        filterBtns = Array.prototype.slice.call(filterBar.querySelectorAll('.filter-btn'));
+      }
+
+      function renderContent() {
+        contentArea.innerHTML = '';
+
+        KATEGORI.forEach(function (cat) {
+          var items = ITEM_LIST.filter(function (item) { return item.kategori === cat.id; });
+          if (items.length === 0) return;
+
+          var section = document.createElement('section');
+          section.className = 'category-section';
+          section.setAttribute('data-section', cat.id);
+
+          var heading = document.createElement('h2');
+          heading.className = 'section-title';
+          var slash = document.createElement('span');
+          slash.className = 'slash';
+          slash.textContent = '//';
+          heading.appendChild(slash);
+          heading.appendChild(document.createTextNode(' ' + cat.judul));
+
+          var grid = document.createElement('div');
+          grid.className = 'card-grid';
+          items.forEach(function (item) {
+            grid.appendChild(buildCard(item, cat));
+          });
+
+          section.appendChild(heading);
+          section.appendChild(grid);
+          contentArea.appendChild(section);
+        });
+
+        cards = Array.prototype.slice.call(contentArea.querySelectorAll('.card'));
+        sections = Array.prototype.slice.call(contentArea.querySelectorAll('.category-section'));
+        doneButtons = Array.prototype.slice.call(contentArea.querySelectorAll('.done-btn'));
+      }
+
+      function verifyImages() {
+        var imgs = contentArea.querySelectorAll('img[data-fallback-img]');
+        Array.prototype.forEach.call(imgs, function (img) {
+          if (img.complete && img.naturalWidth === 0) {
+            img.hidden = true;
+            if (img.nextElementSibling) img.nextElementSibling.removeAttribute('hidden');
+          }
+        });
+      }
+
+      /* Tema */
       function getSavedTheme() {
         var raw = safeGet(KEYS.theme);
         if (raw === 'dark') return 'cyber-dark';
@@ -1467,6 +1668,7 @@
         updateThemeChips(chipState);
       }
 
+      /* Background */
       function applyBg(bgVal) {
         var valid = (bgVal === '1' || bgVal === '2') ? bgVal : 'polos';
         var token = ++bgRequestToken;
@@ -1490,18 +1692,7 @@
         testImg.src = BG_URLS[valid];
       }
 
-      /* Fallback thumbnail apabila gambar gagal dimuat sebelum JS selesai dieksekusi */
-      function verifyImages() {
-        var imgs = document.querySelectorAll('img[data-fallback-img]');
-        Array.prototype.forEach.call(imgs, function (img) {
-          if (img.complete && img.naturalWidth === 0) {
-            img.hidden = true;
-            if (img.nextElementSibling) img.nextElementSibling.removeAttribute('hidden');
-          }
-        });
-      }
-
-      /* Progres [✓] di localStorage */
+      /* Progres [✓] */
       function loadDoneSet() {
         try {
           var parsed = JSON.parse(safeGet(KEYS.done) || '[]');
@@ -1528,7 +1719,7 @@
 
           btn.classList.toggle('is-done', isDone);
           btn.setAttribute('aria-pressed', String(isDone));
-          if (iconEl) iconEl.textContent = isDone ? '[✓]' : '[ ]';
+          if (iconEl) iconEl.textContent = isDone ? '[\u2713]' : '[ ]';
           if (textEl) textEl.textContent = isDone ? 'Selesai' : 'Tandai';
           if (cardEl) cardEl.classList.toggle('is-done', isDone);
           if (isDone) doneCount++;
@@ -1542,7 +1733,7 @@
         }
       }
 
-      /* Riwayat Terakhir Dibuka di localStorage */
+      /* Terakhir Dibuka */
       function formatTime(ts) {
         if (!ts || isNaN(ts)) return '';
         var d = new Date(ts);
@@ -1564,13 +1755,6 @@
         return d.getDate() + ' ' + BULAN[d.getMonth()] + ' ' + d.getFullYear() + ', ' + jam;
       }
 
-      function findCardById(id) {
-        for (var i = 0; i < cards.length; i++) {
-          if (cards[i].getAttribute('data-id') === id) return cards[i];
-        }
-        return null;
-      }
-
       function saveLastOpened(id) {
         if (!id) return;
         safeSet(KEYS.lastOpened, JSON.stringify({ id: id, ts: Date.now() }));
@@ -1589,34 +1773,40 @@
           return;
         }
 
-        var card = findCardById(data.id);
-        var href = card ? card.getAttribute('data-href') : '';
-        if (!card || !href) {
+        var entry = itemMap[data.id];
+        if (!entry || isItemSoon(entry.item)) {
           resumeBar.hidden = true;
           return;
         }
 
-        resumeTitle.textContent = card.getAttribute('data-title') || data.id;
-        var catLabel = card.getAttribute('data-cat-label') || '';
+        resumeTitle.textContent = entry.item.judul;
         var timeText = formatTime(data.ts);
-        resumeMeta.textContent = timeText ? (catLabel + ' • ' + timeText) : catLabel;
-        resumeLink.setAttribute('href', href);
-        resumeLink.setAttribute('data-resume-id', data.id);
+        resumeMeta.textContent = timeText ? (entry.cat.label + ' \u2022 ' + timeText) : entry.cat.label;
+        resumeLink.setAttribute('href', getItemHref(entry.item));
+        resumeLink.setAttribute('data-resume-id', entry.item.id);
         resumeBar.hidden = false;
       }
 
       /* Pencarian & Filter */
+      function setActiveFilter(filterId) {
+        activeFilter = filterId || 'all';
+        filterBtns.forEach(function (b) {
+          var isActive = b.getAttribute('data-filter') === activeFilter;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-pressed', String(isActive));
+        });
+        applyFilters();
+      }
+
       function applyFilters() {
         var query = searchInput.value.trim().toLowerCase();
         var totalVisible = 0;
 
         cards.forEach(function (card) {
           var category = card.getAttribute('data-category') || '';
-          var keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
-          var text = (card.textContent || '').toLowerCase();
-
+          var searchBlob = card.getAttribute('data-search') || '';
           var matchCategory = (activeFilter === 'all') || (category === activeFilter);
-          var matchQuery = !query || text.indexOf(query) !== -1 || keywords.indexOf(query) !== -1;
+          var matchQuery = !query || searchBlob.indexOf(query) !== -1;
           var visible = matchCategory && matchQuery;
 
           card.hidden = !visible;
@@ -1632,16 +1822,19 @@
         emptyState.hidden = (totalVisible !== 0);
       }
 
-      /* Inisialisasi awal (tidak menyimpan tema ke localStorage sebelum pengguna memilih) */
+      /* Inisialisasi */
+      indexData();
+      renderFilterBar();
+      renderContent();
+      verifyImages();
+
       var savedTheme = getSavedTheme();
       applyTheme(savedTheme || 'auto', false);
       applyBg(safeGet(KEYS.bg) || 'polos');
-      verifyImages();
       renderProgress();
       renderResumeBar();
       applyFilters();
 
-      /* Ikuti perubahan tema perangkat hanya jika pengguna masih mode Auto */
       if (systemLightMq) {
         var handleSystemChange = function () {
           if (!getSavedTheme()) applyTheme('auto', false);
@@ -1653,16 +1846,20 @@
         }
       }
 
-      /* Event Listener */
       themeChips.forEach(function (chip) {
         chip.addEventListener('click', function () {
-          var choice = chip.getAttribute('data-theme-choice');
-          applyTheme(choice, true);
+          applyTheme(chip.getAttribute('data-theme-choice'), true);
         });
       });
 
       bgSelect.addEventListener('change', function () {
         applyBg(bgSelect.value);
+      });
+
+      filterBar.addEventListener('click', function (e) {
+        var btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        setActiveFilter(btn.getAttribute('data-filter'));
       });
 
       mainEl.addEventListener('click', function (e) {
@@ -1708,27 +1905,9 @@
         }
       });
 
-      filterBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          activeFilter = btn.getAttribute('data-filter') || 'all';
-          filterBtns.forEach(function (b) {
-            var isActive = (b === btn);
-            b.classList.toggle('active', isActive);
-            b.setAttribute('aria-pressed', String(isActive));
-          });
-          applyFilters();
-        });
-      });
-
       resetFilterBtn.addEventListener('click', function () {
         searchInput.value = '';
-        activeFilter = 'all';
-        filterBtns.forEach(function (b) {
-          var isAll = b.getAttribute('data-filter') === 'all';
-          b.classList.toggle('active', isAll);
-          b.setAttribute('aria-pressed', String(isAll));
-        });
-        applyFilters();
+        setActiveFilter('all');
         searchInput.focus();
       });
     })();
