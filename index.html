@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="cyber-dark">
+<html lang="id" data-theme="senja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,14 +21,14 @@
         'ungu-pink': '#14091f',
         'senja': '#0e0a08'
       };
-      var saved = 'senja';
+      var saved = 'null';
       try { saved = localStorage.getItem('ruang_irgi_theme'); } catch (e) {}
       if (saved === 'dark') saved = 'cyber-dark';
       if (saved === 'light') saved = 'cyber-light';
 
       var theme = VALID.indexOf(saved) !== -1
         ? saved
-        : ((window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'cyber-light' : 'cyber-dark');
+        : senja;
 
       document.documentElement.setAttribute('data-theme', theme);
       var meta = document.getElementById('metaThemeColor');
@@ -1006,7 +1006,7 @@
     }
   </style>
 </head>
-<body data-bg="polos">
+<body data-bg="2">
   <div class="bg-layer" aria-hidden="true"></div>
   <div class="bg-overlay" aria-hidden="true"></div>
 
@@ -1831,8 +1831,8 @@
       verifyImages();
 
       var savedTheme = getSavedTheme();
-      applyTheme(savedTheme || 'auto', false);
-      applyBg(safeGet(KEYS.bg) || 'polos');
+      applyTheme(savedTheme || 'senja', false);
+      applyBg(safeGet(KEYS.bg) || '2');
       renderProgress();
       renderResumeBar();
       applyFilters();
