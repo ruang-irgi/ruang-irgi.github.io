@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Latihan TIU Figural CPNS 2026 — Generator v2 Offline</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --bg-elev: #111827;
+    --card: #162032;
+    --card-2: #1e293b;
+    --border: #2a3a54;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #6366f1;
+    --ok: #10b981;
+    --ok-bg: rgba(16, 185, 129, 0.14);
+    --bad: #ef4444;
+    --bad-bg: rgba(239, 68, 68, 0.14);
+    --warn: #f59e0b;
+    --warn-bg: rgba(245, 158, 11, 0.14);
+    --svg-bg: #f8fafc;
+    --svg-border: #cbd5e1;
+    --radius: 14px;
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: radial-gradient(circle at top right, #172554 0%, var(--bg) 48%, #070b14 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .app-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 14px 48px;
+  }
+  /* Header & Switcher */
+  .top-header {
+    background: linear-gradient(135deg, rgba(22,32,50,0.96), rgba(15,23,42,0.96));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .header-row-1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 11px;
+  }
+  .brand-badge {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; font-weight: 800; color: #fff;
+    font-size: 15px; flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(56,189,248,0.35);
+  }
+  .brand h1 {
+    margin: 0; font-size: 17px; letter-spacing: -0.01em; line-height: 1.2;
+  }
+  .brand p {
+    margin: 2px 0 0; font-size: 12px; color: var(--muted);
+  }
+  .mode-switcher {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    background: rgba(11,17,32,0.8);
+    padding: 4px; border-radius: 12px; border: 1px solid var(--border);
+    margin-top: 12px;
+  }
+  .mode-btn {
+    flex: 1 1 140px;
+    border: none; background: transparent; color: var(--muted);
+    padding: 9px 12px; border-radius: 9px; font-weight: 700; font-size: 13px;
+    cursor: pointer; transition: all .18s ease;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .mode-btn:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+  .mode-btn.active {
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    color: #fff; box-shadow: 0 4px 12px rgba(56,189,248,0.28);
+  }
+  .packet-bar {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 10px; padding-top: 10px;
+    border-top: 1px solid rgba(42,58,84,0.65);
+    align-items: center;
+  }
+  .packet-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-right: 4px; }
+  .pkt-btn {
+    border: 1px solid var(--border); background: var(--bg-elev);
+    color: var(--text); padding: 6px 10px; border-radius: 9px;
+    font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s;
+  }
+  .pkt-btn:hover { border-color: var(--accent); }
+  .pkt-btn.active {
+    background: rgba(56,189,248,0.18); border-color: var(--accent); color: #7dd3fc;
+  }
+  .pkt-tier { font-size: 10px; opacity: 0.8; font-weight: 600; margin-left: 3px; }
+
+  /* Unlimited Toolbar */
+  .ul-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .ul-row {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  }
+  .ul-row + .ul-row { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(42,58,84,0.6); }
+  .seg-group {
+    display: inline-flex; flex-wrap: wrap; gap: 4px;
+    background: var(--bg-elev); padding: 4px; border-radius: 11px; border: 1px solid var(--border);
+  }
+  .seg-btn {
+    border: none; background: transparent; color: var(--muted);
+    padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all .15s;
+  }
+  .seg-btn:hover { color: var(--text); }
+  .seg-btn.active { background: var(--accent-2); color: #fff; }
+  .seg-btn.tier-std.active { background: #0284c7; }
+  .seg-btn.tier-hots.active { background: #d97706; }
+  .seg-btn.tier-gm.active { background: #be123c; }
+  .seg-btn.tier-adp.active { background: linear-gradient(135deg,#10b981,#0284c7); }
+
+  .topic-chips {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .chip {
+    border: 1px solid var(--border); background: var(--bg-elev); color: var(--muted);
+    padding: 6px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+    cursor: pointer; transition: all .15s;
+  }
+  .chip:hover { color: var(--text); border-color: #475569; }
+  .chip.active { background: rgba(56,189,248,0.18); border-color: var(--accent); color: #bae6fd; }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  .metric-box {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 8px 10px;
+  }
+  .metric-k { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+  .metric-v { font-size: 15px; font-weight: 800; margin-top: 2px; color: #f1f5f9; }
+  .metric-v.ok { color: #34d399; }
+  .metric-v.warn { color: #fbbf24; }
+  .metric-v.acc { color: #38bdf8; }
+
+  .adaptive-bar {
+    display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted);
+    background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.28);
+    padding: 6px 10px; border-radius: 10px;
+  }
+  .prog-track { width: 72px; height: 7px; border-radius: 99px; background: #0f172a; overflow: hidden; border: 1px solid var(--border); }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, #10b981, #38bdf8); transition: width .25s ease; }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+    padding: 8px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; transition: all .15s; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { border-color: var(--accent); background: #24344d; }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    border-color: transparent; color: #fff;
+    box-shadow: 0 4px 12px rgba(56,189,248,0.25);
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-danger {
+    background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.4); color: #fca5a5;
+  }
+  .btn-danger:hover { background: rgba(239,68,68,0.24); }
+  .btn-sm { padding: 5px 10px; font-size: 11.5px; border-radius: 8px; }
+
+  /* Main Card */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 12px;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--bg-elev); color: var(--muted);
+  }
+  .badge-num { color: #e2e8f0; border-color: #3b82f6; background: rgba(59,130,246,0.15); }
+  .badge-std { color: #7dd3fc; border-color: #0284c7; background: rgba(2,132,199,0.16); }
+  .badge-hots { color: #fcd34d; border-color: #d97706; background: rgba(217,119,6,0.16); }
+  .badge-gm { color: #fda4af; border-color: #be123c; background: rgba(190,18,60,0.18); }
+  .badge-topic { color: #c4b5fd; border-color: #6d28d9; background: rgba(109,40,217,0.15); }
+  .timer-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px; font-weight: 800; padding: 5px 11px; border-radius: 10px;
+    background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); color: #fcd34d;
+  }
+  .timer-pill.danger { background: var(--bad-bg); border-color: var(--bad); color: #fca5a5; }
+
+  .q-prompt {
+    font-size: 15.5px; line-height: 1.5; font-weight: 600; color: #f1f5f9;
+    margin: 0 0 12px;
+  }
+  .stimulus-box {
+    background: var(--svg-bg);
+    border: 2px solid var(--svg-border);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex; align-items: center; justify-content: center;
+    overflow-x: auto;
+    margin-bottom: 14px;
+    min-height: 120px;
+  }
+  .stimulus-box svg { max-width: 100%; height: auto; display: block; }
+
+  .hint-box {
+    background: rgba(245,158,11,0.1);
+    border: 1px solid rgba(245,158,11,0.35);
+    color: #fde68a;
+    border-radius: 11px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-bottom: 12px;
+    display: none;
+  }
+  .hint-box.show { display: block; }
+
+  /* Options */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 780px) {
+    .options-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .options-grid .opt-btn:last-child { grid-column: span 2; }
+  }
+  .opt-btn {
+    background: var(--bg-elev);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 8px;
+    cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    transition: all .15s ease;
+    position: relative;
+    color: var(--text);
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+  .opt-btn.selected { border-color: var(--accent); background: rgba(56,189,248,0.12); }
+  .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); }
+  .opt-btn.wrong { border-color: var(--bad); background: var(--bad-bg); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-key {
+    font-size: 12px; font-weight: 800; color: var(--muted);
+    display: flex; align-items: center; justify-content: space-between; width: 100%;
+    padding: 0 2px;
+  }
+  .opt-svg-wrap {
+    width: 100%;
+    background: var(--svg-bg);
+    border-radius: 10px;
+    padding: 6px;
+    display: grid; place-items: center;
+    border: 1px solid var(--svg-border);
+    aspect-ratio: 1 / 1;
+    max-height: 150px;
+  }
+  .opt-svg-wrap svg { width: 100%; height: 100%; max-width: 128px; max-height: 128px; }
+
+  .action-row {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  .action-left, .action-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  /* Packet Nav Dots */
+  .nav-dots {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;
+    padding-top: 12px; border-top: 1px solid rgba(42,58,84,0.65);
+  }
+  .dot-btn {
+    width: 32px; height: 32px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--bg-elev);
+    color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .dot-btn.current { border-color: var(--accent); color: #fff; background: rgba(56,189,248,0.22); }
+  .dot-btn.answered { border-color: #6366f1; color: #c7d2fe; background: rgba(99,102,241,0.2); }
+  .dot-btn.ok { border-color: var(--ok); color: #6ee7b7; background: var(--ok-bg); }
+  .dot-btn.bad { border-color: var(--bad); color: #fca5a5; background: var(--bad-bg); }
+
+  /* Explanation & Interactive Widget */
+  .explain-panel {
+    margin-top: 14px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    display: none;
+  }
+  .explain-panel.show { display: block; animation: fadeIn .2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .explain-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .explain-status { font-weight: 800; font-size: 14.5px; }
+  .explain-status.ok { color: #34d399; }
+  .explain-status.bad { color: #f87171; }
+  .explain-text { font-size: 13.5px; line-height: 1.55; color: #cbd5e1; margin: 0 0 10px; }
+
+  .widget-box {
+    background: #0f172a;
+    border: 1px solid #2b3c58;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 10px;
+  }
+  .widget-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px;
+  }
+  .widget-title { font-size: 12.5px; font-weight: 800; color: #7dd3fc; letter-spacing: 0.02em; }
+  .widget-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .widget-stage {
+    background: var(--svg-bg);
+    border: 1px solid var(--svg-border);
+    border-radius: 11px;
+    padding: 10px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+    color: #0f172a;
+  }
+  .widget-note {
+    font-size: 12px; color: #94a3b8; margin-top: 8px; text-align: center;
+  }
+  .frame-card {
+    border: 2px solid #cbd5e1; border-radius: 10px; padding: 6px; background: #fff;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    transition: all .2s;
+  }
+  .frame-card.active {
+    border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,0.28); transform: scale(1.04);
+  }
+  .frame-label { font-size: 11px; font-weight: 800; color: #334155; }
+  .frame-delta { font-size: 10px; color: #0284c7; font-weight: 700; text-align: center; max-width: 100px; }
+
+  .cube-viewer-wrap {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px;
+  }
+  .cube-canvas-box {
+    background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px;
+    padding: 6px; cursor: grab; touch-action: none; user-select: none;
+  }
+  .cube-canvas-box:active { cursor: grabbing; }
+
+  /* Summary Modal / Card */
+  .summary-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 20px; text-align: center; margin-top: 12px;
+  }
+  .summary-score { font-size: 42px; font-weight: 900; color: var(--accent); margin: 6px 0; }
+
+  /* Toast & Custom Modal */
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #0f172a; border: 1px solid var(--accent); color: #e2e8f0;
+    padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); opacity: 0; pointer-events: none;
+    transition: all .22s ease; z-index: 9999; max-width: 92vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(2,6,23,0.75);
+    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10000;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; max-width: 400px; width: 100%; box-shadow: var(--shadow);
+  }
+  .modal-box h3 { margin: 0 0 8px; font-size: 16px; }
+  .modal-box p { margin: 0 0 14px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+  .error-banner {
+    background: var(--bad-bg); border: 1px solid var(--bad); color: #fecaca;
+    padding: 10px 12px; border-radius: 12px; font-size: 12.5px; margin-bottom: 12px; display: none;
+  }
+  .error-banner.show { display: block; }
+  .kbd-hint { font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .kbd {
+    display: inline-block; padding: 1px 5px; border-radius: 5px;
+    background: var(--bg-elev); border: 1px solid var(--border); font-family: monospace; font-size: 10.5px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Global SVG Definitions (No display:none so patterns always render cleanly) -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true">
+  <defs>
+    <pattern id="hatch-blue" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#2563eb" stroke-width="2" />
+    </pattern>
+    <pattern id="hatch-dark" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0f172a" stroke-width="2" />
+    </pattern>
+    <pattern id="hatch-red" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#dc2626" stroke-width="2" />
+    </pattern>
+  </defs>
+</svg>
+
+<div class="app-shell">
+  <div id="errorBanner" class="error-banner"></div>
+
+  <!-- Header -->
+  <header class="top-header">
+    <div class="header-row-1">
+      <div class="brand">
+        <div class="brand-badge">TIU</div>
+        <div>
+          <h1>Latihan Figural CPNS 2026</h1>
+          <p>Generator v2 Offline • SO(3) Eksak • D4 Non-Komutatif • Lipatan Kertas • 10 Paket CAT</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button class="btn btn-sm" id="btnToggleTopicTag" title="Sembunyikan label subtopik seperti CAT asli">
+          👁 Tag Subtopik: <span id="lblTopicTag">Tampil</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Separate row for Mode Switcher -->
+    <nav class="mode-switcher" aria-label="Pilih Mode">
+      <button class="mode-btn" id="tabPractice" data-mode="practice">📘 Mode Latihan (P1–P10)</button>
+      <button class="mode-btn" id="tabCat" data-mode="cat">⏱️ Simulasi CAT (Berwaktu)</button>
+      <button class="mode-btn active" id="tabUnlimited" data-mode="unlimited">♾️ Mode Tanpa Batas (v2)</button>
+    </nav>
+
+    <!-- Separate row for Packet Bar -->
+    <div class="packet-bar" id="packetBar" style="display:none;">
+      <span class="packet-label">Pilih Paket:</span>
+      <div id="packetButtons" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+    </div>
+  </header>
+
+  <!-- Unlimited Mode Control & Metrics Panel -->
+  <section class="ul-panel" id="unlimitedPanel">
+    <div class="ul-row">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <span style="font-size:12px;font-weight:700;color:var(--muted);">Tier Kesulitan:</span>
+        <div class="seg-group" id="tierSelector">
+          <button class="seg-btn tier-std" data-tier="std">Standar</button>
+          <button class="seg-btn tier-hots" data-tier="hots">HOTS</button>
+          <button class="seg-btn tier-gm" data-tier="gm">Grandmaster</button>
+          <button class="seg-btn tier-adp" data-tier="adaptive">Adaptif</button>
+        </div>
+        <div class="adaptive-bar" id="adaptiveIndicator" style="display:none;">
+          <span>Level: <strong id="adpLevelName" style="color:#34d399;">Standar</strong></span>
+          <div class="prog-track" title="Streak naik tier (3 benar beruntun)"><div class="prog-fill" id="adpProgFill" style="width:0%"></div></div>
+          <span id="adpProgText">0/3</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button class="btn btn-sm" id="btnResetSession">🔄 Reset Sesi</button>
+        <button class="btn btn-sm btn-danger" id="btnResetRecords">🗑️ Reset Rekor & Riwayat</button>
+      </div>
+    </div>
+
+    <div class="ul-row" style="flex-direction:column;align-items:flex-start;gap:6px;">
+      <span style="font-size:12px;font-weight:700;color:var(--muted);">Filter Topik (10 Generator Prosedural):</span>
+      <div class="topic-chips" id="topicChips"></div>
+    </div>
+
+    <div class="ul-row">
+      <div class="metrics-grid">
+        <div class="metric-box"><div class="metric-k">Skor Sesi</div><div class="metric-v acc" id="mSessionScore">0 / 0</div></div>
+        <div class="metric-box"><div class="metric-k">Akurasi</div><div class="metric-v" id="mAccuracy">0%</div></div>
+        <div class="metric-box"><div class="metric-k">Streak / Rekor</div><div class="metric-v ok" id="mStreak">0 / 0</div></div>
+        <div class="metric-box"><div class="metric-k">Total Kumulatif</div><div class="metric-v" id="mTotal">0 / 0</div></div>
+        <div class="metric-box"><div class="metric-k">High Score Sesi</div><div class="metric-v warn" id="mHighScore">0</div></div>
+        <div class="metric-box"><div class="metric-k">Anti-Duplikat</div><div class="metric-v" id="mUnique">0 / 200 unik</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Question Card -->
+  <main class="q-card" id="questionCard">
+    <div class="q-meta">
+      <div class="badges" id="qBadges"></div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="timer-pill" id="catTimer" style="display:none;">10:00</span>
+      </div>
+    </div>
+
+    <p class="q-prompt" id="qPrompt">Memuat soal...</p>
+
+    <div class="hint-box" id="hintBox"></div>
+
+    <div class="stimulus-box" id="stimulusBox"></div>
+
+    <div class="options-grid" id="optionsGrid"></div>
+
+    <div class="action-row">
+      <div class="action-left">
+        <button class="btn" id="btnHint">💡 Petunjuk (H)</button>
+        <button class="btn" id="btnPrev" style="display:none;">◀ Sebelumnya</button>
+      </div>
+      <div class="action-right">
+        <button class="btn btn-primary" id="btnNext">Soal Berikutnya ➜</button>
+        <button class="btn btn-primary" id="btnFinishCat" style="display:none;background:linear-gradient(135deg,#10b981,#059669);">✔ Selesai & Nilai</button>
+      </div>
+    </div>
+
+    <div class="kbd-hint">
+      Pintasan: <span class="kbd">A</span>–<span class="kbd">E</span> atau <span class="kbd">1</span>–<span class="kbd">5</span> pilih jawaban • <span class="kbd">H</span> petunjuk • <span class="kbd">Enter</span>/<span class="kbd">→</span>/<span class="kbd">Space</span> lanjut.
+    </div>
+
+    <!-- Packet Dots -->
+    <div class="nav-dots" id="navDots" style="display:none;"></div>
+
+    <!-- Explanation & Interactive Visual Widget -->
+    <div class="explain-panel" id="explainPanel">
+      <div class="explain-head">
+        <span class="explain-status" id="explainStatus"></span>
+        <span class="badge" id="explainKey"></span>
+      </div>
+      <p class="explain-text" id="explainText"></p>
+      <div id="interactiveWidgetRoot"></div>
+    </div>
+  </main>
+
+  <!-- Summary View for CAT / Practice end -->
+  <section class="summary-card" id="summaryCard" style="display:none;">
+    <h2 id="summaryTitle" style="margin:0;">Hasil Paket</h2>
+    <div class="summary-score" id="summaryScore">0 / 10</div>
+    <p id="summarySub" style="color:var(--muted);margin:0 0 14px;"></p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary" id="btnReviewPacket">🔍 Lihat Pembahasan</button>
+      <button class="btn" id="btnRetryPacket">🔄 Ulangi Paket</button>
+    </div>
+  </section>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Custom Confirm Modal -->
+<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <h3 id="modalTitle">Konfirmasi</h3>
+    <p id="modalDesc">Apakah Anda yakin?</p>
+    <div class="modal-actions">
+      <button class="btn btn-sm" id="modalCancel">Batal</button>
+      <button class="btn btn-sm btn-danger" id="modalConfirm">Ya, Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* =====================================================================
+     0. ERROR GUARD & SAFE UTILS (ANTI-TDZ)
+     ===================================================================== */
+  const errorBanner = document.getElementById('errorBanner');
+  function showError(msg){
+    if(errorBanner){
+      errorBanner.textContent = 'Terjadi kendala render: ' + msg;
+      errorBanner.classList.add('show');
+    }
+  }
+  window.onerror = function(msg){
+    showError(String(msg));
+    return false;
+  };
+
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    if(!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(()=> t.classList.remove('show'), 2600);
+  }
+
+  let modalCb = null;
+  function openConfirm(title, desc, onConfirm){
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalDesc').textContent = desc;
+    modalCb = onConfirm;
+    document.getElementById('confirmModal').classList.add('show');
+  }
+  function closeConfirm(){
+    document.getElementById('confirmModal').classList.remove('show');
+    modalCb = null;
+  }
+
+  /* =====================================================================
+     1. PRNG DETERMINISTIK (mulberry32) & RNG HELPERS
+     ===================================================================== */
+  function mulberry32(a){
+    return function(){
+      let t = a += 0x6D2B79F5;
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  let _rng = () => Math.random();
+  function rand(){ return _rng(); }
+  function randInt(min, max){ return min + Math.floor(rand() * (max - min + 1)); }
+  function pick(arr){ return arr[Math.floor(rand() * arr.length)]; }
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(rand()*(i+1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function round2(n){ return Math.round(n * 100) / 100; }
+
+  /* =====================================================================
+     2. PERSISTENCE (localStorage) & ANTI-DUPLICATE RING BUFFER
+     ===================================================================== */
+  const STORAGE_KEY = 'tiu_figural_v2_state';
+  const MAX_HASHES = 200;
+  function defaultPersist(){
+    return {
+      version: 2,
+      highScoreSession: 0,
+      bestStreak: 0,
+      totalAnswered: 0,
+      totalCorrect: 0,
+      recentHashes: [],
+      selectedTopic: 'all',
+      selectedTier: 'adaptive',
+      adaptiveLevel: 1, // 1=std, 2=hots, 3=gm
+      adaptiveOkStreak: 0,
+      adaptiveBadStreak: 0,
+      hideTopicTag: false
+    };
+  }
+  let persist = defaultPersist();
+  function loadPersist(){
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        const parsed = JSON.parse(raw);
+        if(parsed && parsed.version === 2){
+          persist = Object.assign(defaultPersist(), parsed);
+          if(!Array.isArray(persist.recentHashes)) persist.recentHashes = [];
+          if(persist.recentHashes.length > MAX_HASHES) persist.recentHashes = persist.recentHashes.slice(-MAX_HASHES);
+        }
+      }
+    } catch(e){}
+  }
+  function savePersist(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(persist)); } catch(e){}
+  }
+  function pushHash(h){
+    if(!h) return;
+    const idx = persist.recentHashes.indexOf(h);
+    if(idx !== -1) persist.recentHashes.splice(idx, 1);
+    persist.recentHashes.push(h);
+    if(persist.recentHashes.length > MAX_HASHES){
+      persist.recentHashes = persist.recentHashes.slice(-MAX_HASHES);
+    }
+    savePersist();
+  }
+  loadPersist();
+
+  /* =====================================================================
+     3. GLOBAL SVG & GEOMETRY HELPERS (D4 + SO(3))
+     ===================================================================== */
+  function svgWrap(inner, w=100, h=100, bg='#ffffff', border='#cbd5e1', extra=''){
+    return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg" ${extra}>`+
+           (bg ? `<rect x="0" y="0" width="${w}" height="${h}" rx="8" fill="${bg}" ${border?`stroke="${border}" stroke-width="1.5"`:''}/>` : '') +
+           inner + `</svg>`;
+  }
+
+  // Dihedral Group D4 transformations around (50,50)
+  const D4_OPS = {
+    'I':   { label: 'Identitas', svg: '', fn: (x,y)=>[x,y] },
+    'R90': { label: 'Rotasi +90° CW', svg: 'rotate(90 50 50)', fn: (x,y)=>[100-y, x] },
+    'R180':{ label: 'Rotasi 180°', svg: 'rotate(180 50 50)', fn: (x,y)=>[100-x, 100-y] },
+    'R270':{ label: 'Rotasi -90° CCW', svg: 'rotate(270 50 50)', fn: (x,y)=>[y, 100-x] },
+    'H':   { label: 'Cermin Horiz. (sumbu |)', svg: 'translate(100,0) scale(-1,1)', fn: (x,y)=>[100-x, y] },
+    'V':   { label: 'Cermin Vert. (sumbu —)', svg: 'translate(0,100) scale(1,-1)', fn: (x,y)=>[x, 100-y] },
+    'D1':  { label: 'Cermin Diag. (\\)', svg: 'matrix(0 1 1 0 0 0)', fn: (x,y)=>[y, x] },
+    'D2':  { label: 'Cermin Diag. (/)', svg: 'matrix(0 -1 -1 0 100 100)', fn: (x,y)=>[100-y, 100-x] }
+  };
+  function d4TransformChain(svgInner, ops){
+    // ops applied left-to-right: ops[0] first (innermost), ops[last] outermost
+    let out = svgInner;
+    for(const op of ops){
+      const t = D4_OPS[op].svg;
+      if(t) out = `<g transform="${t}">${out}</g>`;
+    }
+    return out;
+  }
+  function d4Signature(ops){
+    // Test on 3 asymmetric points to get canonical D4 equivalence class
+    const pts = [[20,10],[35,28],[15,72]];
+    return pts.map(([x,y])=>{
+      let cx=x, cy=y;
+      for(const op of ops){ [cx,cy] = D4_OPS[op].fn(cx,cy); }
+      return `${Math.round(cx)},${Math.round(cy)}`;
+    }).join('|');
+  }
+
+  // Asymmetric Glyphs for Analogy D4
+  function drawGlyph(id, color='#1e293b', accent='#ef4444'){
+    if(id==='F'){
+      return `<path d="M30 20 H72 V34 H44 V45 H64 V58 H44 V82 H30 Z" fill="${color}"/>`+
+             `<circle cx="72" cy="27" r="6" fill="${accent}"/>`;
+    }
+    if(id==='P'){
+      return `<path d="M32 18 H62 Q78 18 78 36 Q78 54 62 54 H46 V82 H32 Z" fill="${color}"/>`+
+             `<circle cx="60" cy="36" r="6" fill="#f8fafc"/>`+
+             `<rect x="26" y="72" width="12" height="10" fill="${accent}"/>`;
+    }
+    if(id==='L'){
+      return `<path d="M28 18 H44 V66 H76 V82 H28 Z" fill="${color}"/>`+
+             `<circle cx="72" cy="28" r="8" fill="${accent}"/>`+
+             `<polygon points="28,18 44,18 28,34" fill="#38bdf8"/>`;
+    }
+    if(id==='ARROW'){
+      return `<path d="M22 44 H58 V28 L82 50 L58 72 V56 H22 Z" fill="${color}"/>`+
+             `<circle cx="32" cy="30" r="7" fill="${accent}"/>`+
+             `<line x1="22" y1="68" x2="48" y2="68" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>`;
+    }
+    // FLAG
+    return `<line x1="32" y1="18" x2="32" y2="82" stroke="${color}" stroke-width="7" stroke-linecap="round"/>`+
+           `<polygon points="35,20 76,34 35,48" fill="${accent}"/>`+
+           `<rect x="35" y="54" width="20" height="10" fill="${color}"/>`;
+  }
+
+  function drawOuterFrame(kind, color='#334155'){
+    if(kind==='none') return '';
+    if(kind==='circle') return `<circle cx="50" cy="50" r="44" fill="none" stroke="${color}" stroke-width="2.5"/>`;
+    if(kind==='square') return `<rect x="6" y="6" width="88" height="88" fill="none" stroke="${color}" stroke-width="2.5"/>`;
+    if(kind==='hex') return `<polygon points="50,5 89,27 89,73 50,95 11,73 11,27" fill="none" stroke="${color}" stroke-width="2.5"/>`;
+    return `<polygon points="50,4 94,50 50,96 6,50" fill="none" stroke="${color}" stroke-width="2.5"/>`;
+  }
+
+  // Exact SO(3) 3D Rotation Engine (24 proper rotations, det = +1)
+  function matMul(A, B){
+    const C = [[0,0,0],[0,0,0],[0,0,0]];
+    for(let i=0;i<3;i++) for(let j=0;j<3;j++) for(let k=0;k<3;k++) C[i][j]+=A[i][k]*B[k][j];
+    return C;
+  }
+  function matVec(M, v){
+    return [
+      M[0][0]*v[0]+M[0][1]*v[1]+M[0][2]*v[2],
+      M[1][0]*v[0]+M[1][1]*v[1]+M[1][2]*v[2],
+      M[2][0]*v[0]+M[2][1]*v[1]+M[2][2]*v[2]
+    ];
+  }
+  function matDet(M){
+    return M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])
+         - M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])
+         + M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);
+  }
+  function matKey(M){ return M.flat().map(x=>Math.round(x)).join(','); }
+
+  const SO3_24 = (function(){
+    const RX = [[1,0,0],[0,0,-1],[0,1,0]];
+    const RY = [[0,0,1],[0,1,0],[-1,0,0]];
+    const RZ = [[0,-1,0],[1,0,0],[0,0,1]];
+    const I = [[1,0,0],[0,1,0],[0,0,1]];
+    const seen = new Map();
+    const q = [I];
+    seen.set(matKey(I), I);
+    while(q.length){
+      const cur = q.shift();
+      for(const G of [RX, RY, RZ]){
+        const nxt = matMul(G, cur);
+        const k = matKey(nxt);
+        if(!seen.has(k) && Math.round(matDet(nxt))===1){
+          seen.set(k, nxt);
+          q.push(nxt);
+        }
+      }
+    }
+    return Array.from(seen.values());
+  })();
+
+  // Continuous rotation matrices for interactive 3D viewer
+  function rotX(a){ const c=Math.cos(a),s=Math.sin(a); return [[1,0,0],[0,c,-s],[0,s,c]]; }
+  function rotY(a){ const c=Math.cos(a),s=Math.sin(a); return [[c,0,s],[0,1,0],[-s,0,c]]; }
+  function rotZ(a){ const c=Math.cos(a),s=Math.sin(a); return [[c,-s,0],[s,c,0],[0,0,1]]; }
+
+  // 6 Face symbols mapped in local face coords [-1..1]x[-1..1]
+  // Note: symbols return SVG path/circle elements drawn inside transformed face space
+  const FACE_COLORS = ['#dbeafe','#fef3c7','#dcfce7','#fce7f3','#ede9fe','#fee2e2'];
+  const CUBE_SYM_DEFS = [
+    { id: 'arrow', name: 'Panah', draw: (p)=>`<polygon points="${p(0,-0.62)} ${p(0.45,0.05)} ${p(0.18,0.05)} ${p(0.18,0.6)} ${p(-0.18,0.6)} ${p(-0.18,0.05)} ${p(-0.45,0.05)}" fill="#0f172a"/>` },
+    { id: 'fshape', name: 'F', draw: (p)=>`<polygon points="${p(-0.38,-0.58)} ${p(0.42,-0.58)} ${p(0.42,-0.3)} ${p(-0.08,-0.3)} ${p(-0.08,-0.06)} ${p(0.28,-0.06)} ${p(0.28,0.2)} ${p(-0.08,0.2)} ${p(-0.08,0.6)} ${p(-0.38,0.6)}" fill="#dc2626"/>` },
+    { id: 'diag', name: 'Garis /', draw: (p)=>`<line x1="${p(-0.52,0.52).split(',')[0]}" y1="${p(-0.52,0.52).split(',')[1]}" x2="${p(0.52,-0.52).split(',')[0]}" y2="${p(0.52,-0.52).split(',')[1]}" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/><circle cx="${p(-0.4,-0.4).split(',')[0]}" cy="${p(-0.4,-0.4).split(',')[1]}" r="4.5" fill="#2563eb"/>` },
+    { id: 'corner', name: 'Sudut ●', draw: (p)=>`<circle cx="${p(-0.4,-0.4).split(',')[0]}" cy="${p(-0.4,-0.4).split(',')[1]}" r="5.5" fill="#059669"/><circle cx="${p(0.4,0.4).split(',')[0]}" cy="${p(0.4,0.4).split(',')[1]}" r="5.5" fill="#059669"/>` },
+    { id: 'tri', name: 'Segitiga', draw: (p)=>`<polygon points="${p(0,-0.55)} ${p(0.55,0.48)} ${p(-0.55,0.48)}" fill="#7c3aed"/>` },
+    { id: 'plus', name: 'Silang +', draw: (p)=>`<polygon points="${p(-0.16,-0.55)} ${p(0.16,-0.55)} ${p(0.16,-0.16)} ${p(0.55,-0.16)} ${p(0.55,0.16)} ${p(0.16,0.16)} ${p(0.16,0.55)} ${p(-0.16,0.55)} ${p(-0.16,0.16)} ${p(-0.55,0.16)} ${p(-0.55,-0.16)} ${p(-0.16,-0.16)}" fill="#d97706"/>` },
+    { id: 'lmark', name: 'L-Tebal', draw: (p)=>`<polygon points="${p(-0.42,-0.55)} ${p(-0.12,-0.55)} ${p(-0.12,0.28)} ${p(0.48,0.28)} ${p(0.48,0.55)} ${p(-0.42,0.55)}" fill="#0e7490"/>` },
+    { id: 'tmark', name: 'T-Mark', draw: (p)=>`<polygon points="${p(-0.5,-0.5)} ${p(0.5,-0.5)} ${p(0.5,-0.2)} ${p(0.15,-0.2)} ${p(0.15,0.55)} ${p(-0.15,0.55)} ${p(-0.15,-0.2)} ${p(-0.5,-0.2)}" fill="#be123c"/>` }
+  ];
+
+  // Canonical cube faces in local coords (center, normal, u-axis, v-axis) where u x v = normal (right-handed outward)
+  const CUBE_FACES = [
+    { key:'F', opp:'B', n:[0,0,1],  u:[1,0,0],  v:[0,-1,0] }, // Front (+Z)
+    { key:'B', opp:'F', n:[0,0,-1], u:[-1,0,0], v:[0,-1,0] }, // Back (-Z)
+    { key:'U', opp:'D', n:[0,1,0],  u:[1,0,0],  v:[0,0,1]  }, // Top (+Y)
+    { key:'D', opp:'U', n:[0,-1,0], u:[1,0,0],  v:[0,0,-1] }, // Bottom (-Y)
+    { key:'R', opp:'L', n:[1,0,0],  u:[0,0,-1], v:[0,-1,0] }, // Right (+X)
+    { key:'L', opp:'R', n:[-1,0,0], u:[0,0,1],  v:[0,-1,0] }  // Left (-X)
+  ];
+
+  function renderCubeSO3(faceMap, rotMatrix, opts={}){
+    // opts: size, highlightOpp, badFaceKey, mirrorFlip
+    const size = opts.size || 100;
+    const scale = size * 0.27;
+    const cx = size / 2, cy = size / 2;
+    const viewR = opts.viewR || matMul(rotX(-0.52), rotY(0.62));
+    const R = matMul(viewR, rotMatrix);
+    const flipX = opts.mirrorFlip ? -1 : 1;
+
+    function proj(vec){
+      const r = matVec(R, vec);
+      return [cx + flipX * r[0] * scale, cy - r[1] * scale, r[2]];
+    }
+
+    const visible = [];
+    for(const f of CUBE_FACES){
+      const rn = matVec(R, f.n);
+      if(rn[2] > 0.02){
+        visible.push({ f, depth: rn[2] });
+      }
+    }
+    visible.sort((a,b)=>a.depth - b.depth);
+
+    let out = '';
+    const oppColors = { F:'#dbeafe', B:'#dbeafe', U:'#fef3c7', D:'#fef3c7', R:'#dcfce7', L:'#dcfce7' };
+    for(const {f} of visible){
+      const corners = [
+        [f.n[0]-f.u[0]-f.v[0], f.n[1]-f.u[1]-f.v[1], f.n[2]-f.u[2]-f.v[2]],
+        [f.n[0]+f.u[0]-f.v[0], f.n[1]+f.u[1]-f.v[1], f.n[2]+f.u[2]-f.v[2]],
+        [f.n[0]+f.u[0]+f.v[0], f.n[1]+f.u[1]+f.v[1], f.n[2]+f.u[2]+f.v[2]],
+        [f.n[0]-f.u[0]+f.v[0], f.n[1]-f.u[1]+f.v[1], f.n[2]-f.u[2]+f.v[2]]
+      ].map(proj);
+      const ptsStr = corners.map(c=>`${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(' ');
+      const info = faceMap[f.key];
+      let fill = info ? (opts.highlightOpp ? oppColors[f.key] : info.bg || '#ffffff') : '#f1f5f9';
+      const stroke = (opts.badFaceKey === f.key) ? '#dc2626' : '#0f172a';
+      const sw = (opts.badFaceKey === f.key) ? 2.6 : 1.6;
+      out += `<polygon points="${ptsStr}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+      if(info){
+        const extraRot = (opts.badFaceKey === f.key && opts.badRotSteps) ? opts.badRotSteps * Math.PI/2 : (info.rot || 0) * Math.PI/2;
+        const cR = Math.cos(extraRot), sR = Math.sin(extraRot);
+        const symObj = CUBE_SYM_DEFS.find(s=>s.id===info.sym) || CUBE_SYM_DEFS[0];
+        const mapPt = (lx, ly) => {
+          const rx = lx * cR - ly * sR;
+          const ry = lx * sR + ly * cR;
+          const wx = f.n[0] + rx * f.u[0] + ry * f.v[0];
+          const wy = f.n[1] + rx * f.u[1] + ry * f.v[1];
+          const wz = f.n[2] + rx * f.u[2] + ry * f.v[2];
+          const p = proj([wx, wy, wz]);
+          return `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
+        };
+        out += symObj.draw(mapPt);
+      }
+    }
+    return svgWrap(out, size, size, '#f8fafc', '#cbd5e1');
+  }
+
+  // Render 2D Cube Net
+  const NET_LAYOUTS = [
+    { name: '1–4–1 (Salib)', cells: [[1,0,'U'],[0,1,'L'],[1,1,'F'],[2,1,'R'],[3,1,'B'],[1,2,'D']], w:4, h:3 },
+    { name: '1–4–1 (T)',     cells: [[0,0,'U'],[0,1,'L'],[1,1,'F'],[2,1,'R'],[3,1,'B'],[2,2,'D']], w:4, h:3 },
+    { name: '1–3–2',         cells: [[1,0,'U'],[0,1,'L'],[1,1,'F'],[2,1,'R'],[2,2,'D'],[3,2,'B']], w:4, h:3 },
+    { name: '2–3–1',         cells: [[0,0,'U'],[1,0,'R'],[1,1,'F'],[2,1,'B'],[3,1,'L'],[2,2,'D']], w:4, h:3 },
+    { name: '3–3',           cells: [[0,0,'L'],[1,0,'F'],[2,0,'U'],[2,1,'R'],[3,1,'B'],[4,1,'D']], w:5, h:2 }
+  ];
+  function renderCubeNet(net, faceMap, cellSize=36){
+    const pad = 8;
+    const W = net.w * cellSize + pad*2;
+    const H = net.h * cellSize + pad*2;
+    let out = '';
+    for(const [gx, gy, key] of net.cells){
+      const x = pad + gx * cellSize;
+      const y = pad + gy * cellSize;
+      const info = faceMap[key];
+      out += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" fill="${info.bg||'#fff'}" stroke="#0f172a" stroke-width="1.6"/>`;
+      const symObj = CUBE_SYM_DEFS.find(s=>s.id===info.sym) || CUBE_SYM_DEFS[0];
+      const rad = (info.rot||0)*Math.PI/2;
+      const cR = Math.cos(rad), sR = Math.sin(rad);
+      const mapPt = (lx, ly) => {
+        const rx = lx * cR - ly * sR;
+        const ry = lx * sR + ly * cR;
+        return `${(x + cellSize/2 + rx * cellSize*0.38).toFixed(1)},${(y + cellSize/2 + ry * cellSize*0.38).toFixed(1)}`;
+      };
+      out += symObj.draw(mapPt);
+    }
+    return svgWrap(out, W, H, '#f8fafc', '#cbd5e1');
+  }
+
+  /* =====================================================================
+     4. 10 PROCEDURAL GENERATORS (5 CORE + 5 NEW v2)
+     ===================================================================== */
+  const TOPICS = [
+    { id: 'all',     label: 'Semua Topik (Acak)' },
+    { id: 'serial',  label: 'Serial Rotasi' },
+    { id: 'matlog',  label: 'Matriks OR/XOR/AND' },
+    { id: 'latin',   label: 'Latin Square 3×3' },
+    { id: 'matcalc', label: 'Matriks Hitung +/−' },
+    { id: 'kubus',   label: 'Kubus 3D Jaring' },
+    { id: 'lipat',   label: 'Lipatan & Lubang Kertas' },
+    { id: 'analogi', label: 'Analogi Non-Komutatif (D4)' },
+    { id: 'gridbin', label: 'Lintasan Grid & Biner' },
+    { id: 'mat2',    label: 'Matriks Rantai & XNOR' },
+    { id: 'kubusexc',label: 'Kubus KECUALI & Dadu' }
+  ];
+
+  // Helper: Draw 8-segment radial shape for Matrix Logic
+  const SEG_PATHS = [
+    [50,50,50,14], [50,50,76,24], [50,50,86,50], [50,50,76,76],
+    [50,50,50,86], [50,50,24,76], [50,50,14,50], [50,50,24,24]
+  ];
+  function drawSegMask(mask, opts={}){
+    let out = `<circle cx="50" cy="50" r="38" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>`;
+    for(let i=0;i<8;i++){
+      const [x1,y1,x2,y2] = SEG_PATHS[i];
+      if(mask & (1<<i)){
+        const col = opts.color || '#0f172a';
+        out += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${opts.sw||4.5}" stroke-linecap="round"/>`;
+      } else if(opts.removedMask && (opts.removedMask & (1<<i))){
+        out += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ef4444" stroke-width="3.5" stroke-dasharray="5 4" stroke-linecap="round" opacity="0.9"/>`;
+      }
+    }
+    out += `<circle cx="50" cy="50" r="4.5" fill="#2563eb"/>`;
+    return out;
+  }
+  function rotMask(mask, stepsCW){
+    let m = 0;
+    const s = ((stepsCW % 8) + 8) % 8;
+    for(let i=0;i<8;i++){
+      if(mask & (1<<i)) m |= (1 << ((i + s) % 8));
+    }
+    return m;
+  }
+  function mirrorMaskH(mask){
+    const map = [0,7,6,5,4,3,2,1];
+    let m = 0; for(let i=0;i<8;i++) if(mask & (1<<i)) m |= (1<<map[i]);
+    return m;
+  }
+  function mirrorMaskV(mask){
+    const map = [4,3,2,1,0,7,6,5];
+    let m = 0; for(let i=0;i<8;i++) if(mask & (1<<i)) m |= (1<<map[i]);
+    return m;
+  }
+
+  // --- GENERATOR 1: Serial Rotasi ---
+  function genSerial(tier){
+    const step1 = tier==='std' ? pick([45,90]) : pick([45,90,135]);
+    const dir1 = pick([1,-1]);
+    const start1 = pick([0,45,90,135,180]);
+    const hasSecond = (tier==='hots' || tier==='gm');
+    const step2 = hasSecond ? pick([45,90]) : 0;
+    const dir2 = -dir1;
+    const start2 = pick([0,90,180,270]);
+    const col1 = pick(['#0f172a','#1d4ed8','#dc2626']);
+    const col2 = '#059669';
+
+    function drawFrame(a1, a2){
+      let inner = `<circle cx="50" cy="50" r="40" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>`;
+      inner += `<g transform="rotate(${a1} 50 50)">
+        <line x1="50" y1="50" x2="50" y2="14" stroke="${col1}" stroke-width="5" stroke-linecap="round"/>
+        <polygon points="50,8 42,22 58,22" fill="${col1}"/>
+      </g>`;
+      if(hasSecond){
+        inner += `<g transform="rotate(${a2} 50 50)">
+          <line x1="50" y1="50" x2="50" y2="24" stroke="${col2}" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="50" cy="22" r="5" fill="${col2}"/>
+        </g>`;
+      }
+      inner += `<circle cx="50" cy="50" r="4" fill="#334155"/>`;
+      return inner;
+    }
+
+    const frames = [];
+    const deltas = [];
+    for(let i=0;i<5;i++){
+      const a1 = (start1 + i * dir1 * step1 + 720) % 360;
+      const a2 = (start2 + i * dir2 * step2 + 720) % 360;
+      frames.push(svgWrap(drawFrame(a1, a2), 92, 92));
+      if(i>0){
+        deltas.push(`Jarum utama ${dir1>0?'+':'-'}${step1}°${hasSecond?`, sekunder ${dir2>0?'+':'-'}${step2}°`:''}`);
+      }
+    }
+    const ansA1 = (start1 + 4 * dir1 * step1 + 720) % 360;
+    const ansA2 = (start2 + 4 * dir2 * step2 + 720) % 360;
+    const ansKey = `${ansA1}_${ansA2}`;
+    const opts = [{ svg: frames[4], key: ansKey, ok: true }];
+    const tries = [[45,0],[-45,0],[90,0],[0,90],[0,-90],[180,0],[45,45],[-45,90],[135,0]];
+    for(const [d1,d2] of shuffle(tries)){
+      if(opts.length>=5) break;
+      const fa1 = (ansA1 + d1 + 720)%360;
+      const fa2 = hasSecond ? (ansA2 + d2 + 720)%360 : ansA2;
+      const k = `${fa1}_${fa2}`;
+      if(!opts.some(o=>o.key===k)){
+        opts.push({ svg: svgWrap(drawFrame(fa1, fa2), 92, 92), key: k, ok: false });
+      }
+    }
+
+    const stim = `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;">`+
+      frames.slice(0,4).map((s,i)=>`<div style="text-align:center;">${s}<div style="font-size:10px;font-weight:700;color:#475569;">${i+1}</div></div>`).join('<span style="font-weight:800;color:#64748b;">→</span>')+
+      `<span style="font-weight:800;color:#64748b;">→</span>`+
+      `<div style="width:92px;height:92px;border:2px dashed #0284c7;border-radius:10px;display:grid;place-items:center;font-size:28px;font-weight:900;color:#0284c7;background:#e0f2fe;">?</div></div>`;
+
+    return {
+      category: 'serial', subtype: hasSecond?'rot2':'rot1', tier,
+      topicLabel: 'Serial Rotasi',
+      hash: `serial|${tier}|${start1}|${step1}|${dir1}|${start2}|${step2}`,
+      prompt: 'Tentukan gambar ke-5 yang tepat untuk melanjutkan deret rotasi berikut!',
+      hint: `Amati perubahan sudut jarum utama (${dir1>0?'searah':'berlawanan'} jarum jam)${hasSecond?' dan jarum hijau sekunder':''}.`,
+      stimulusHtml: stim,
+      options: opts,
+      explain: `Pola: jarum utama berputar <strong>${step1}° ${dir1>0?'CW (searah jarum jam)':'CCW (berlawanan jarum jam)'}</strong> tiap langkah`+
+               (hasSecond ? `, sedangkan jarum hijau berputar <strong>${step2}° ${dir2>0?'CW':'CCW'}</strong>.` : '.') +
+               ` Dari langkah 4 ke 5, posisi akhir jarum utama berada pada sudut ${ansA1}°${hasSecond?` dan jarum hijau ${ansA2}°`:''}.`,
+      widget: { type: 'serial_frames', frames, deltas }
+    };
+  }
+
+  // --- GENERATOR 2: Matriks Logika OR / XOR / AND ---
+  function genMatlog(tier){
+    const op = tier==='std' ? pick(['OR','AND']) : pick(['OR','AND','XOR']);
+    const maskA = randInt(1, 254);
+    const maskB = randInt(1, 254);
+    function apply(a,b){
+      if(op==='OR') return a | b;
+      if(op==='AND') return a & b;
+      return a ^ b;
+    }
+    const r3c3 = apply(maskA, maskB);
+    if(r3c3===0 || r3c3===255) return genMatlog(tier);
+
+    // Build 3x3 rows (row 0 and row 1 complete, row 2 target)
+    const rows = [];
+    for(let r=0;r<2;r++){
+      const a = randInt(1, 254), b = randInt(1, 254);
+      rows.push([a, b, apply(a,b)]);
+    }
+    rows.push([maskA, maskB, r3c3]);
+
+    const remMask = op==='XOR' ? (maskA & maskB) : (op==='AND' ? ((maskA | maskB) & ~(maskA & maskB)) : 0);
+    const ansSvg = svgWrap(drawSegMask(r3c3), 90, 90);
+    const opts = [{ svg: ansSvg, key: String(r3c3), ok: true }];
+    const candidates = [maskA|maskB, maskA&maskB, maskA^maskB, r3c3 ^ 1, r3c3 ^ 2, r3c3 ^ 4, rotMask(r3c3,1), rotMask(r3c3,2)];
+    for(const c of candidates){
+      if(opts.length>=5) break;
+      if(c>0 && c<255 && !opts.some(o=>o.key===String(c))){
+        opts.push({ svg: svgWrap(drawSegMask(c), 90, 90), key: String(c), ok: false });
+      }
+    }
+    while(opts.length<5){
+      const c = randInt(1,254);
+      if(!opts.some(o=>o.key===String(c))) opts.push({ svg: svgWrap(drawSegMask(c), 90, 90), key: String(c), ok: false });
+    }
+
+    let gridHtml = `<div style="display:grid;grid-template-columns:repeat(3,78px);gap:6px;align-items:center;">`;
+    for(let r=0;r<3;r++){
+      for(let c=0;c<3;c++){
+        if(r===2 && c===2){
+          gridHtml += `<div style="width:78px;height:78px;border:2px dashed #0284c7;border-radius:8px;display:grid;place-items:center;font-size:26px;font-weight:900;color:#0284c7;background:#e0f2fe;">?</div>`;
+        } else {
+          gridHtml += svgWrap(drawSegMask(rows[r][c]), 78, 78);
+        }
+      }
+    }
+    gridHtml += `</div>`;
+
+    return {
+      category: 'matlog', subtype: op, tier,
+      topicLabel: `Matriks Logika (${op})`,
+      hash: `matlog|${op}|${maskA}|${maskB}`,
+      prompt: 'Amati pola baris pertama dan kedua. Tentukan gambar untuk mengisi tanda tanya (?)!',
+      hint: `Bandingkan segmen di Kolom 1 dan Kolom 2 terhadap Kolom 3 (operasi gabungan, irisan, atau saling hapus).`,
+      stimulusHtml: gridHtml,
+      options: opts,
+      explain: `Setiap baris menerapkan operator logika <strong>${op}</strong>: ` +
+               (op==='OR' ? 'semua segmen dari K1 dan K2 digabungkan.' :
+                op==='AND' ? 'hanya segmen yang muncul di <em>kedua</em> K1 dan K2 yang dipertahankan.' :
+                'segmen yang muncul sama di K1 & K2 saling menghapus; hanya segmen berbeda yang tampil.'),
+      widget: {
+        type: 'matrix_decomp', opLabel: op,
+        k1Svg: svgWrap(drawSegMask(maskA), 86, 86),
+        k2Svg: svgWrap(drawSegMask(maskB), 86, 86),
+        resSvg: svgWrap(drawSegMask(r3c3), 86, 86),
+        resHighlightSvg: svgWrap(drawSegMask(r3c3, { color:'#059669', removedMask: remMask }), 86, 86)
+      }
+    };
+  }
+
+  // --- GENERATOR 3: Matriks Latin Square 3x3 ---
+  function genLatin(tier){
+    const shapes = ['circle','square','tri'];
+    const fills = ['solid','empty','hatch'];
+    const permS = shuffle([0,1,2]);
+    const permF = shuffle([0,1,2]);
+    function drawCell(si, fi){
+      const s = shapes[si];
+      const f = fills[fi];
+      const fillAttr = f==='solid' ? '#0f172a' : (f==='empty' ? '#ffffff' : 'url(#hatch-blue)');
+      const stroke = '#0f172a';
+      if(s==='circle') return `<circle cx="50" cy="50" r="28" fill="${fillAttr}" stroke="${stroke}" stroke-width="4"/>`;
+      if(s==='square') return `<rect x="24" y="24" width="52" height="52" rx="4" fill="${fillAttr}" stroke="${stroke}" stroke-width="4"/>`;
+      return `<polygon points="50,18 82,78 18,78" fill="${fillAttr}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/>`;
+    }
+    const grid = [];
+    for(let r=0;r<3;r++){
+      const row = [];
+      for(let c=0;c<3;c++){
+        row.push([permS[(r+c)%3], permF[(r+2*c)%3]]);
+      }
+      grid.push(row);
+    }
+    const ans = grid[2][2];
+    const ansKey = `${ans[0]}_${ans[1]}`;
+    const opts = [{ svg: svgWrap(drawCell(ans[0], ans[1]), 90, 90), key: ansKey, ok: true }];
+    for(const si of shuffle([0,1,2])){
+      for(const fi of shuffle([0,1,2])){
+        if(opts.length>=5) break;
+        const k = `${si}_${fi}`;
+        if(!opts.some(o=>o.key===k)) opts.push({ svg: svgWrap(drawCell(si, fi), 90, 90), key: k, ok: false });
+      }
+    }
+    let html = `<div style="display:grid;grid-template-columns:repeat(3,78px);gap:6px;">`;
+    for(let r=0;r<3;r++) for(let c=0;c<3;c++){
+      if(r===2 && c===2) html += `<div style="width:78px;height:78px;border:2px dashed #0284c7;border-radius:8px;display:grid;place-items:center;font-size:26px;font-weight:900;color:#0284c7;background:#e0f2fe;">?</div>`;
+      else html += svgWrap(drawCell(grid[r][c][0], grid[r][c][1]), 78, 78);
+    }
+    html += `</div>`;
+    return {
+      category: 'latin', subtype: '3x3', tier,
+      topicLabel: 'Latin Square 3×3',
+      hash: `latin|${permS.join('')}|${permF.join('')}`,
+      prompt: 'Setiap baris dan kolom memuat kombinasi bentuk dan arsiran yang unik. Tentukan isi kotak (?)!',
+      hint: 'Eliminasi bentuk dan pola isian (padat/kosong/arsir) yang sudah muncul di baris 3 dan kolom 3.',
+      stimulusHtml: html,
+      options: opts,
+      explain: 'Dengan aturan <strong>Latin Square</strong>, bentuk yang belum ada di baris/kolom ke-3 dan isian yang belum ada hanya satu kombinasi unik.',
+      widget: null
+    };
+  }
+
+  // --- GENERATOR 4: Matriks Hitung +/- ---
+  function genMatcalc(tier){
+    const isSub = tier!=='std' && rand()<0.5;
+    function drawDots(n, col='#0f172a'){
+      let out = '';
+      const cols = Math.min(3, Math.max(1, n));
+      const rows = Math.ceil(n / 3);
+      for(let i=0;i<n;i++){
+        const r = Math.floor(i/3), c = i%3;
+        const x = 50 + (c - (cols-1)/2) * 22;
+        const y = 50 + (r - (rows-1)/2) * 22;
+        out += `<circle cx="${x}" cy="${y}" r="8" fill="${col}"/>`;
+      }
+      return out;
+    }
+    const rows = [];
+    for(let r=0;r<3;r++){
+      let a = randInt(1,4), b = randInt(1,4);
+      if(isSub){ if(a<b) [a,b]=[b,a]; if(a===b) a++; rows.push([a, b, a-b]); }
+      else { rows.push([a, b, a+b]); }
+    }
+    const ans = rows[2][2];
+    const opts = [{ svg: svgWrap(drawDots(ans,'#0284c7'), 90, 90), key: String(ans), ok: true }];
+    for(const delta of shuffle([-2,-1,1,2,3,-3])){
+      if(opts.length>=5) break;
+      const v = ans + delta;
+      if(v>=1 && v<=9 && !opts.some(o=>o.key===String(v))){
+        opts.push({ svg: svgWrap(drawDots(v,'#0284c7'), 90, 90), key: String(v), ok: false });
+      }
+    }
+    let html = `<div style="display:grid;grid-template-columns:repeat(3,78px);gap:6px;">`;
+    for(let r=0;r<3;r++) for(let c=0;c<3;c++){
+      if(r===2 && c===2) html += `<div style="width:78px;height:78px;border:2px dashed #0284c7;border-radius:8px;display:grid;place-items:center;font-size:26px;font-weight:900;color:#0284c7;background:#e0f2fe;">?</div>`;
+      else html += svgWrap(drawDots(rows[r][c], c===2?'#0284c7':'#0f172a'), 78, 78);
+    }
+    html += `</div>`;
+    return {
+      category: 'matcalc', subtype: isSub?'sub':'add', tier,
+      topicLabel: 'Matriks Hitung +/−',
+      hash: `matcalc|${isSub?'sub':'add'}|${rows[2][0]}|${rows[2][1]}`,
+      prompt: 'Tentukan jumlah titik yang tepat pada kotak (?) di baris terakhir!',
+      hint: `Periksa operasi aritmetika sederhana dari Kolom 1 ${isSub?'dikurangi':'ditambah'} Kolom 2.`,
+      stimulusHtml: html,
+      options: opts,
+      explain: `Setiap baris mengikuti aturan <strong>K1 ${isSub?'−':'+'} K2 = K3</strong>. Pada baris 3: ${rows[2][0]} ${isSub?'−':'+'} ${rows[2][1]} = <strong>${ans}</strong> titik.`,
+      widget: null
+    };
+  }
+
+  // --- GENERATOR 5: Kubus 3D Jaring-Jaring SO(3) ---
+  function genKubus(tier){
+    const net = pick(NET_LAYOUTS);
+    const syms = shuffle(CUBE_SYM_DEFS).slice(0,6);
+    const faceKeys = ['F','B','U','D','R','L'];
+    const faceMap = {};
+    faceKeys.forEach((k,i)=>{ faceMap[k] = { sym: syms[i].id, rot: randInt(0,3), bg: FACE_COLORS[i] }; });
+    const rotAns = pick(SO3_24);
+    const ansSvg = renderCubeSO3(faceMap, rotAns, { size: 100 });
+    const opts = [{ svg: ansSvg, key: 'valid', ok: true }];
+    // Distractors: mirror flip or wrong face rotation
+    opts.push({ svg: renderCubeSO3(faceMap, rotAns, { size: 100, mirrorFlip: true }), key: 'mirror', ok: false });
+    const altRots = shuffle(SO3_24.filter(m=>m!==rotAns)).slice(0,3);
+    altRots.forEach((rm, idx)=>{
+      opts.push({ svg: renderCubeSO3(faceMap, rm, { size: 100, badFaceKey: pick(['F','U','R']), badRotSteps: (idx%2)+1, mirrorFlip: idx===2 }), key: 'bad'+idx, ok: false });
+    });
+
+    return {
+      category: 'kubus', subtype: 'fold', tier,
+      topicLabel: 'Kubus 3D Jaring-Jaring',
+      hash: `kubus|${net.name}|${faceKeys.map(k=>faceMap[k].sym+faceMap[k].rot).join('')}`,
+      prompt: `Jika jaring-jaring (${net.name}) di bawah ini dilipat menjadi kubus tertutup, manakah kubus yang MUNGKIN terbentuk?`,
+      hint: 'Perhatikan orientasi simbol dan pasangan sisi yang saling bertetangga. Waspadai bayangan cermin!',
+      stimulusHtml: renderCubeNet(net, faceMap, 44),
+      options: opts,
+      explain: `Hanya satu opsi yang sesuai dengan orientasi matriks rotasi 3D <strong>SO(3)</strong> (determinan +1). Opsi lain merupakan bayangan cermin atau memiliki sisi yang terputar salah.`,
+      widget: { type: 'cube3d', faceMap, initRot: rotAns, badCompare: renderCubeSO3(faceMap, rotAns, { size: 100, mirrorFlip: true }) }
+    };
+  }
+
+  // --- GENERATOR 6 (NEW): Lipatan & Lubang Kertas Prosedural ---
+  function genLipat(tier){
+    const mode = tier==='std' ? 'quad' : (tier==='hots' ? pick(['quad','diag','gate']) : pick(['diag','gate','acc3']));
+    // Paper coordinates in [0..100] x [0..100]
+    function reflectPoint(x, y, axis, val){
+      if(axis==='x') return [2*val - x, y];
+      if(axis==='y') return [x, 2*val - y];
+      if(axis==='d1') return [y, x]; // y = x (\)
+      return [100-y, 100-x]; // y = 100-x (/)
+    }
+    const holesCount = tier==='std' ? 1 : (tier==='hots' ? randInt(1,2) : randInt(2,3));
+    let stages = []; // each stage: { label, holes, line }
+    let baseHoles = [];
+
+    if(mode==='quad'){
+      for(let i=0;i<holesCount;i++) baseHoles.push([randInt(64,86), randInt(14,38)]);
+      stages.push({ label:'Terlipat', holes: baseHoles.slice(), fold: null });
+      const s1 = baseHoles.concat(baseHoles.map(([x,y])=>reflectPoint(x,y,'x',50)));
+      stages.push({ label:'Buka Kiri', holes: s1, fold: {x1:50,y1:0,x2:50,y2:100} });
+      const s2 = s1.concat(s1.map(([x,y])=>reflectPoint(x,y,'y',50)));
+      stages.push({ label:'Terbuka Penuh', holes: s2, fold: {x1:0,y1:50,x2:100,y2:50} });
+    } else if(mode==='diag'){
+      for(let i=0;i<holesCount;i++){
+        const x = randInt(58,86), y = randInt(12, Math.min(42, x-12));
+        baseHoles.push([x,y]);
+      }
+      stages.push({ label:'Terlipat Diagonal', holes: baseHoles.slice(), fold: null });
+      const s1 = baseHoles.concat(baseHoles.map(([x,y])=>reflectPoint(x,y,'d1',0)));
+      stages.push({ label:'Terbuka Penuh', holes: s1, fold: {x1:0,y1:0,x2:100,y2:100} });
+    } else if(mode==='gate'){
+      for(let i=0;i<holesCount;i++){
+        const x = randInt(32,45), y = randInt(20,80);
+        baseHoles.push([x,y]);
+      }
+      stages.push({ label:'Gate Fold Tertutup', holes: baseHoles.slice(), fold: null });
+      const s1 = baseHoles.concat(baseHoles.map(([x,y])=>reflectPoint(x,y,'x',25)));
+      stages.push({ label:'Buka Sayap Kiri', holes: s1, fold: {x1:25,y1:0,x2:25,y2:100} });
+      const s2 = s1.concat(baseHoles.map(([x,y])=>reflectPoint(x,y,'x',75)));
+      stages.push({ label:'Terbuka Penuh', holes: s2, fold: {x1:75,y1:0,x2:75,y2:100} });
+    } else {
+      // Accordion 3 columns (x=33.3, x=66.6)
+      for(let i=0;i<holesCount;i++) baseHoles.push([randInt(8,26), randInt(20,80)]);
+      stages.push({ label:'Akordion 3 Lapis', holes: baseHoles.slice(), fold: null });
+      const s1 = baseHoles.concat(baseHoles.map(([x,y])=>reflectPoint(x,y,'x',33.3)));
+      stages.push({ label:'Buka Lapis 2', holes: s1, fold: {x1:33.3,y1:0,x2:33.3,y2:100} });
+      const s2 = s1.concat(s1.filter(([x])=>x>33.3).map(([x,y])=>reflectPoint(x,y,'x',66.6)));
+      stages.push({ label:'Terbuka Penuh', holes: s2, fold: {x1:66.6,y1:0,x2:66.6,y2:100} });
+    }
+
+    const finalHoles = stages[stages.length-1].holes;
+    function drawPaper(holes, fold, showOrigin=false){
+      let out = `<rect x="6" y="6" width="88" height="88" fill="#e2e8f0" stroke="#334155" stroke-width="2" rx="4"/>`;
+      if(fold){
+        out += `<line x1="${fold.x1}" y1="${fold.y1}" x2="${fold.x2}" y2="${fold.y2}" stroke="#ea580c" stroke-width="2" stroke-dasharray="4 3"/>`;
+      }
+      holes.forEach(([x,y], idx)=>{
+        const isOrig = showOrigin && idx < baseHoles.length;
+        const fill = isOrig ? '#0284c7' : (showOrigin ? '#ea580c' : '#0f172a');
+        out += `<circle cx="${round2(x)}" cy="${round2(y)}" r="5.5" fill="${fill}" stroke="#fff" stroke-width="1"/>`;
+      });
+      return svgWrap(out, 92, 92, '#ffffff', '#cbd5e1');
+    }
+
+    const ansKey = finalHoles.map(([x,y])=>`${Math.round(x/4)},${Math.round(y/4)}`).sort().join(';');
+    const opts = [{ svg: drawPaper(finalHoles, null, false), key: ansKey, ok: true }];
+    // Distractors: missing hole, shifted, wrong axis
+    const dLists = [
+      finalHoles.slice(0, Math.max(1, finalHoles.length-1)),
+      finalHoles.map(([x,y])=>[Math.max(12,Math.min(88,100-x)), y]),
+      finalHoles.map(([x,y])=>[x, Math.max(12,Math.min(88,y+12))]),
+      finalHoles.concat([[50,50]]),
+      finalHoles.map(([x,y])=>[Math.max(12,Math.min(88,x-10)), Math.max(12,Math.min(88,y-8))])
+    ];
+    for(const dl of dLists){
+      if(opts.length>=5) break;
+      const k = dl.map(([x,y])=>`${Math.round(x/4)},${Math.round(y/4)}`).sort().join(';');
+      if(!opts.some(o=>o.key===k)) opts.push({ svg: drawPaper(dl, null, false), key: k, ok: false });
+    }
+
+    const stim = `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;">`+
+      `<div style="text-align:center;">${drawPaper([], stages[1]?.fold || null)}<div style="font-size:10px;font-weight:700;color:#475569;">Lipat</div></div>`+
+      `<span style="font-weight:800;color:#64748b;">→</span>`+
+      `<div style="text-align:center;">${drawPaper(baseHoles, stages[stages.length-1].fold, true)}<div style="font-size:10px;font-weight:700;color:#475569;">Lubangi</div></div>`+
+      `<span style="font-weight:800;color:#64748b;">→</span>`+
+      `<div style="width:92px;height:92px;border:2px dashed #0284c7;border-radius:10px;display:grid;place-items:center;font-size:26px;font-weight:900;color:#0284c7;background:#e0f2fe;">Buka?</div></div>`;
+
+    return {
+      category: 'lipat', subtype: mode, tier,
+      topicLabel: 'Lipatan & Lubang Kertas',
+      hash: `lipat|${mode}|${baseHoles.map(p=>p.join(',')).join('|')}`,
+      prompt: `Selembar kertas dilipat (${mode==='quad'?'kuadran 4 lapis':mode==='diag'?'diagonal segitiga':mode==='gate'?'gate fold kiri-kanan':'akordion 3 kolom'}) lalu dilubangi. Tentukan pola lubang saat dibuka penuh!`,
+      hint: 'Pantulkan koordinat lubang asli terhadap sumbu garis lipat secara bertahap (refleksi, bukan geser).',
+      stimulusHtml: stim,
+      options: opts,
+      explain: `Setiap pembukaan lipatan mencerminkan (refleksi) seluruh titik lubang terhadap garis lipat aktif. Dari <strong>${baseHoles.length}</strong> lubang asli dihasilkan total <strong>${finalHoles.length}</strong> lubang saat kertas terbuka penuh.`,
+      widget: {
+        type: 'paper_fold',
+        stages: stages.map(s=>({ label: s.label, svg: drawPaper(s.holes, s.fold, true) }))
+      }
+    };
+  }
+
+  // --- GENERATOR 7 (NEW): Analogi Non-Komutatif (Grup Dihedral D4) ---
+  function genAnalogi(tier){
+    const glyphId = pick(['F','P','L','ARROW','FLAG']);
+    const frameKind = tier==='std' ? 'none' : pick(['circle','square','hex','diamond']);
+    const opPool = ['R90','R180','R270','H','V','D1','D2'];
+    let ops = [];
+    if(tier==='std'){
+      ops = [pick(['R90','R180','H','V'])];
+    } else if(tier==='hots'){
+      // Ensure non-commutative pair
+      for(let t=0;t<30;t++){
+        const a = pick(opPool), b = pick(opPool);
+        if(a!==b && d4Signature([a,b]) !== d4Signature([b,a])){ ops = [a,b]; break; }
+      }
+      if(!ops.length) ops = ['R90','H'];
+    } else {
+      for(let t=0;t<30;t++){
+        const a = pick(['R90','R270','D1','D2']), b = pick(['H','V','D1','D2']), c = pick(['R90','H','V']);
+        if(d4Signature([a,b,c]) !== d4Signature([c,b,a])){ ops = [a,b,c]; break; }
+      }
+      if(!ops.length) ops = ['R90','D1','H'];
+    }
+
+    const baseSvg = drawOuterFrame(frameKind) + drawGlyph(glyphId, '#0f172a', '#ef4444');
+    const targetSvg = drawOuterFrame(frameKind) + drawGlyph(glyphId, '#1d4ed8', '#f59e0b');
+    const exA = svgWrap(baseSvg, 86, 86);
+    const exB = svgWrap(d4TransformChain(baseSvg, ops), 86, 86);
+    const tA = svgWrap(targetSvg, 86, 86);
+    const ansSig = d4Signature(ops);
+    const ansSvg = svgWrap(d4TransformChain(targetSvg, ops), 92, 92);
+
+    const opts = [{ svg: ansSvg, key: ansSig, ok: true }];
+    // Add reversed-order non-commutative trap!
+    if(ops.length >= 2){
+      const revOps = ops.slice().reverse();
+      const revSig = d4Signature(revOps);
+      if(revSig !== ansSig){
+        opts.push({ svg: svgWrap(d4TransformChain(targetSvg, revOps), 92, 92), key: revSig, ok: false });
+      }
+    }
+    const extraOpsList = [['I'],['R90'],['R180'],['R270'],['H'],['V'],['D1'],['D2'],['R90','V'],['H','R90']];
+    for(const eo of shuffle(extraOpsList)){
+      if(opts.length>=5) break;
+      const sig = d4Signature(eo);
+      if(!opts.some(o=>o.key===sig)) opts.push({ svg: svgWrap(d4TransformChain(targetSvg, eo), 92, 92), key: sig, ok: false });
+    }
+
+    const stim = `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;">`+
+      `${exA}<span style="font-size:20px;font-weight:900;color:#475569;">→</span>${exB}`+
+      `<span style="font-size:22px;font-weight:900;color:#0284c7;margin:0 4px;">::</span>`+
+      `${tA}<span style="font-size:20px;font-weight:900;color:#475569;">→</span>`+
+      `<div style="width:86px;height:86px;border:2px dashed #0284c7;border-radius:10px;display:grid;place-items:center;font-size:26px;font-weight:900;color:#0284c7;background:#e0f2fe;">?</div></div>`;
+
+    const steps = [{ label:'Awal', svg: svgWrap(targetSvg, 80, 80) }];
+    for(let i=0;i<ops.length;i++){
+      steps.push({ label: `Op ${i+1}: ${D4_OPS[ops[i]].label}`, svg: svgWrap(d4TransformChain(targetSvg, ops.slice(0,i+1)), 80, 80) });
+    }
+    const revCompareSvg = ops.length>=2 ? svgWrap(d4TransformChain(targetSvg, ops.slice().reverse()), 80, 80) : null;
+
+    return {
+      category: 'analogi', subtype: ops.join('+'), tier,
+      topicLabel: 'Analogi Non-Komutatif (D4)',
+      hash: `analogi|${glyphId}|${frameKind}|${ops.join(',')}`,
+      prompt: 'Tentukan hasil transformasi yang tepat dengan mengikuti urutan operasi dari pasangan pertama!',
+      hint: 'Hati-hati: gabungan rotasi dan pencerminan bersifat NON-KOMUTATIF (urutan pengerjaan memengaruhi hasil akhir).',
+      stimulusHtml: stim,
+      options: opts,
+      explain: `Urutan transformasi yang diterapkan: <strong>${ops.map(o=>D4_OPS[o].label).join(' → ')}</strong>.`+
+               (revCompareSvg ? ' Menukar urutan operasi akan menghasilkan orientasi yang berbeda (pengecoh utama).' : ''),
+      widget: { type: 'analogi_d4', steps, revCompareSvg }
+    };
+  }
+
+  // --- GENERATOR 8 (NEW): Serial Lintasan Grid & Biner ---
+  function genGridBin(tier){
+    const sub = tier==='std' ? 'grid' : (tier==='hots' ? pick(['grid','bin']) : pick(['grid','bin','token']));
+    if(sub==='grid'){
+      const N = tier==='std' ? 3 : (tier==='hots' ? 4 : 5);
+      const path = [];
+      // Snake (boustrophedon) path starting at random row offset
+      for(let r=0;r<N;r++){
+        if(r%2===0) for(let c=0;c<N;c++) path.push([r,c]);
+        else for(let c=N-1;c>=0;c--) path.push([r,c]);
+      }
+      const startIdx = randInt(0, Math.max(0, path.length-6));
+      const frames = [];
+      const deltas = [];
+      function drawGrid(r,c){
+        let out = '';
+        const cs = 80 / N;
+        for(let i=0;i<=N;i++){
+          out += `<line x1="${10+i*cs}" y1="10" x2="${10+i*cs}" y2="90" stroke="#94a3b8" stroke-width="1"/>`;
+          out += `<line x1="10" y1="${10+i*cs}" x2="90" y2="${10+i*cs}" stroke="#94a3b8" stroke-width="1"/>`;
+        }
+        out += `<circle cx="${10+(c+0.5)*cs}" cy="${10+(r+0.5)*cs}" r="${cs*0.33}" fill="#0284c7"/>`;
+        return svgWrap(out, 88, 88);
+      }
+      for(let i=0;i<5;i++){
+        const [r,c] = path[startIdx+i];
+        frames.push(drawGrid(r,c));
+        if(i>0) deltas.push(`Pola ular (${r},${c})`);
+      }
+      const [ar,ac] = path[startIdx+4];
+      const opts = [{ svg: frames[4], key: `${ar},${ac}`, ok: true }];
+      for(const [dr,dc] of shuffle([[0,1],[0,-1],[1,0],[-1,0],[1,1],[-1,-1]])){
+        if(opts.length>=5) break;
+        const nr = Math.max(0,Math.min(N-1, ar+dr)), nc = Math.max(0,Math.min(N-1, ac+dc));
+        const k = `${nr},${nc}`;
+        if(!opts.some(o=>o.key===k)) opts.push({ svg: drawGrid(nr,nc), key: k, ok: false });
+      }
+      const stim = `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;">`+
+        frames.slice(0,4).map((s,i)=>`<div style="text-align:center;">${s}<div style="font-size:10px;font-weight:700;color:#475569;">${i+1}</div></div>`).join('<span style="font-weight:800;color:#64748b;">→</span>')+
+        `<span style="font-weight:800;color:#64748b;">→</span>`+
+        `<div style="width:88px;height:88px;border:2px dashed #0284c7;border-radius:10px;display:grid;place-items:center;font-size:26px;font-weight:900;color:#0284c7;background:#e0f2fe;">?</div></div>`;
+      return {
+        category: 'gridbin', subtype: 'snake'+N, tier,
+        topicLabel: `Lintasan Grid ${N}×${N}`,
+        hash: `gridbin|snake|${N}|${startIdx}`,
+        prompt: `Amati lintasan titik pada kisi ${N}×${N}. Tentukan posisi titik pada langkah ke-5!`,
+        hint: 'Titik bergerak mengikuti pola ular (boustrophedon): kanan sampai ujung, turun 1 baris, lalu berbalik kiri.',
+        stimulusHtml: stim,
+        options: opts,
+        explain: `Pada lintasan ular (<em>boustrophedon</em>) kisi ${N}×${N}, titik bergerak kontinu 1 langkah tiap frame dan mencapai baris ${ar+1}, kolom ${ac+1} pada frame ke-5.`,
+        widget: { type: 'serial_frames', frames, deltas }
+      };
+    }
+
+    // Shift-Register Biner / Johnson
+    const isJohnson = tier==='gm';
+    const len = tier==='gm' ? 5 : 4;
+    let bits = Array.from({length:len}, ()=>randInt(0,1));
+    if(bits.every(b=>b===bits[0])) bits[0] = 1-bits[0];
+    function stepBits(arr){
+      const out = arr.slice(1);
+      out.push(isJohnson ? (1-arr[0]) : arr[0]);
+      return out;
+    }
+    function drawBits(arr){
+      const cw = 76 / arr.length;
+      let out = '';
+      arr.forEach((b,i)=>{
+        out += `<rect x="${12+i*cw}" y="34" width="${cw-2}" height="32" rx="4" fill="${b?'#0f172a':'#ffffff'}" stroke="#334155" stroke-width="2"/>`;
+      });
+      return svgWrap(out, 96, 68);
+    }
+    const seq = [bits];
+    for(let i=0;i<4;i++) seq.push(stepBits(seq[seq.length-1]));
+    const frames = seq.map(drawBits);
+    const ansKey = seq[4].join('');
+    const opts = [{ svg: frames[4], key: ansKey, ok: true }];
+    for(let i=0;i<seq[4].length;i++){
+      if(opts.length>=5) break;
+      const d = seq[4].slice(); d[i] = 1-d[i];
+      const k = d.join('');
+      if(!opts.some(o=>o.key===k)) opts.push({ svg: drawBits(d), key: k, ok: false });
+    }
+    while(opts.length<5){
+      const d = seq[4].slice().reverse(); const k = d.join('');
+      if(!opts.some(o=>o.key===k)) opts.push({ svg: drawBits(d), key: k, ok: false });
+      else break;
+    }
+    const stim = `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;">`+
+      frames.slice(0,4).map((s,i)=>`<div style="text-align:center;">${s}<div style="font-size:10px;font-weight:700;color:#475569;">${i+1}</div></div>`).join('<span style="font-weight:800;color:#64748b;">→</span>')+
+      `<span style="font-weight:800;color:#64748b;">→</span>`+
+      `<div style="width:96px;height:68px;border:2px dashed #0284c7;border-radius:10px;display:grid;place-items:center;font-size:24px;font-weight:900;color:#0284c7;background:#e0f2fe;">?</div></div>`;
+    return {
+      category: 'gridbin', subtype: isJohnson?'johnson':'shift', tier,
+      topicLabel: isJohnson ? 'Johnson Shift-Register' : 'Shift-Register Biner',
+      hash: `gridbin|${isJohnson?'j':'s'}|${bits.join('')}`,
+      prompt: 'Tentukan pola kotak hitam/putih pada langkah ke-5!',
+      hint: isJohnson ? 'Semua bit geser ke kiri; bit paling kiri dibalik warnanya lalu masuk ke kanan.' : 'Semua kotak bergeser 1 langkah ke kiri secara melingkar (wrap).',
+      stimulusHtml: stim,
+      options: opts,
+      explain: isJohnson ? 'Aturan <strong>Johnson Shift-Register</strong>: setiap langkah seluruh bit digeser ke kiri, dan bit yang keluar di sebelah kiri dinegasi (hitam↔putih) sebelum masuk ke posisi paling kanan.' : 'Aturan <strong>Shift-Register</strong>: seluruh bit digeser 1 kolom ke kiri dengan bit terdepan berpindah ke ujung kanan.',
+      widget: { type: 'serial_frames', frames, deltas: ['Geser kiri','Geser kiri','Geser kiri','Geser kiri'] }
+    };
+  }
+
+  // --- GENERATOR 9 (NEW): Matriks Rantai 2 Tahap, XNOR, Selisih & Heatmap 3x3 ---
+  function genMat2(tier){
+    const sub = tier==='std' ? 'xnor' : (tier==='hots' ? pick(['xnor','diff']) : pick(['chain','heatmap']));
+    if(sub==='heatmap'){
+      const g1 = Array.from({length:9}, ()=>randInt(0,1));
+      const g2 = Array.from({length:9}, ()=>randInt(0,1));
+      const sum = g1.map((v,i)=>v+g2[i]);
+      function drawHeat(arr, showNum=false){
+        let out = '';
+        const cols = ['#ffffff','#38bdf8','#ef4444'];
+        for(let i=0;i<9;i++){
+          const r = Math.floor(i/3), c = i%3;
+          out += `<rect x="${11+c*26}" y="${11+r*26}" width="26" height="26" fill="${cols[arr[i]]}" stroke="#334155" stroke-width="1.5"/>`;
+          if(showNum){
+            out += `<text x="${24+c*26}" y="${28+r*26}" text-anchor="middle" font-size="12" font-weight="800" fill="${arr[i]===0?'#334155':'#fff'}">${arr[i]}</text>`;
+          }
+        }
+        return svgWrap(out, 88, 88);
+      }
+      const opts = [{ svg: drawHeat(sum,false), key: sum.join(''), ok: true }];
+      for(let k=0;k<4;k++){
+        const d = sum.slice();
+        const idx = (k*2+1)%9;
+        d[idx] = (d[idx]+1)%3;
+        opts.push({ svg: drawHeat(d,false), key: d.join(''), ok: false });
+      }
+      const stim = `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;">`+
+        `${drawHeat(g1)}<span style="font-size:20px;font-weight:900;color:#475569;">+</span>${drawHeat(g2)}`+
+        `<span style="font-size:20px;font-weight:900;color:#475569;">=</span>`+
+        `<div style="width:88px;height:88px;border:2px dashed #0284c7;border-radius:10px;display:grid;place-items:center;font-size:26px;font-weight:900;color:#0284c7;background:#e0f2fe;">?</div></div>`;
+      return {
+        category: 'mat2', subtype: 'heatmap', tier,
+        topicLabel: 'Heatmap Tumpang Tindih 3×3',
+        hash: `mat2|heat|${g1.join('')}|${g2.join('')}`,
+        prompt: 'Gabungkan kedua grid 3×3 (0 = putih, 1 = biru, 2 = merah). Tentukan hasil heatmap yang tepat!',
+        hint: 'Jumlahkan nilai tiap sel di posisi yang sama: 0+0=putih, 1+0=biru, 1+1=merah.',
+        stimulusHtml: stim,
+        options: opts,
+        explain: 'Setiap sel pada grid hasil merupakan penjumlahan tumpukan kedua grid awal: <strong>0 = putih</strong>, <strong>1 = biru</strong>, dan <strong>2 = merah</strong>.',
+        widget: {
+          type: 'heatmap',
+          k1: drawHeat(g1, false), k2: drawHeat(g2, false), res: drawHeat(sum, false),
+          k1n: drawHeat(g1, true), k2n: drawHeat(g2, true), resn: drawHeat(sum, true)
+        }
+      };
+    }
+
+    const maskA = randInt(1, 254), maskB = randInt(1, 254);
+    let r3 = 0, opLabel = '', remMask = 0;
+    if(sub==='xnor'){
+      r3 = ~(maskA ^ maskB) & 255; opLabel = 'XNOR';
+      remMask = maskA ^ maskB;
+    } else if(sub==='diff'){
+      r3 = maskA & (~maskB & 255); opLabel = 'K1 \\ K2';
+      remMask = maskA & maskB;
+    } else {
+      r3 = rotMask(maskA ^ maskB, 2); opLabel = '(K1 XOR K2) + R90° CW';
+      remMask = maskA & maskB;
+    }
+    const opts = [{ svg: svgWrap(drawSegMask(r3), 90, 90), key: String(r3), ok: true }];
+    for(const c of [maskA^maskB, maskA|maskB, maskA&maskB, rotMask(r3,2), rotMask(r3,4), r3^1, r3^4]){
+      if(opts.length>=5) break;
+      if(!opts.some(o=>o.key===String(c))) opts.push({ svg: svgWrap(drawSegMask(c), 90, 90), key: String(c), ok: false });
+    }
+    const stim = `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;">`+
+      `${svgWrap(drawSegMask(maskA), 86, 86)}<span style="font-size:13px;font-weight:800;color:#475569;padding:4px 8px;background:#e2e8f0;border-radius:6px;">${opLabel}</span>${svgWrap(drawSegMask(maskB), 86, 86)}`+
+      `<span style="font-size:20px;font-weight:900;color:#475569;">=</span>`+
+      `<div style="width:86px;height:86px;border:2px dashed #0284c7;border-radius:10px;display:grid;place-items:center;font-size:26px;font-weight:900;color:#0284c7;background:#e0f2fe;">?</div></div>`;
+    return {
+      category: 'mat2', subtype: sub, tier,
+      topicLabel: `Matriks ${opLabel}`,
+      hash: `mat2|${sub}|${maskA}|${maskB}`,
+      prompt: `Terapkan operasi <strong>${opLabel}</strong> pada K1 dan K2 untuk menentukan hasil yang tepat!`,
+      hint: sub==='xnor' ? 'Segmen muncul jika K1 & K2 sama (sama-sama ada atau sama-sama kosong).' :
+            sub==='diff' ? 'Ambil hanya segmen yang ada di K1 tetapi TIDAK ada di K2.' :
+            'Lakukan XOR dahulu, lalu putar hasilnya 90° searah jarum jam.',
+      stimulusHtml: stim,
+      options: opts,
+      explain: `Operasi <strong>${opLabel}</strong> menghasilkan segmen akhir sesuai diagram dekomposisi di bawah.`,
+      widget: {
+        type: 'matrix_decomp', opLabel,
+        k1Svg: svgWrap(drawSegMask(maskA), 86, 86),
+        k2Svg: svgWrap(drawSegMask(maskB), 86, 86),
+        resSvg: svgWrap(drawSegMask(r3), 86, 86),
+        resHighlightSvg: svgWrap(drawSegMask(r3, { color:'#059669', removedMask: remMask }), 86, 86)
+      }
+    };
+  }
+
+  // --- GENERATOR 10 (NEW): Kubus 3D "KECUALI" & Deduksi Dadu ---
+  function genKubusExc(tier){
+    const net = pick(NET_LAYOUTS);
+    const syms = shuffle(CUBE_SYM_DEFS).slice(0,6);
+    const faceKeys = ['F','B','U','D','R','L'];
+    const faceMap = {};
+    faceKeys.forEach((k,i)=>{ faceMap[k] = { sym: syms[i].id, rot: randInt(0,3), bg: FACE_COLORS[i] }; });
+    const rots = shuffle(SO3_24).slice(0,5);
+    const opts = [];
+    // 4 valid SO(3) cubes + 1 invalid mirror-flipped cube (KECUALI)
+    for(let i=0;i<4;i++){
+      opts.push({ svg: renderCubeSO3(faceMap, rots[i], { size: 100 }), key: 'valid'+i, ok: false });
+    }
+    const badSvg = renderCubeSO3(faceMap, rots[4], { size: 100, mirrorFlip: true });
+    opts.push({ svg: badSvg, key: 'exc', ok: true });
+
+    return {
+      category: 'kubusexc', subtype: 'except', tier,
+      topicLabel: 'Kubus 3D "KECUALI"',
+      hash: `kubusexc|${net.name}|${faceKeys.map(k=>faceMap[k].sym+faceMap[k].rot).join('')}`,
+      prompt: 'Empat opsi merupakan hasil lipatan valid dari jaring-jaring ini. Manakah SATU kubus yang TIDAK MUNGKIN (KECUALI)?',
+      hint: 'Cari kubus yang urutan sisi/orientasinya terbalik cermin (chirality flip).',
+      stimulusHtml: renderCubeNet(net, faceMap, 44),
+      options: opts,
+      explain: `Keempat kubus lainnya memenuhi rotasi proper <strong>SO(3)</strong> (det = +1). Satu opsi pengecoh (jawaban benar) merupakan hasil <strong>bayangan cermin</strong> yang mustahil dibentuk dari lipatan sisi luar.`,
+      widget: { type: 'cube3d', faceMap, initRot: rots[4], badCompare: badSvg }
+    };
+  }
+
+  const GEN_MAP = {
+    serial: genSerial,
+    matlog: genMatlog,
+    latin: genLatin,
+    matcalc: genMatcalc,
+    kubus: genKubus,
+    lipat: genLipat,
+    analogi: genAnalogi,
+    gridbin: genGridBin,
+    mat2: genMat2,
+    kubusexc: genKubusExc
+  };
+
+  function generateOne(topicId, tier, useAntiDup=false){
+    const chosen = (topicId === 'all') ? pick(Object.keys(GEN_MAP)) : topicId;
+    const fn = GEN_MAP[chosen] || genSerial;
+    let q = null;
+    const maxTries = useAntiDup ? 40 : 1;
+    for(let i=0;i<maxTries;i++){
+      q = fn(tier);
+      // Shuffle options & record correct letter
+      q.options = shuffle(q.options);
+      q.correctIdx = q.options.findIndex(o=>o.ok);
+      if(!useAntiDup || !persist.recentHashes.includes(q.hash)) break;
+    }
+    if(useAntiDup && q) pushHash(q.hash);
+    return q;
+  }
+
+  /* =====================================================================
+     5. 10 DETERMINISTIC PACKETS (P1-P10, 100 SOAL TOTAL)
+     ===================================================================== */
+  const PACKET_SPECS = [
+    { id:1, name:'P1', tierLabel:'Standar', tier:'std', mins:9,  topics:['serial','matlog','latin','matcalc','kubus','lipat','analogi','gridbin','mat2','serial'] },
+    { id:2, name:'P2', tierLabel:'HOTS',    tier:'hots',mins:10, topics:['serial','matlog','lipat','analogi','gridbin','mat2','kubus','kubusexc','latin','matcalc'] },
+    { id:3, name:'P3', tierLabel:'Master',  tier:'gm',  mins:11, topics:['lipat','analogi','gridbin','mat2','kubusexc','serial','matlog','kubus','latin','matcalc'] },
+    { id:4, name:'P4', tierLabel:'Grandmaster',tier:'gm',mins:11,topics:['kubusexc','mat2','lipat','analogi','gridbin','kubus','matlog','serial','mat2','lipat'] },
+    { id:5, name:'P5', tierLabel:'Standar', tier:'std', mins:9,  topics:['serial','matcalc','latin','matlog','lipat','gridbin','analogi','kubus','mat2','serial'] },
+    { id:6, name:'P6', tierLabel:'Standar', tier:'std', mins:9,  topics:['matcalc','serial','matlog','latin','kubus','lipat','gridbin','analogi','mat2','kubus'] },
+    { id:7, name:'P7', tierLabel:'Matriks 3×3',tier:'hots',mins:10,topics:['matlog','latin','matcalc','mat2','matlog','latin','mat2','matcalc','matlog','mat2'] },
+    { id:8, name:'P8', tierLabel:'HOTS',    tier:'hots',mins:10, topics:['analogi','lipat','gridbin','mat2','kubusexc','serial','matlog','latin','kubus','analogi'] },
+    { id:9, name:'P9', tierLabel:'Master',  tier:'gm',  mins:11, topics:['gridbin','analogi','lipat','kubusexc','mat2','serial','kubus','matlog','latin','gridbin'] },
+    { id:10,name:'P10',tierLabel:'Grandmaster',tier:'gm',mins:11,topics:['kubusexc','lipat','analogi','mat2','gridbin','kubusexc','mat2','analogi','lipat','gridbin'] }
+  ];
+
+  const packetCache = {};
+  function getPacketQuestions(pktId){
+    if(packetCache[pktId]) return packetCache[pktId];
+    const spec = PACKET_SPECS.find(p=>p.id===pktId) || PACKET_SPECS[0];
+    const prevRng = _rng;
+    _rng = mulberry32(202600 + pktId * 1337);
+    const qs = [];
+    // Balanced A-E answer key target: 2 each
+    const keyTargets = shuffle([0,0,1,1,2,2,3,3,4,4]);
+    for(let i=0;i<10;i++){
+      const q = generateOne(spec.topics[i], spec.tier, false);
+      // Swap correct option into keyTargets[i]
+      const targetIdx = keyTargets[i];
+      const curIdx = q.correctIdx;
+      [q.options[curIdx], q.options[targetIdx]] = [q.options[targetIdx], q.options[curIdx]];
+      q.correctIdx = targetIdx;
+      qs.push(q);
+    }
+    _rng = prevRng;
+    packetCache[pktId] = qs;
+    return qs;
+  }
+
+  /* =====================================================================
+     6. APP STATE & UI RENDERING
+     ===================================================================== */
+  let mode = 'unlimited'; // 'practice' | 'cat' | 'unlimited'
+  let activePacketId = 1;
+  let pktQuestions = [];
+  let pktIdx = 0;
+  let pktAnswers = {}; // idx -> chosenOptionIdx
+  let pktFinished = false;
+  let catTimerId = null;
+  let catSecondsLeft = 600;
+
+  // Unlimited session state
+  let ulQuestion = null;
+  let ulAnswered = false;
+  let ulChosenIdx = null;
+  let ulSessionCorrect = 0;
+  let ulSessionTotal = 0;
+  let ulStreak = 0;
+
+  // Interactive widget timers
+  let widgetTimer = null;
+  function clearWidgetTimer(){ if(widgetTimer){ clearInterval(widgetTimer); widgetTimer = null; } }
+
+  function tierNameFromLevel(lv){ return lv===1 ? 'Standar' : (lv===2 ? 'HOTS' : 'Grandmaster'); }
+  function tierKeyFromLevel(lv){ return lv===1 ? 'std' : (lv===2 ? 'hots' : 'gm'); }
+  function activeUnlimitedTierKey(){
+    if(persist.selectedTier === 'adaptive') return tierKeyFromLevel(persist.adaptiveLevel);
+    return persist.selectedTier;
+  }
+
+  function updateMetricsUI(){
+    document.getElementById('mSessionScore').textContent = `${ulSessionCorrect} / ${ulSessionTotal}`;
+    const acc = ulSessionTotal ? Math.round((ulSessionCorrect/ulSessionTotal)*100) : 0;
+    document.getElementById('mAccuracy').textContent = `${acc}%`;
+    document.getElementById('mStreak').textContent = `${ulStreak} / ${persist.bestStreak}`;
+    document.getElementById('mTotal').textContent = `${persist.totalCorrect} / ${persist.totalAnswered}`;
+    document.getElementById('mHighScore').textContent = `${persist.highScoreSession}`;
+    document.getElementById('mUnique').textContent = `${persist.recentHashes.length} / ${MAX_HASHES} unik`;
+
+    const adpInd = document.getElementById('adaptiveIndicator');
+    if(persist.selectedTier === 'adaptive'){
+      adpInd.style.display = 'flex';
+      document.getElementById('adpLevelName').textContent = tierNameFromLevel(persist.adaptiveLevel);
+      document.getElementById('adpProgFill').style.width = `${Math.min(100, (persist.adaptiveOkStreak/3)*100)}%`;
+      document.getElementById('adpProgText').textContent = `${persist.adaptiveOkStreak}/3`;
+    } else {
+      adpInd.style.display = 'none';
+    }
+  }
+
+  function buildPacketButtons(){
+    const wrap = document.getElementById('packetButtons');
+    wrap.innerHTML = '';
+    for(const p of PACKET_SPECS){
+      const b = document.createElement('button');
+      b.className = 'pkt-btn' + (p.id===activePacketId ? ' active' : '');
+      b.innerHTML = `${p.name}<span class="pkt-tier">${p.tierLabel}</span>`;
+      b.addEventListener('click', ()=>{
+        activePacketId = p.id;
+        buildPacketButtons();
+        startPacketMode();
+      });
+      wrap.appendChild(b);
+    }
+  }
+
+  function buildTopicChips(){
+    const wrap = document.getElementById('topicChips');
+    wrap.innerHTML = '';
+    for(const t of TOPICS){
+      const b = document.createElement('button');
+      b.className = 'chip' + (persist.selectedTopic===t.id ? ' active' : '');
+      b.textContent = t.label;
+      b.addEventListener('click', ()=>{
+        persist.selectedTopic = t.id;
+        savePersist();
+        buildTopicChips();
+        nextUnlimitedQuestion();
+      });
+      wrap.appendChild(b);
+    }
+  }
+
+  function updateTierButtons(){
+    document.querySelectorAll('#tierSelector .seg-btn').forEach(btn=>{
+      btn.classList.toggle('active', btn.dataset.tier === persist.selectedTier);
+    });
+    updateMetricsUI();
+  }
+
+  function startCatTimer(mins){
+    clearInterval(catTimerId);
+    catSecondsLeft = mins * 60;
+    const pill = document.getElementById('catTimer');
+    pill.style.display = 'inline-block';
+    function tick(){
+      const m = Math.floor(catSecondsLeft/60);
+      const s = catSecondsLeft % 60;
+      pill.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      pill.classList.toggle('danger', catSecondsLeft <= 60);
+      if(catSecondsLeft <= 0){
+        clearInterval(catTimerId);
+        finishPacket();
+      }
+      catSecondsLeft--;
+    }
+    tick();
+    catTimerId = setInterval(tick, 1000);
+  }
+
+  function startPacketMode(){
+    clearInterval(catTimerId);
+    pktQuestions = getPacketQuestions(activePacketId);
+    pktIdx = 0;
+    pktAnswers = {};
+    pktFinished = false;
+    document.getElementById('summaryCard').style.display = 'none';
+    document.getElementById('questionCard').style.display = 'block';
+    if(mode==='cat'){
+      const spec = PACKET_SPECS.find(p=>p.id===activePacketId);
+      startCatTimer(spec.mins);
+    } else {
+      document.getElementById('catTimer').style.display = 'none';
+    }
+    renderCurrentQuestion();
+  }
+
+  function finishPacket(){
+    clearInterval(catTimerId);
+    pktFinished = true;
+    let correct = 0;
+    pktQuestions.forEach((q,i)=>{ if(pktAnswers[i]===q.correctIdx) correct++; });
+    document.getElementById('summaryTitle').textContent = `Hasil ${mode==='cat'?'Simulasi CAT':'Latihan'} Paket ${activePacketId}`;
+    document.getElementById('summaryScore').textContent = `${correct} / ${pktQuestions.length}`;
+    document.getElementById('summarySub').textContent = `Akurasi: ${Math.round((correct/pktQuestions.length)*100)}% • Skor Estimasi TIU: ${correct*5}`;
+    document.getElementById('questionCard').style.display = 'none';
+    document.getElementById('summaryCard').style.display = 'block';
+  }
+
+  function nextUnlimitedQuestion(){
+    clearWidgetTimer();
+    ulQuestion = generateOne(persist.selectedTopic, activeUnlimitedTierKey(), true);
+    ulAnswered = false;
+    ulChosenIdx = null;
+    updateMetricsUI();
+    renderCurrentQuestion();
+  }
+
+  function renderCurrentQuestion(){
+    clearWidgetTimer();
+    const q = (mode==='unlimited') ? ulQuestion : pktQuestions[pktIdx];
+    if(!q) return;
+
+    const chosen = (mode==='unlimited') ? ulChosenIdx : pktAnswers[pktIdx];
+    const showResult = (mode==='unlimited') ? ulAnswered : (mode==='practice' ? chosen!==undefined : pktFinished);
+
+    // Badges
+    const badgesEl = document.getElementById('qBadges');
+    const tierCls = q.tier==='std'?'badge-std':(q.tier==='hots'?'badge-hots':'badge-gm');
+    const tierTxt = q.tier==='std'?'Standar':(q.tier==='hots'?'HOTS':'Grandmaster');
+    let bh = `<span class="badge badge-num">${mode==='unlimited' ? 'Soal #'+(ulSessionTotal+(ulAnswered?0:1)) : `Paket ${activePacketId} • ${pktIdx+1}/10`}</span>`;
+    bh += `<span class="badge ${tierCls}">${tierTxt}</span>`;
+    if(!persist.hideTopicTag){
+      bh += `<span class="badge badge-topic">${q.topicLabel}</span>`;
+    }
+    badgesEl.innerHTML = bh;
+
+    document.getElementById('qPrompt').innerHTML = q.prompt;
+    const hintBox = document.getElementById('hintBox');
+    hintBox.textContent = 'Petunjuk: ' + q.hint;
+    hintBox.classList.remove('show');
+
+    document.getElementById('stimulusBox').innerHTML = q.stimulusHtml;
+
+    // Options
+    const grid = document.getElementById('optionsGrid');
+    grid.innerHTML = '';
+    const letters = ['A','B','C','D','E'];
+    q.options.forEach((opt, i)=>{
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      if(showResult){
+        if(i === q.correctIdx) btn.classList.add('correct');
+        else if(i === chosen) btn.classList.add('wrong');
+      } else if(i === chosen){
+        btn.classList.add('selected');
+      }
+      if(showResult) btn.disabled = true;
+      btn.innerHTML = `<div class="opt-key"><span>${letters[i]}</span><span>${showResult && i===q.correctIdx?'✔':(showResult && i===chosen?'✖':'')}</span></div>`+
+                      `<div class="opt-svg-wrap">${opt.svg}</div>`;
+      btn.addEventListener('click', ()=> handleSelectOption(i));
+      grid.appendChild(btn);
+    });
+
+    // Buttons
+    document.getElementById('btnPrev').style.display = (mode!=='unlimited' && pktIdx>0) ? 'inline-flex' : 'none';
+    document.getElementById('btnFinishCat').style.display = (mode==='cat' && !pktFinished && pktIdx===9) ? 'inline-flex' : 'none';
+    document.getElementById('btnNext').style.display = (mode==='cat' && !pktFinished && pktIdx===9) ? 'none' : 'inline-flex';
+    document.getElementById('btnNext').textContent = mode==='unlimited' ? 'Soal Berikutnya ➜' : (pktIdx===9 ? 'Lihat Ringkasan ➜' : 'Berikutnya ➜');
+
+    // Dots for Packet modes
+    const dots = document.getElementById('navDots');
+    if(mode==='unlimited'){
+      dots.style.display = 'none';
+    } else {
+      dots.style.display = 'flex';
+      dots.innerHTML = '';
+      pktQuestions.forEach((pq, i)=>{
+        const d = document.createElement('button');
+        d.className = 'dot-btn';
+        if(i===pktIdx) d.classList.add('current');
+        if(pktAnswers[i]!==undefined){
+          if(mode==='practice' || pktFinished){
+            d.classList.add(pktAnswers[i]===pq.correctIdx ? 'ok' : 'bad');
+          } else {
+            d.classList.add('answered');
+          }
+        }
+        d.textContent = i+1;
+        d.addEventListener('click', ()=>{ pktIdx = i; renderCurrentQuestion(); });
+        dots.appendChild(d);
+      });
+    }
+
+    // Explanation panel
+    const exp = document.getElementById('explainPanel');
+    if(showResult){
+      exp.classList.add('show');
+      const isOk = chosen === q.correctIdx;
+      const st = document.getElementById('explainStatus');
+      st.textContent = chosen===undefined ? 'Belum Dijawab' : (isOk ? '🎉 Jawaban Benar!' : '❌ Kurang Tepat');
+      st.className = 'explain-status ' + (isOk ? 'ok' : 'bad');
+      document.getElementById('explainKey').textContent = `Kunci: ${letters[q.correctIdx]}`;
+      document.getElementById('explainText').innerHTML = q.explain;
+      renderInteractiveWidget(q.widget);
+    } else {
+      exp.classList.remove('show');
+      document.getElementById('interactiveWidgetRoot').innerHTML = '';
+    }
+  }
+
+  function handleSelectOption(idx){
+    const q = (mode==='unlimited') ? ulQuestion : pktQuestions[pktIdx];
+    if(!q) return;
+
+    if(mode==='unlimited'){
+      if(ulAnswered) return;
+      ulAnswered = true;
+      ulChosenIdx = idx;
+      const isOk = (idx === q.correctIdx);
+      ulSessionTotal++;
+      persist.totalAnswered++;
+      if(isOk){
+        ulSessionCorrect++;
+        persist.totalCorrect++;
+        ulStreak++;
+        if(ulSessionCorrect > persist.highScoreSession) persist.highScoreSession = ulSessionCorrect;
+        if(ulStreak > persist.bestStreak) persist.bestStreak = ulStreak;
+        if(persist.selectedTier === 'adaptive'){
+          persist.adaptiveOkStreak++;
+          persist.adaptiveBadStreak = 0;
+          if(persist.adaptiveOkStreak >= 3){
+            persist.adaptiveOkStreak = 0;
+            if(persist.adaptiveLevel < 3){
+              persist.adaptiveLevel++;
+              showToast(`⬆️ Naik Tier! Level Adaptif sekarang: ${tierNameFromLevel(persist.adaptiveLevel)}`);
+            }
+          }
+        }
+      } else {
+        ulStreak = 0;
+        if(persist.selectedTier === 'adaptive'){
+          persist.adaptiveBadStreak++;
+          persist.adaptiveOkStreak = 0;
+          if(persist.adaptiveBadStreak >= 2){
+            persist.adaptiveBadStreak = 0;
+            if(persist.adaptiveLevel > 1){
+              persist.adaptiveLevel--;
+              showToast(`⬇️ Turun Tier agar optimal: ${tierNameFromLevel(persist.adaptiveLevel)}`);
+            }
+          }
+        }
+      }
+      savePersist();
+      updateMetricsUI();
+      renderCurrentQuestion();
+    } else {
+      if(mode==='practice' && pktAnswers[pktIdx]!==undefined) return;
+      if(pktFinished) return;
+      pktAnswers[pktIdx] = idx;
+      renderCurrentQuestion();
+    }
+  }
+
+  /* =====================================================================
+     7. INTERACTIVE VISUAL DISCUSSION WIDGETS
+     ===================================================================== */
+  function renderInteractiveWidget(w){
+    const root = document.getElementById('interactiveWidgetRoot');
+    root.innerHTML = '';
+    if(!w) return;
+
+    if(w.type === 'serial_frames'){
+      let cur = 0;
+      let playing = false;
+      const box = document.createElement('div');
+      box.className = 'widget-box';
+      box.innerHTML = `<div class="widget-head">
+        <span class="widget-title">🎬 Animasi Pola Frame-by-Frame</span>
+        <div class="widget-controls">
+          <button class="btn btn-sm" id="wfPrev">◀</button>
+          <button class="btn btn-sm btn-primary" id="wfPlay">▶ Putar Pola</button>
+          <button class="btn btn-sm" id="wfNext">▶</button>
+        </div>
+      </div>
+      <div class="widget-stage" id="wfStage"></div>
+      <div class="widget-note" id="wfNote"></div>`;
+      root.appendChild(box);
+      function paint(){
+        const stage = box.querySelector('#wfStage');
+        stage.innerHTML = w.frames.map((s,i)=>
+          `<div class="frame-card ${i===cur?'active':''}">
+            ${s}
+            <div class="frame-label">${i===4?'5 (Jawaban)':`Frame ${i+1}`}</div>
+            <div class="frame-delta">${i>0?(w.deltas[i-1]||''):'Awal'}</div>
+          </div>`
+        ).join('');
+        box.querySelector('#wfNote').textContent = `Langkah aktif: Frame ${cur+1} dari ${w.frames.length}`;
+      }
+      paint();
+      box.querySelector('#wfPrev').onclick = ()=>{ cur = (cur - 1 + w.frames.length)%w.frames.length; paint(); };
+      box.querySelector('#wfNext').onclick = ()=>{ cur = (cur + 1)%w.frames.length; paint(); };
+      const playBtn = box.querySelector('#wfPlay');
+      playBtn.onclick = ()=>{
+        if(playing){
+          clearWidgetTimer(); playing = false; playBtn.textContent = '▶ Putar Pola';
+        } else {
+          playing = true; playBtn.textContent = '⏸ Jeda';
+          widgetTimer = setInterval(()=>{ cur = (cur + 1)%w.frames.length; paint(); }, 850);
+        }
+      };
+    }
+
+    else if(w.type === 'matrix_decomp'){
+      let highlight = false;
+      const box = document.createElement('div');
+      box.className = 'widget-box';
+      box.innerHTML = `<div class="widget-head">
+        <span class="widget-title">🧩 Dekomposisi Matriks (${w.opLabel})</span>
+        <button class="btn btn-sm" id="wmToggle">✨ Sorot Elemen Dihapus/Berubah</button>
+      </div>
+      <div class="widget-stage" id="wmStage"></div>
+      <div class="widget-note">Segmen merah putus-putus = elemen yang gugur / saling menghapus.</div>`;
+      root.appendChild(box);
+      function paint(){
+        box.querySelector('#wmStage').innerHTML =
+          `<div style="text-align:center;">${w.k1Svg}<div class="frame-label">K1</div></div>`+
+          `<span style="font-weight:900;color:#475569;">${w.opLabel}</span>`+
+          `<div style="text-align:center;">${w.k2Svg}<div class="frame-label">K2</div></div>`+
+          `<span style="font-weight:900;color:#475569;">=</span>`+
+          `<div style="text-align:center;">${highlight?w.resHighlightSvg:w.resSvg}<div class="frame-label">Hasil</div></div>`;
+      }
+      paint();
+      box.querySelector('#wmToggle').onclick = ()=>{ highlight = !highlight; paint(); };
+    }
+
+    else if(w.type === 'heatmap'){
+      let showNums = false;
+      const box = document.createElement('div');
+      box.className = 'widget-box';
+      box.innerHTML = `<div class="widget-head">
+        <span class="widget-title">🔥 Dekomposisi Heatmap 3×3</span>
+        <button class="btn btn-sm" id="whToggle">🔢 Tampilkan Angka (0/1/2)</button>
+      </div>
+      <div class="widget-stage" id="whStage"></div>`;
+      root.appendChild(box);
+      function paint(){
+        box.querySelector('#whStage').innerHTML =
+          `<div style="text-align:center;">${showNums?w.k1n:w.k1}<div class="frame-label">K1</div></div>`+
+          `<span style="font-weight:900;">+</span>`+
+          `<div style="text-align:center;">${showNums?w.k2n:w.k2}<div class="frame-label">K2</div></div>`+
+          `<span style="font-weight:900;">=</span>`+
+          `<div style="text-align:center;">${showNums?w.resn:w.res}<div class="frame-label">Hasil</div></div>`;
+      }
+      paint();
+      box.querySelector('#whToggle').onclick = ()=>{ showNums = !showNums; paint(); };
+    }
+
+    else if(w.type === 'paper_fold'){
+      let cur = 0;
+      const box = document.createElement('div');
+      box.className = 'widget-box';
+      box.innerHTML = `<div class="widget-head">
+        <span class="widget-title">📄 Simulasi Lipat-Buka Interaktif</span>
+        <div class="widget-controls">
+          <button class="btn btn-sm" id="wpPlay">▶ Animasi Buka</button>
+          <span id="wpBtns"></span>
+        </div>
+      </div>
+      <div class="widget-stage" id="wpStage"></div>
+      <div class="widget-note">Titik biru = lubang asli • Titik oranye = bayangan hasil pantulan lipatan.</div>`;
+      root.appendChild(box);
+      const btnsWrap = box.querySelector('#wpBtns');
+      w.stages.forEach((st, i)=>{
+        const b = document.createElement('button');
+        b.className = 'btn btn-sm';
+        b.textContent = st.label;
+        b.onclick = ()=>{ clearWidgetTimer(); cur = i; paint(); };
+        btnsWrap.appendChild(b);
+      });
+      function paint(){
+        box.querySelector('#wpStage').innerHTML = `<div style="text-align:center;">${w.stages[cur].svg}<div class="frame-label" style="margin-top:4px;">${w.stages[cur].label}</div></div>`;
+      }
+      paint();
+      box.querySelector('#wpPlay').onclick = ()=>{
+        clearWidgetTimer(); cur = 0; paint();
+        widgetTimer = setInterval(()=>{
+          cur++;
+          if(cur >= w.stages.length){ clearWidgetTimer(); return; }
+          paint();
+        }, 900);
+      };
+    }
+
+    else if(w.type === 'analogi_d4'){
+      let cur = 0;
+      let showRev = false;
+      const box = document.createElement('div');
+      box.className = 'widget-box';
+      box.innerHTML = `<div class="widget-head">
+        <span class="widget-title">🔄 Alur Transformasi D4</span>
+        <div class="widget-controls">
+          <button class="btn btn-sm btn-primary" id="waPlay">▶ Putar Transformasi</button>
+          ${w.revCompareSvg ? `<button class="btn btn-sm" id="waRev">⚖ Bandingkan Urutan Dibalik</button>` : ''}
+        </div>
+      </div>
+      <div class="widget-stage" id="waStage"></div>`;
+      root.appendChild(box);
+      function paint(){
+        let html = w.steps.map((s,i)=>
+          `<div class="frame-card ${i===cur?'active':''}">${s.svg}<div class="frame-label">${s.label}</div></div>`
+        ).join('<span style="font-weight:900;color:#475569;">→</span>');
+        if(showRev && w.revCompareSvg){
+          html += `<div style="border-left:2px dashed #cbd5e1;padding-left:10px;text-align:center;">
+            <div style="font-weight:900;color:#dc2626;font-size:18px;">≠</div>
+            ${w.revCompareSvg}
+            <div class="frame-label" style="color:#dc2626;">Urutan Dibalik</div>
+          </div>`;
+        }
+        box.querySelector('#waStage').innerHTML = html;
+      }
+      paint();
+      box.querySelector('#waPlay').onclick = ()=>{
+        clearWidgetTimer(); cur = 0; paint();
+        widgetTimer = setInterval(()=>{
+          cur++; if(cur >= w.steps.length){ clearWidgetTimer(); cur = w.steps.length-1; }
+          paint();
+        }, 850);
+      };
+      const rb = box.querySelector('#waRev');
+      if(rb) rb.onclick = ()=>{ showRev = !showRev; paint(); };
+    }
+
+    else if(w.type === 'cube3d'){
+      let rx = -0.52, ry = 0.62;
+      let hlOpp = false;
+      let showCmp = false;
+      const box = document.createElement('div');
+      box.className = 'widget-box';
+      box.innerHTML = `<div class="widget-head">
+        <span class="widget-title">🎲 Viewer Kubus 3D SO(3) Interaktif</span>
+        <div class="widget-controls">
+          <button class="btn btn-sm" id="wcL">◀</button>
+          <button class="btn btn-sm" id="wcU">▲</button>
+          <button class="btn btn-sm" id="wcD">▼</button>
+          <button class="btn btn-sm" id="wcR">▶</button>
+          <button class="btn btn-sm" id="wcReset">↺ Reset</button>
+          <button class="btn btn-sm" id="wcOpp">🎨 Sorot Berlawanan</button>
+          <button class="btn btn-sm" id="wcCmp">⚖ Valid vs Cermin</button>
+        </div>
+      </div>
+      <div class="widget-stage cube-viewer-wrap">
+        <div class="cube-canvas-box" id="wcBox" title="Drag untuk memutar kubus 3D"></div>
+        <div id="wcCmpBox" style="display:none;text-align:center;">
+          ${w.badCompare}
+          <div class="frame-label" style="color:#dc2626;margin-top:3px;">Pengecoh Cermin</div>
+        </div>
+      </div>
+      <div class="widget-note">Seret kubus dengan mouse/sentuhan atau gunakan tombol panah untuk memutar secara real-time.</div>`;
+      root.appendChild(box);
+      const wcBox = box.querySelector('#wcBox');
+      function paint(){
+        const viewR = matMul(rotX(rx), rotY(ry));
+        wcBox.innerHTML = renderCubeSO3(w.faceMap, w.initRot, { size: 120, viewR, highlightOpp: hlOpp });
+      }
+      paint();
+      box.querySelector('#wcL').onclick = ()=>{ ry -= 0.45; paint(); };
+      box.querySelector('#wcR').onclick = ()=>{ ry += 0.45; paint(); };
+      box.querySelector('#wcU').onclick = ()=>{ rx -= 0.45; paint(); };
+      box.querySelector('#wcD').onclick = ()=>{ rx += 0.45; paint(); };
+      box.querySelector('#wcReset').onclick = ()=>{ rx = -0.52; ry = 0.62; paint(); };
+      box.querySelector('#wcOpp').onclick = ()=>{ hlOpp = !hlOpp; paint(); };
+      box.querySelector('#wcCmp').onclick = ()=>{
+        showCmp = !showCmp;
+        box.querySelector('#wcCmpBox').style.display = showCmp ? 'block' : 'none';
+      };
+      // Pointer drag support
+      let dragging = false, lx = 0, ly = 0;
+      wcBox.addEventListener('pointerdown', (e)=>{ dragging = true; lx = e.clientX; ly = e.clientY; wcBox.setPointerCapture(e.pointerId); });
+      wcBox.addEventListener('pointermove', (e)=>{
+        if(!dragging) return;
+        ry += (e.clientX - lx) * 0.015;
+        rx += (e.clientY - ly) * 0.015;
+        lx = e.clientX; ly = e.clientY;
+        paint();
+      });
+      wcBox.addEventListener('pointerup', ()=> dragging = false);
+      wcBox.addEventListener('pointercancel', ()=> dragging = false);
+    }
+  }
+
+  /* =====================================================================
+     8. EVENT BINDINGS & INIT
+     ===================================================================== */
+  function switchMode(newMode){
+    mode = newMode;
+    clearInterval(catTimerId);
+    document.querySelectorAll('.mode-btn').forEach(b=> b.classList.toggle('active', b.dataset.mode===mode));
+    document.getElementById('packetBar').style.display = (mode==='unlimited') ? 'none' : 'flex';
+    document.getElementById('unlimitedPanel').style.display = (mode==='unlimited') ? 'block' : 'none';
+    document.getElementById('summaryCard').style.display = 'none';
+    document.getElementById('questionCard').style.display = 'block';
+    if(mode==='unlimited'){
+      document.getElementById('catTimer').style.display = 'none';
+      if(!ulQuestion) nextUnlimitedQuestion();
+      else renderCurrentQuestion();
+    } else {
+      startPacketMode();
+    }
+  }
+
+  document.querySelectorAll('.mode-btn').forEach(b=>{
+    b.addEventListener('click', ()=> switchMode(b.dataset.mode));
+  });
+
+  document.querySelectorAll('#tierSelector .seg-btn').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      persist.selectedTier = b.dataset.tier;
+      savePersist();
+      updateTierButtons();
+      nextUnlimitedQuestion();
+    });
+  });
+
+  document.getElementById('btnToggleTopicTag').addEventListener('click', ()=>{
+    persist.hideTopicTag = !persist.hideTopicTag;
+    savePersist();
+    document.getElementById('lblTopicTag').textContent = persist.hideTopicTag ? 'Tersembunyi' : 'Tampil';
+    renderCurrentQuestion();
+  });
+
+  document.getElementById('btnHint').addEventListener('click', ()=>{
+    document.getElementById('hintBox').classList.toggle('show');
+  });
+
+  document.getElementById('btnPrev').addEventListener('click', ()=>{
+    if(mode!=='unlimited' && pktIdx>0){ pktIdx--; renderCurrentQuestion(); }
+  });
+
+  document.getElementById('btnNext').addEventListener('click', ()=>{
+    if(mode==='unlimited'){ nextUnlimitedQuestion(); }
+    else if(pktIdx < 9){ pktIdx++; renderCurrentQuestion(); }
+    else { finishPacket(); }
+  });
+
+  document.getElementById('btnFinishCat').addEventListener('click', ()=>{
+    openConfirm('Selesaikan Simulasi CAT?', 'Semua jawaban akan dinilai dan timer dihentikan.', ()=> finishPacket());
+  });
+
+  document.getElementById('btnReviewPacket').addEventListener('click', ()=>{
+    document.getElementById('summaryCard').style.display = 'none';
+    document.getElementById('questionCard').style.display = 'block';
+    pktIdx = 0; renderCurrentQuestion();
+  });
+  document.getElementById('btnRetryPacket').addEventListener('click', ()=> startPacketMode());
+
+  document.getElementById('btnResetSession').addEventListener('click', ()=>{
+    openConfirm('Reset Sesi Berjalan?', 'Skor sesi, akurasi sesi, dan streak aktif akan direset ke 0 (rekor sepanjang masa tetap tersimpan).', ()=>{
+      ulSessionCorrect = 0; ulSessionTotal = 0; ulStreak = 0;
+      updateMetricsUI();
+      showToast('Sesi direset.');
+    });
+  });
+
+  document.getElementById('btnResetRecords').addEventListener('click', ()=>{
+    openConfirm('Reset Rekor & Riwayat?', 'High score, best streak, total kumulatif, dan 200 hash anti-duplikat akan dihapus permanen.', ()=>{
+      persist = defaultPersist();
+      savePersist();
+      ulSessionCorrect = 0; ulSessionTotal = 0; ulStreak = 0;
+      updateTierButtons();
+      buildTopicChips();
+      showToast('Seluruh rekor & riwayat telah dihapus.');
+    });
+  });
+
+  document.getElementById('modalCancel').addEventListener('click', closeConfirm);
+  document.getElementById('modalConfirm').addEventListener('click', ()=>{
+    if(typeof modalCb === 'function') modalCb();
+    closeConfirm();
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e)=>{
+    if(document.getElementById('confirmModal').classList.contains('show')) return;
+    const k = e.key.toLowerCase();
+    if(['a','b','c','d','e'].includes(k)){
+      handleSelectOption('abcde'.indexOf(k));
+    } else if(['1','2','3','4','5'].includes(k)){
+      handleSelectOption(parseInt(k,10)-1);
+    } else if(k==='h'){
+      document.getElementById('hintBox').classList.toggle('show');
+    } else if(k==='enter' || k==='arrowright' || k===' '){
+      if(mode==='unlimited' && ulAnswered){ e.preventDefault(); nextUnlimitedQuestion(); }
+      else if(mode!=='unlimited' && pktIdx<9){ e.preventDefault(); pktIdx++; renderCurrentQuestion(); }
+    }
+  });
+
+  // Boot
+  try {
+    document.getElementById('lblTopicTag').textContent = persist.hideTopicTag ? 'Tersembunyi' : 'Tampil';
+    buildPacketButtons();
+    buildTopicChips();
+    updateTierButtons();
+    switchMode('unlimited'); // Default active view
+  } catch(err){
+    showError(err.message);
+  }
+})();
+</script>
+</body>
+</html>
