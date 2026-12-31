@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="cyber-dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,68 +7,214 @@
   <meta name="description" content="ruang-irgi, ruang irgi, kalkulator irgi, quote acak, tabel cayley, latihan skd tiu figural">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#07110b" id="metaThemeColor">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307110b' stroke='%230ae664' stroke-width='4'/%3E%3Cpath d='M16 20l14 12-14 12' fill='none' stroke='%230ae664' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='34' y1='44' x2='48' y2='44' stroke='%230ae664' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
   <title>Ruang Irgi</title>
 
-  <!-- Terapkan tema tersimpan sebelum halaman dirender agar tidak berkedip -->
+  <!-- Deteksi tema tersimpan atau tema sistem sebelum halaman dirender (anti-kedip) -->
   <script>
     (function () {
-      try {
-        var savedTheme = localStorage.getItem('ruang_irgi_theme');
-        if (savedTheme === 'light' || savedTheme === 'dark') {
-          document.documentElement.setAttribute('data-theme', savedTheme);
-          var meta = document.getElementById('metaThemeColor');
-          if (meta) meta.setAttribute('content', savedTheme === 'light' ? '#e9f4ec' : '#07110b');
-        }
-      } catch (e) {}
+      var VALID = ['cyber-dark', 'cyber-light', 'glass', 'ungu-pink', 'senja'];
+      var META = {
+        'cyber-dark': '#07110b',
+        'cyber-light': '#e9f4ec',
+        'glass': '#0b1630',
+        'ungu-pink': '#14091f',
+        'senja': '#0e0a08'
+      };
+      var saved = null;
+      try { saved = localStorage.getItem('ruang_irgi_theme'); } catch (e) {}
+      if (saved === 'dark') saved = 'cyber-dark';
+      if (saved === 'light') saved = 'cyber-light';
+
+      var theme = VALID.indexOf(saved) !== -1
+        ? saved
+        : ((window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'cyber-light' : 'cyber-dark');
+
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.getElementById('metaThemeColor');
+      if (meta && META[theme]) meta.setAttribute('content', META[theme]);
     })();
   </script>
 
   <style>
-    :root,
-    [data-theme="dark"] {
+    :root {
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, 'Courier New', monospace;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* 1. Retro Cyber-Green (Gelap) */
+    [data-theme="cyber-dark"] {
       color-scheme: dark;
       --bg-base: #07110b;
-      --bg-grid: rgba(10, 230, 100, 0.075);
+      --bg-pattern:
+        linear-gradient(to right, rgba(10, 230, 100, 0.075) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(10, 230, 100, 0.075) 1px, transparent 1px);
+      --bg-pattern-size: 28px 28px;
       --bg-overlay: rgba(5, 14, 9, 0.80);
-      --surface: rgba(10, 26, 16, 0.92);
+      --surface: rgba(10, 26, 16, 0.94);
       --surface-hover: rgba(15, 38, 24, 0.98);
       --surface-alt: #0b1f13;
       --border: #1e5934;
       --border-bright: #0ae664;
       --accent: #0ae664;
       --accent-dim: rgba(10, 230, 100, 0.14);
+      --accent-active-bg: #0ae664;
       --accent-text: #041209;
+      --title-gradient: none;
       --highlight-warn: #ffe047;
-      --highlight-warn-bg: rgba(255, 224, 71, 0.14);
+      --highlight-warn-bg: #2a2810;
       --text-primary: #dcffe8;
       --text-secondary: #86cfa2;
       --text-muted: #589972;
+      --card-inset: none;
       --shadow-hard: 4px 4px 0 rgba(10, 230, 100, 0.25);
       --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28);
-      --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, 'Courier New', monospace;
-      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --radius-card: 8px;
     }
 
-    [data-theme="light"] {
+    /* 2. Retro Cyber-Green (Terang) */
+    [data-theme="cyber-light"] {
       color-scheme: light;
       --bg-base: #e9f4ec;
-      --bg-grid: rgba(6, 125, 57, 0.11);
-      --bg-overlay: rgba(233, 244, 236, 0.85);
-      --surface: rgba(246, 252, 248, 0.95);
+      --bg-pattern:
+        linear-gradient(to right, rgba(6, 125, 57, 0.10) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 125, 57, 0.10) 1px, transparent 1px);
+      --bg-pattern-size: 28px 28px;
+      --bg-overlay: rgba(233, 244, 236, 0.86);
+      --surface: rgba(246, 252, 248, 0.96);
       --surface-hover: #ffffff;
       --surface-alt: #dff0e4;
       --border: #76af88;
       --border-bright: #067d39;
       --accent: #067d39;
       --accent-dim: rgba(6, 125, 57, 0.12);
+      --accent-active-bg: #067d39;
       --accent-text: #f3fff7;
+      --title-gradient: none;
       --highlight-warn: #8a5600;
-      --highlight-warn-bg: rgba(179, 114, 0, 0.12);
+      --highlight-warn-bg: #f6ebd1;
       --text-primary: #092113;
       --text-secondary: #225438;
       --text-muted: #457359;
+      --card-inset: none;
       --shadow-hard: 4px 4px 0 rgba(6, 125, 57, 0.22);
       --shadow-card: 0 3px 12px rgba(6, 56, 26, 0.08);
+      --radius-card: 8px;
+    }
+
+    /* 3. Glassmorphism (Frost ringan dengan fallback solid untuk HP lama) */
+    [data-theme="glass"] {
+      color-scheme: dark;
+      --bg-base: #0b1630;
+      --bg-pattern:
+        radial-gradient(circle at 14% 18%, rgba(34, 211, 238, 0.34) 0%, transparent 44%),
+        radial-gradient(circle at 86% 22%, rgba(129, 140, 248, 0.36) 0%, transparent 46%),
+        radial-gradient(circle at 52% 88%, rgba(20, 184, 166, 0.28) 0%, transparent 50%),
+        linear-gradient(135deg, #0b1630 0%, #16254a 52%, #0f2e3d 100%);
+      --bg-pattern-size: cover;
+      --bg-overlay: rgba(11, 22, 48, 0.45);
+      --surface: rgba(255, 255, 255, 0.13);
+      --surface-hover: rgba(255, 255, 255, 0.20);
+      --surface-alt: rgba(10, 20, 44, 0.48);
+      --border: rgba(255, 255, 255, 0.26);
+      --border-bright: rgba(126, 249, 255, 0.78);
+      --accent: #7ef9ff;
+      --accent-dim: rgba(126, 249, 255, 0.16);
+      --accent-active-bg: linear-gradient(135deg, #56e3f0, #7c8cff);
+      --accent-text: #061b29;
+      --title-gradient: linear-gradient(90deg, #b8fbff, #a5b4fc);
+      --highlight-warn: #ffe580;
+      --highlight-warn-bg: #2e3247;
+      --text-primary: #f4f9ff;
+      --text-secondary: #d4e4f7;
+      --text-muted: #a2bcd9;
+      --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      --shadow-hard: 0 10px 26px rgba(6, 15, 38, 0.42);
+      --shadow-card: 0 6px 20px rgba(6, 15, 38, 0.28);
+      --radius-card: 14px;
+    }
+
+    @supports (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px)) {
+      [data-theme="glass"] .site-header,
+      [data-theme="glass"] .filter-panel,
+      [data-theme="glass"] .resume-bar,
+      [data-theme="glass"] .card,
+      [data-theme="glass"] .empty-state,
+      [data-theme="glass"] .site-footer {
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+      }
+    }
+
+    @supports not ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
+      [data-theme="glass"] {
+        --surface: rgba(20, 34, 66, 0.90);
+        --surface-hover: rgba(28, 46, 86, 0.95);
+      }
+    }
+
+    /* 4. Ungu Pink (Velvet Orchid & Magenta) */
+    [data-theme="ungu-pink"] {
+      color-scheme: dark;
+      --bg-base: #14091f;
+      --bg-pattern:
+        radial-gradient(ellipse at 12% 8%, rgba(255, 79, 163, 0.22) 0%, transparent 45%),
+        radial-gradient(ellipse at 90% 18%, rgba(168, 85, 247, 0.26) 0%, transparent 48%),
+        radial-gradient(ellipse at 50% 100%, rgba(192, 38, 211, 0.20) 0%, transparent 52%),
+        linear-gradient(to right, rgba(255, 110, 180, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(192, 123, 255, 0.045) 1px, transparent 1px);
+      --bg-pattern-size: cover, cover, cover, 32px 32px, 32px 32px;
+      --bg-overlay: rgba(20, 9, 31, 0.80);
+      --surface: rgba(31, 14, 48, 0.94);
+      --surface-hover: rgba(44, 19, 68, 0.98);
+      --surface-alt: #1b0c2b;
+      --border: #592b7d;
+      --border-bright: #ff5ca8;
+      --accent: #ff5ca8;
+      --accent-dim: rgba(255, 92, 168, 0.16);
+      --accent-active-bg: linear-gradient(135deg, #d92d82, #8534d6);
+      --accent-text: #ffffff;
+      --title-gradient: linear-gradient(90deg, #ff70b8, #c77dff);
+      --highlight-warn: #ffd166;
+      --highlight-warn-bg: #362235;
+      --text-primary: #fff0f7;
+      --text-secondary: #dcbaf5;
+      --text-muted: #ac85c9;
+      --card-inset: inset 0 2px 0 rgba(255, 92, 168, 0.22);
+      --shadow-hard: 4px 4px 0 rgba(255, 92, 168, 0.34);
+      --shadow-card: 0 6px 18px rgba(10, 2, 18, 0.36);
+      --radius-card: 12px;
+    }
+
+    /* 5. Senja (Orange Hitam) */
+    [data-theme="senja"] {
+      color-scheme: dark;
+      --bg-base: #0e0a08;
+      --bg-pattern:
+        radial-gradient(ellipse at 50% 106%, rgba(234, 88, 12, 0.34) 0%, transparent 56%),
+        radial-gradient(ellipse at 86% 6%, rgba(194, 65, 12, 0.20) 0%, transparent 46%),
+        linear-gradient(180deg, #0e0a08 0%, #160e0a 65%, #241208 100%);
+      --bg-pattern-size: cover;
+      --bg-overlay: rgba(14, 10, 8, 0.80);
+      --surface: rgba(25, 18, 14, 0.94);
+      --surface-hover: rgba(36, 25, 19, 0.98);
+      --surface-alt: #140e0b;
+      --border: #57331f;
+      --border-bright: #ff7e33;
+      --accent: #ff853d;
+      --accent-dim: rgba(255, 133, 61, 0.16);
+      --accent-active-bg: linear-gradient(135deg, #e05c19, #b83d11);
+      --accent-text: #fff7f0;
+      --title-gradient: linear-gradient(90deg, #ffc15a, #ff6b2b);
+      --highlight-warn: #ffd064;
+      --highlight-warn-bg: #362511;
+      --text-primary: #fff3e8;
+      --text-secondary: #e6bf9c;
+      --text-muted: #b38c6d;
+      --card-inset: inset 0 2px 0 rgba(255, 133, 61, 0.20);
+      --shadow-hard: 4px 4px 0 rgba(255, 126, 51, 0.30);
+      --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.42);
+      --radius-card: 10px;
     }
 
     *, *::before, *::after {
@@ -95,7 +241,7 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Layer background terpisah agar halus di HP (pengganti background-attachment: fixed) */
+    /* Layer background terpisah agar ringan & mulus di layar HP */
     .bg-layer,
     .bg-overlay {
       position: fixed;
@@ -106,12 +252,19 @@
 
     .bg-layer {
       background-color: var(--bg-base);
-      background-image:
-        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
-      background-size: 28px 28px;
+      background-image: var(--bg-pattern);
+      background-size: var(--bg-pattern-size);
       background-position: center;
-      transition: background-color 0.2s ease;
+      background-repeat: repeat;
+    }
+
+    [data-theme="glass"] .bg-layer,
+    [data-theme="senja"] .bg-layer {
+      background-repeat: no-repeat;
+    }
+
+    [data-theme="ungu-pink"] .bg-layer {
+      background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
     }
 
     .bg-overlay {
@@ -120,31 +273,30 @@
       transition: opacity 0.2s ease, background-color 0.2s ease;
     }
 
-    body[data-bg="1"] .bg-layer {
+    body[data-bg="1"]:not([data-bg-failed="true"]) .bg-layer {
       background-image: url('https://ruang-irgi.github.io/g1.png');
       background-size: cover;
       background-repeat: no-repeat;
     }
 
-    body[data-bg="2"] .bg-layer {
+    body[data-bg="2"]:not([data-bg-failed="true"]) .bg-layer {
       background-image: url('https://ruang-irgi.github.io/g4.jpg');
       background-size: cover;
       background-repeat: no-repeat;
     }
 
-    body[data-bg="1"] .bg-overlay,
-    body[data-bg="2"] .bg-overlay {
+    body[data-bg="1"]:not([data-bg-failed="true"]) .bg-overlay,
+    body[data-bg="2"]:not([data-bg-failed="true"]) .bg-overlay {
       opacity: 1;
     }
 
     .container {
       width: 100%;
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0 18px;
     }
 
-    /* Aksesibilitas */
     .sr-only {
       position: absolute;
       width: 1px;
@@ -162,11 +314,12 @@
       outline-offset: 2px;
     }
 
-    /* Header & Toolbar */
+    /* Header & Pemilih Tema */
     .site-header {
       padding: 24px 0 16px;
       border-bottom: 1px solid var(--border);
       background-color: var(--surface);
+      box-shadow: var(--card-inset);
     }
 
     .header-top {
@@ -179,6 +332,7 @@
 
     .brand {
       min-width: 220px;
+      flex: 1;
     }
 
     .brand-tag {
@@ -188,7 +342,7 @@
       color: var(--accent);
       background-color: var(--accent-dim);
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 5px;
       padding: 2px 8px;
       margin-bottom: 8px;
     }
@@ -196,14 +350,24 @@
     .brand h1 {
       margin: 0;
       font-family: var(--font-mono);
-      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      font-size: clamp(1.6rem, 4vw, 2.25rem);
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--accent);
     }
 
+    [data-theme="glass"] .brand h1,
+    [data-theme="ungu-pink"] .brand h1,
+    [data-theme="senja"] .brand h1 {
+      background-image: var(--title-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
     .brand h1 .prompt {
-      opacity: 0.75;
+      opacity: 0.8;
       margin-right: 6px;
     }
 
@@ -211,65 +375,199 @@
       margin: 6px 0 0;
       color: var(--text-secondary);
       font-size: 0.95rem;
-      max-width: 520px;
+      max-width: 540px;
     }
 
-    .controls-top {
+    .bg-control {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .control-btn,
-    .bg-select {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      min-height: 40px;
-      padding: 0 12px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background-color: var(--surface-alt);
-      color: var(--text-primary);
-      cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .control-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-    }
-
-    .control-btn:hover,
-    .bg-select:hover {
-      border-color: var(--border-bright);
-      background-color: var(--accent-dim);
-    }
-
-    .control-btn svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
     }
 
     .bg-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       font-family: var(--font-mono);
       font-size: 0.82rem;
       color: var(--text-secondary);
     }
 
-    /* Main Content */
+    .bg-select {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      min-height: 38px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .bg-select:hover {
+      border-color: var(--border-bright);
+    }
+
+    .bg-status {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--highlight-warn);
+    }
+
+    /* Baris Pilihan Tema */
+    .theme-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .theme-bar-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .theme-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .theme-chip:hover {
+      border-color: var(--border-bright);
+      color: var(--text-primary);
+    }
+
+    .theme-chip.active {
+      border-color: var(--border-bright);
+      background: var(--accent-active-bg);
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+
+    .swatch-auto { background: linear-gradient(135deg, #07110b 50%, #e9f4ec 50%); }
+    .swatch-cyber-dark { background: linear-gradient(135deg, #07110b 45%, #0ae664 55%); }
+    .swatch-cyber-light { background: linear-gradient(135deg, #e9f4ec 45%, #067d39 55%); }
+    .swatch-glass { background: linear-gradient(135deg, #22d3ee 0%, #818cf8 100%); }
+    .swatch-ungu-pink { background: linear-gradient(135deg, #ff5ca8 0%, #9b5de5 100%); }
+    .swatch-senja { background: linear-gradient(135deg, #160e0a 35%, #ff7e33 100%); }
+
+    /* Konten Utama */
     main {
       flex: 1;
       padding: 22px 0 40px;
     }
 
-    /* Search & Filter */
+    /* Pintasan Terakhir Dibuka */
+    .resume-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-card);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-card), var(--card-inset);
+    }
+
+    .resume-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 200px;
+    }
+
+    .resume-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .resume-title {
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .resume-meta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .resume-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .resume-link,
+    .control-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .resume-link {
+      background: var(--accent-active-bg);
+      color: var(--accent-text);
+      border: 1px solid var(--border-bright);
+    }
+
+    .control-btn {
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .control-btn:hover {
+      border-color: var(--border-bright);
+      color: var(--text-primary);
+    }
+
+    /* Panel Pencarian & Filter */
     .filter-panel {
       display: flex;
       flex-direction: column;
@@ -277,22 +575,22 @@
       padding: 14px;
       margin-bottom: 26px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius-card);
       background-color: var(--surface);
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-card), var(--card-inset);
     }
 
     .search-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .search-box {
       position: relative;
       flex: 1;
-      min-width: 220px;
+      min-width: 210px;
     }
 
     .search-prefix {
@@ -326,11 +624,23 @@
       border-color: var(--border-bright);
     }
 
-    .result-count {
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
-      white-space: nowrap;
+    }
+
+    .progress-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--accent-dim);
+      color: var(--accent);
+      font-weight: 700;
     }
 
     .filter-bar {
@@ -359,13 +669,13 @@
     }
 
     .filter-btn.active {
-      border-color: var(--accent);
-      background-color: var(--accent);
+      border-color: var(--border-bright);
+      background: var(--accent-active-bg);
       color: var(--accent-text);
       font-weight: 700;
     }
 
-    /* Sections & Card Grid */
+    /* Seksi & Grid Kartu */
     .category-section {
       margin-bottom: 30px;
     }
@@ -400,25 +710,36 @@
       display: flex;
       flex-direction: column;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius-card);
       background-color: var(--surface);
       color: var(--text-primary);
-      text-decoration: none;
       overflow: hidden;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-card), var(--card-inset);
       transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
 
-    a.card:hover {
+    .card:not(.card-soon):hover {
       transform: translate(-2px, -2px);
       border-color: var(--border-bright);
       background-color: var(--surface-hover);
-      box-shadow: var(--shadow-hard);
+      box-shadow: var(--shadow-hard), var(--card-inset);
+    }
+
+    .card.is-done {
+      border-color: var(--border-bright);
     }
 
     .card-soon {
       border-style: dashed;
-      opacity: 0.88;
+      opacity: 0.9;
+    }
+
+    .card-link {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      color: inherit;
+      text-decoration: none;
     }
 
     .card-thumb {
@@ -442,7 +763,7 @@
       transition: transform 0.2s ease;
     }
 
-    a.card:hover .card-thumb img {
+    .card:not(.card-soon):hover .card-thumb img {
       transform: scale(1.03);
     }
 
@@ -452,10 +773,12 @@
       display: block;
     }
 
+    /* Badge solid ringan tanpa backdrop-filter */
     .badge {
       position: absolute;
       top: 10px;
       right: 10px;
+      z-index: 2;
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 700;
@@ -468,20 +791,33 @@
     .badge-new {
       background-color: var(--highlight-warn-bg);
       color: var(--highlight-warn);
-      backdrop-filter: blur(2px);
     }
 
     .badge-soon {
-      background-color: var(--surface);
+      background-color: var(--surface-alt);
       color: var(--text-secondary);
       border-color: var(--border);
+    }
+
+    .badge-done {
+      top: 10px;
+      left: 10px;
+      right: auto;
+      background: var(--accent-active-bg);
+      color: var(--accent-text);
+      border-color: var(--border-bright);
+      display: none;
+    }
+
+    .card.is-done .badge-done {
+      display: inline-block;
     }
 
     .card-body {
       display: flex;
       flex-direction: column;
       flex: 1;
-      padding: 14px 16px 16px;
+      padding: 14px 16px 10px;
     }
 
     .card-meta {
@@ -507,20 +843,61 @@
       flex: 1;
     }
 
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px 14px;
+    }
+
     .card-action {
-      margin-top: 14px;
       font-family: var(--font-mono);
       font-size: 0.84rem;
       font-weight: 700;
       color: var(--accent);
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
+    .card-action:hover {
+      text-decoration: underline;
+    }
+
     .card-soon .card-action {
       color: var(--text-muted);
       font-weight: 600;
+    }
+
+    .done-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .done-btn:hover {
+      border-color: var(--border-bright);
+      color: var(--text-primary);
+    }
+
+    .done-btn.is-done {
+      background: var(--accent-active-bg);
+      border-color: var(--border-bright);
+      color: var(--accent-text);
+      font-weight: 700;
     }
 
     /* Empty State */
@@ -532,7 +909,7 @@
       gap: 12px;
       padding: 36px 20px;
       border: 1px dashed var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius-card);
       background-color: var(--surface);
       font-family: var(--font-mono);
       color: var(--text-secondary);
@@ -584,8 +961,8 @@
       color: var(--text-muted);
     }
 
-    /* Mobile tweaks */
-    @media (max-width: 540px) {
+    /* Responsivitas Layar Kecil */
+    @media (max-width: 560px) {
       .container {
         padding: 0 14px;
       }
@@ -594,8 +971,9 @@
         padding: 18px 0 14px;
       }
 
-      .card-grid {
-        grid-template-columns: 1fr;
+      .bg-control {
+        width: 100%;
+        align-items: stretch;
       }
 
       .bg-wrap {
@@ -607,13 +985,16 @@
         flex: 1;
       }
 
-      .controls-top {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .resume-actions {
         width: 100%;
       }
 
-      .control-btn {
-        width: 100%;
-        justify-content: center;
+      .resume-link {
+        flex: 1;
       }
     }
 
@@ -638,30 +1019,59 @@
           <p>Kumpulan alat bantu sederhana, catatan matematika, dan latihan SKD TIU Figural.</p>
         </div>
 
-        <div class="controls-top">
-          <button type="button" class="control-btn" id="themeToggle" aria-pressed="false" aria-label="Ganti tema terang atau gelap">
-            <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-            <span id="themeLabel">Mode Terang</span>
-          </button>
-
+        <div class="bg-control">
           <label class="bg-wrap" for="bgSelect">
             <span>BG:</span>
             <select id="bgSelect" class="bg-select">
-              <option value="polos">Polos (Grid)</option>
+              <option value="polos">Polos (Tema)</option>
               <option value="1">Gambar 1</option>
               <option value="2">Gambar 2</option>
             </select>
           </label>
+          <p class="bg-status" id="bgStatus" hidden></p>
         </div>
+      </div>
+
+      <!-- Pilihan Tema -->
+      <div class="theme-bar" id="themeBar" role="group" aria-label="Pilih tema tampilan">
+        <span class="theme-bar-label">Tema:</span>
+        <button type="button" class="theme-chip" data-theme-choice="auto" aria-pressed="false" title="Ikuti pengaturan tema perangkat">
+          <span class="swatch swatch-auto" aria-hidden="true"></span>Auto
+        </button>
+        <button type="button" class="theme-chip" data-theme-choice="cyber-dark" aria-pressed="false">
+          <span class="swatch swatch-cyber-dark" aria-hidden="true"></span>Cyber Gelap
+        </button>
+        <button type="button" class="theme-chip" data-theme-choice="cyber-light" aria-pressed="false">
+          <span class="swatch swatch-cyber-light" aria-hidden="true"></span>Cyber Terang
+        </button>
+        <button type="button" class="theme-chip" data-theme-choice="glass" aria-pressed="false">
+          <span class="swatch swatch-glass" aria-hidden="true"></span>Glassmorphism
+        </button>
+        <button type="button" class="theme-chip" data-theme-choice="ungu-pink" aria-pressed="false">
+          <span class="swatch swatch-ungu-pink" aria-hidden="true"></span>Ungu Pink
+        </button>
+        <button type="button" class="theme-chip" data-theme-choice="senja" aria-pressed="false">
+          <span class="swatch swatch-senja" aria-hidden="true"></span>Senja
+        </button>
       </div>
     </div>
   </header>
 
   <main>
     <div class="container">
+      <!-- Pintasan Terakhir Dibuka (muncul otomatis setelah ada kartu yang diklik) -->
+      <section class="resume-bar" id="resumeBar" aria-label="Pintasan terakhir dibuka" hidden>
+        <div class="resume-info">
+          <span class="resume-label">Terakhir Dibuka</span>
+          <span class="resume-title" id="resumeTitle">-</span>
+          <span class="resume-meta" id="resumeMeta">-</span>
+        </div>
+        <div class="resume-actions">
+          <a href="#" class="resume-link" id="resumeLink" data-track-open>Lanjutkan &rarr;</a>
+          <button type="button" class="control-btn" id="clearResumeBtn" aria-label="Hapus riwayat terakhir dibuka">&times;</button>
+        </div>
+      </section>
+
       <!-- Panel Pencarian & Filter Kategori -->
       <section class="filter-panel" aria-label="Pencarian dan filter konten">
         <div class="search-row">
@@ -676,7 +1086,10 @@
               autocomplete="off"
             >
           </div>
-          <span class="result-count" id="resultCount">Menampilkan 6 dari 6 item</span>
+          <div class="status-group">
+            <span class="progress-pill" id="progressSummary">Progres: 0/1 selesai</span>
+            <span id="resultCount">Menampilkan 6 dari 6 item</span>
+          </div>
         </div>
 
         <div class="filter-bar" id="filterBar" role="group" aria-label="Filter kategori">
@@ -691,29 +1104,73 @@
       <section class="category-section" data-section="alat">
         <h2 class="section-title"><span class="slash">//</span> Alat &amp; Utilitas</h2>
         <div class="card-grid">
-          <a href="https://ruang-irgi.github.io/calc_irgi.html" class="card" data-category="alat" data-keywords="kalkulator hitung matematika alat">
-            <div class="card-thumb">
-              <img src="https://ruang-irgi.github.io/g2.jpg" alt="Pratinjau Kalkulator" loading="lazy">
+          <article class="card" data-id="calc_irgi" data-title="Kalkulator" data-cat-label="Alat &amp; Utilitas" data-href="https://ruang-irgi.github.io/calc_irgi.html" data-category="alat" data-keywords="kalkulator hitung matematika alat">
+            <a href="https://ruang-irgi.github.io/calc_irgi.html" class="card-link" data-track-open>
+              <div class="card-thumb">
+                <img
+                  src="https://ruang-irgi.github.io/g2.jpg"
+                  alt="Pratinjau Kalkulator"
+                  loading="lazy"
+                  data-fallback-img
+                  onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.removeAttribute('hidden');"
+                >
+                <svg class="thumb-fallback" viewBox="0 0 320 200" aria-hidden="true" hidden>
+                  <rect width="320" height="200" fill="var(--surface-alt)"></rect>
+                  <g transform="translate(106, 20)">
+                    <rect x="0" y="0" width="108" height="160" rx="10" fill="none" stroke="var(--accent)" stroke-width="2.5"></rect>
+                    <rect x="14" y="14" width="80" height="32" rx="4" fill="var(--accent-dim)" stroke="var(--border)" stroke-width="1.5"></rect>
+                    <text x="86" y="36" font-family="monospace" font-size="16" font-weight="700" text-anchor="end" fill="var(--accent)">128</text>
+                    <rect x="14" y="60" width="22" height="22" rx="4" fill="none" stroke="var(--border)" stroke-width="1.8"></rect>
+                    <rect x="43" y="60" width="22" height="22" rx="4" fill="none" stroke="var(--border)" stroke-width="1.8"></rect>
+                    <rect x="72" y="60" width="22" height="22" rx="4" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="1.8"></rect>
+                    <rect x="14" y="90" width="22" height="22" rx="4" fill="none" stroke="var(--border)" stroke-width="1.8"></rect>
+                    <rect x="43" y="90" width="22" height="22" rx="4" fill="none" stroke="var(--border)" stroke-width="1.8"></rect>
+                    <rect x="72" y="90" width="22" height="22" rx="4" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="1.8"></rect>
+                    <rect x="14" y="120" width="51" height="24" rx="4" fill="none" stroke="var(--border)" stroke-width="1.8"></rect>
+                    <rect x="72" y="120" width="22" height="24" rx="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.8"></rect>
+                  </g>
+                </svg>
+              </div>
+              <div class="card-body">
+                <span class="card-meta">Alat &amp; Utilitas</span>
+                <h3 class="card-title">Kalkulator</h3>
+                <p class="card-desc">Alat hitung cepat berbasis web untuk kebutuhan perhitungan sehari-hari.</p>
+              </div>
+            </a>
+            <div class="card-foot">
+              <a href="https://ruang-irgi.github.io/calc_irgi.html" class="card-action" data-track-open>Buka &rarr;</a>
             </div>
-            <div class="card-body">
-              <span class="card-meta">Alat &amp; Utilitas</span>
-              <h3 class="card-title">Kalkulator</h3>
-              <p class="card-desc">Alat hitung cepat berbasis web untuk kebutuhan perhitungan sehari-hari.</p>
-              <span class="card-action">Buka &rarr;</span>
-            </div>
-          </a>
+          </article>
 
-          <a href="https://ruang-irgi.github.io/quotes_irgi.html" class="card" data-category="alat" data-keywords="quote acak kutipan random motivasi">
-            <div class="card-thumb">
-              <img src="https://ruang-irgi.github.io/g3.jpg" alt="Pratinjau Quote Acak" loading="lazy">
+          <article class="card" data-id="quotes_irgi" data-title="Quote Acak" data-cat-label="Alat &amp; Utilitas" data-href="https://ruang-irgi.github.io/quotes_irgi.html" data-category="alat" data-keywords="quote acak kutipan random motivasi">
+            <a href="https://ruang-irgi.github.io/quotes_irgi.html" class="card-link" data-track-open>
+              <div class="card-thumb">
+                <img
+                  src="https://ruang-irgi.github.io/g3.jpg"
+                  alt="Pratinjau Quote Acak"
+                  loading="lazy"
+                  data-fallback-img
+                  onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.removeAttribute('hidden');"
+                >
+                <svg class="thumb-fallback" viewBox="0 0 320 200" aria-hidden="true" hidden>
+                  <rect width="320" height="200" fill="var(--surface-alt)"></rect>
+                  <rect x="52" y="34" width="216" height="132" rx="12" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="2"></rect>
+                  <text x="72" y="88" font-family="Georgia, serif" font-size="64" font-weight="700" fill="var(--accent)">&ldquo;</text>
+                  <line x1="86" y1="104" x2="234" y2="104" stroke="var(--text-primary)" stroke-width="4" stroke-linecap="round" opacity="0.85"></line>
+                  <line x1="86" y1="124" x2="206" y2="124" stroke="var(--text-secondary)" stroke-width="4" stroke-linecap="round" opacity="0.7"></line>
+                  <line x1="86" y1="144" x2="150" y2="144" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"></line>
+                </svg>
+              </div>
+              <div class="card-body">
+                <span class="card-meta">Alat &amp; Utilitas</span>
+                <h3 class="card-title">Quote Acak</h3>
+                <p class="card-desc">Generator kutipan acak yang bisa dibuka kapan saja saat butuh bacaan singkat.</p>
+              </div>
+            </a>
+            <div class="card-foot">
+              <a href="https://ruang-irgi.github.io/quotes_irgi.html" class="card-action" data-track-open>Buka &rarr;</a>
             </div>
-            <div class="card-body">
-              <span class="card-meta">Alat &amp; Utilitas</span>
-              <h3 class="card-title">Quote Acak</h3>
-              <p class="card-desc">Generator kutipan acak yang bisa dibuka kapan saja saat butuh bacaan singkat.</p>
-              <span class="card-action">Buka &rarr;</span>
-            </div>
-          </a>
+          </article>
         </div>
       </section>
 
@@ -721,46 +1178,55 @@
       <section class="category-section" data-section="matematika">
         <h2 class="section-title"><span class="slash">//</span> Matematika</h2>
         <div class="card-grid">
-          <a href="https://ruang-irgi.github.io/cayley.html" class="card" data-category="matematika" data-keywords="tabel cayley aljabar abstrak grup operasi">
-            <div class="card-thumb">
-              <span class="badge badge-new">BARU</span>
-              <svg viewBox="0 0 320 200" aria-hidden="true">
-                <rect width="320" height="200" fill="var(--surface-alt)"></rect>
-                <g transform="translate(80, 20)" font-family="monospace" font-size="16" text-anchor="middle" dominant-baseline="central">
-                  <rect x="0" y="0" width="160" height="160" fill="none" stroke="var(--accent)" stroke-width="2"></rect>
-                  <line x1="40" y1="0" x2="40" y2="160" stroke="var(--border)" stroke-width="1.5"></line>
-                  <line x1="80" y1="0" x2="80" y2="160" stroke="var(--border)" stroke-width="1"></line>
-                  <line x1="120" y1="0" x2="120" y2="160" stroke="var(--border)" stroke-width="1"></line>
-                  <line x1="0" y1="40" x2="160" y2="40" stroke="var(--border)" stroke-width="1.5"></line>
-                  <line x1="0" y1="80" x2="160" y2="80" stroke="var(--border)" stroke-width="1"></line>
-                  <line x1="0" y1="120" x2="160" y2="120" stroke="var(--border)" stroke-width="1"></line>
-                  <rect x="0" y="0" width="40" height="40" fill="var(--accent-dim)"></rect>
-                  <text x="20" y="20" fill="var(--accent)" font-weight="700">*</text>
-                  <text x="60" y="20" fill="var(--accent)" font-weight="700">e</text>
-                  <text x="100" y="20" fill="var(--accent)" font-weight="700">a</text>
-                  <text x="140" y="20" fill="var(--accent)" font-weight="700">b</text>
-                  <text x="20" y="60" fill="var(--accent)" font-weight="700">e</text>
-                  <text x="60" y="60" fill="var(--text-primary)">e</text>
-                  <text x="100" y="60" fill="var(--text-primary)">a</text>
-                  <text x="140" y="60" fill="var(--text-primary)">b</text>
-                  <text x="20" y="100" fill="var(--accent)" font-weight="700">a</text>
-                  <text x="60" y="100" fill="var(--text-primary)">a</text>
-                  <text x="100" y="100" fill="var(--text-primary)">b</text>
-                  <text x="140" y="100" fill="var(--text-primary)">e</text>
-                  <text x="20" y="140" fill="var(--accent)" font-weight="700">b</text>
-                  <text x="60" y="140" fill="var(--text-primary)">b</text>
-                  <text x="100" y="140" fill="var(--text-primary)">e</text>
-                  <text x="140" y="140" fill="var(--text-primary)">a</text>
-                </g>
-              </svg>
+          <article class="card" data-id="cayley" data-title="Tabel Cayley" data-cat-label="Matematika" data-href="https://ruang-irgi.github.io/cayley.html" data-category="matematika" data-keywords="tabel cayley aljabar abstrak grup operasi">
+            <a href="https://ruang-irgi.github.io/cayley.html" class="card-link" data-track-open>
+              <div class="card-thumb">
+                <span class="badge badge-done">SELESAI</span>
+                <span class="badge badge-new">BARU</span>
+                <svg viewBox="0 0 320 200" aria-hidden="true">
+                  <rect width="320" height="200" fill="var(--surface-alt)"></rect>
+                  <g transform="translate(80, 20)" font-family="monospace" font-size="16" text-anchor="middle" dominant-baseline="central">
+                    <rect x="0" y="0" width="160" height="160" fill="none" stroke="var(--accent)" stroke-width="2"></rect>
+                    <line x1="40" y1="0" x2="40" y2="160" stroke="var(--border)" stroke-width="1.5"></line>
+                    <line x1="80" y1="0" x2="80" y2="160" stroke="var(--border)" stroke-width="1.5"></line>
+                    <line x1="120" y1="0" x2="120" y2="160" stroke="var(--border)" stroke-width="1.5"></line>
+                    <line x1="0" y1="40" x2="160" y2="40" stroke="var(--border)" stroke-width="1.5"></line>
+                    <line x1="0" y1="80" x2="160" y2="80" stroke="var(--border)" stroke-width="1.5"></line>
+                    <line x1="0" y1="120" x2="160" y2="120" stroke="var(--border)" stroke-width="1.5"></line>
+                    <rect x="0" y="0" width="40" height="40" fill="var(--accent-dim)"></rect>
+                    <text x="20" y="20" fill="var(--accent)" font-weight="700">*</text>
+                    <text x="60" y="20" fill="var(--accent)" font-weight="700">e</text>
+                    <text x="100" y="20" fill="var(--accent)" font-weight="700">a</text>
+                    <text x="140" y="20" fill="var(--accent)" font-weight="700">b</text>
+                    <text x="20" y="60" fill="var(--accent)" font-weight="700">e</text>
+                    <text x="60" y="60" fill="var(--text-primary)">e</text>
+                    <text x="100" y="60" fill="var(--text-primary)">a</text>
+                    <text x="140" y="60" fill="var(--text-primary)">b</text>
+                    <text x="20" y="100" fill="var(--accent)" font-weight="700">a</text>
+                    <text x="60" y="100" fill="var(--text-primary)">a</text>
+                    <text x="100" y="100" fill="var(--text-primary)">b</text>
+                    <text x="140" y="100" fill="var(--text-primary)">e</text>
+                    <text x="20" y="140" fill="var(--accent)" font-weight="700">b</text>
+                    <text x="60" y="140" fill="var(--text-primary)">b</text>
+                    <text x="100" y="140" fill="var(--text-primary)">e</text>
+                    <text x="140" y="140" fill="var(--text-primary)">a</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="card-body">
+                <span class="card-meta">Matematika</span>
+                <h3 class="card-title">Tabel Cayley</h3>
+                <p class="card-desc">Bantu menyusun dan memeriksa tabel operasi biner pada struktur aljabar/grup.</p>
+              </div>
+            </a>
+            <div class="card-foot">
+              <a href="https://ruang-irgi.github.io/cayley.html" class="card-action" data-track-open>Buka &rarr;</a>
+              <button type="button" class="done-btn" data-done-toggle="cayley" aria-pressed="false">
+                <span class="done-icon" aria-hidden="true">[ ]</span>
+                <span class="done-text">Tandai</span>
+              </button>
             </div>
-            <div class="card-body">
-              <span class="card-meta">Matematika</span>
-              <h3 class="card-title">Tabel Cayley</h3>
-              <p class="card-desc">Bantu menyusun dan memeriksa tabel operasi biner pada struktur aljabar/grup.</p>
-              <span class="card-action">Buka &rarr;</span>
-            </div>
-          </a>
+          </article>
         </div>
       </section>
 
@@ -769,12 +1235,16 @@
         <h2 class="section-title"><span class="slash">//</span> Latihan SKD — TIU Figural</h2>
         <div class="card-grid">
           <!--
-            CARA MENGAKTIFKAN KARTU:
-            Setelah file HTML diunggah ke repo, ubah <article class="card card-soon" ...>
-            menjadi <a href="https://ruang-irgi.github.io/nama_file.html" class="card" ...>,
-            hapus <span class="badge badge-soon">SEGERA</span>, dan ganti "Belum diunggah" menjadi "Mulai Latihan &rarr;".
+            CARA MENGAKTIFKAN KARTU LATIHAN SKD + PROGRES [✓]:
+            1. Hapus class "card-soon" pada <article> dan isi data-href="https://ruang-irgi.github.io/nama_file.html"
+            2. Bungkus .card-thumb dan .card-body dengan <a href="https://ruang-irgi.github.io/nama_file.html" class="card-link" data-track-open>...</a>
+            3. Hapus <span class="badge badge-soon">SEGERA</span> dan tambahkan <span class="badge badge-done">SELESAI</span>
+            4. Pada .card-foot, ganti <span class="card-action">Belum diunggah</span> menjadi
+               <a href="https://ruang-irgi.github.io/nama_file.html" class="card-action" data-track-open>Mulai Latihan &rarr;</a>
+               dan tambahkan tombol:
+               <button type="button" class="done-btn" data-done-toggle="figural_01" aria-pressed="false"><span class="done-icon" aria-hidden="true">[ ]</span><span class="done-text">Tandai</span></button>
           -->
-          <article class="card card-soon" data-category="skd" data-keywords="skd cpns tiu figural deret rotasi serial latihan 1">
+          <article class="card card-soon" data-id="figural_01" data-title="Latihan Figural 01" data-cat-label="SKD TIU Figural" data-href="" data-category="skd" data-keywords="skd cpns tiu figural deret rotasi serial latihan 1">
             <div class="card-thumb">
               <span class="badge badge-soon">SEGERA</span>
               <svg viewBox="0 0 320 200" aria-hidden="true">
@@ -798,11 +1268,13 @@
               <span class="card-meta">SKD TIU Figural</span>
               <h3 class="card-title">Latihan Figural 01</h3>
               <p class="card-desc">Slot siap pakai untuk file HTML latihan serial dan pola rotasi gambar.</p>
+            </div>
+            <div class="card-foot">
               <span class="card-action">Belum diunggah</span>
             </div>
           </article>
 
-          <article class="card card-soon" data-category="skd" data-keywords="skd cpns tiu figural analogi perbandingan latihan 2">
+          <article class="card card-soon" data-id="figural_02" data-title="Latihan Figural 02" data-cat-label="SKD TIU Figural" data-href="" data-category="skd" data-keywords="skd cpns tiu figural analogi perbandingan latihan 2">
             <div class="card-thumb">
               <span class="badge badge-soon">SEGERA</span>
               <svg viewBox="0 0 320 200" aria-hidden="true">
@@ -830,11 +1302,13 @@
               <span class="card-meta">SKD TIU Figural</span>
               <h3 class="card-title">Latihan Figural 02</h3>
               <p class="card-desc">Slot siap pakai untuk file HTML latihan analogi gambar dan perubahan bentuk.</p>
+            </div>
+            <div class="card-foot">
               <span class="card-action">Belum diunggah</span>
             </div>
           </article>
 
-          <article class="card card-soon" data-category="skd" data-keywords="skd cpns tiu figural matriks ketidaksamaan latihan 3">
+          <article class="card card-soon" data-id="figural_03" data-title="Latihan Figural 03" data-cat-label="SKD TIU Figural" data-href="" data-category="skd" data-keywords="skd cpns tiu figural matriks ketidaksamaan latihan 3">
             <div class="card-thumb">
               <span class="badge badge-soon">SEGERA</span>
               <svg viewBox="0 0 320 200" aria-hidden="true">
@@ -865,6 +1339,8 @@
               <span class="card-meta">SKD TIU Figural</span>
               <h3 class="card-title">Latihan Figural 03</h3>
               <p class="card-desc">Slot siap pakai untuk file HTML latihan matriks atau ketidaksamaan gambar.</p>
+            </div>
+            <div class="card-foot">
               <span class="card-action">Belum diunggah</span>
             </div>
           </article>
@@ -892,25 +1368,52 @@
 
   <script>
     (function () {
+      var VALID_THEMES = ['cyber-dark', 'cyber-light', 'glass', 'ungu-pink', 'senja'];
+      var META_COLORS = {
+        'cyber-dark': '#07110b',
+        'cyber-light': '#e9f4ec',
+        'glass': '#0b1630',
+        'ungu-pink': '#14091f',
+        'senja': '#0e0a08'
+      };
+      var BG_URLS = {
+        '1': 'https://ruang-irgi.github.io/g1.png',
+        '2': 'https://ruang-irgi.github.io/g4.jpg'
+      };
+      var KEYS = {
+        theme: 'ruang_irgi_theme',
+        bg: 'ruang_irgi_bg',
+        done: 'ruang_irgi_done',
+        lastOpened: 'ruang_irgi_last_opened'
+      };
+      var BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
       var htmlEl = document.documentElement;
       var bodyEl = document.body;
-      var themeToggle = document.getElementById('themeToggle');
-      var themeIcon = document.getElementById('themeIcon');
-      var themeLabel = document.getElementById('themeLabel');
       var metaThemeColor = document.getElementById('metaThemeColor');
+      var themeChips = Array.prototype.slice.call(document.querySelectorAll('.theme-chip'));
       var bgSelect = document.getElementById('bgSelect');
+      var bgStatus = document.getElementById('bgStatus');
+      var resumeBar = document.getElementById('resumeBar');
+      var resumeTitle = document.getElementById('resumeTitle');
+      var resumeMeta = document.getElementById('resumeMeta');
+      var resumeLink = document.getElementById('resumeLink');
+      var clearResumeBtn = document.getElementById('clearResumeBtn');
       var searchInput = document.getElementById('searchInput');
       var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
       var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
       var sections = Array.prototype.slice.call(document.querySelectorAll('.category-section'));
+      var doneButtons = Array.prototype.slice.call(document.querySelectorAll('.done-btn'));
+      var progressSummary = document.getElementById('progressSummary');
       var resultCount = document.getElementById('resultCount');
       var emptyState = document.getElementById('emptyState');
       var resetFilterBtn = document.getElementById('resetFilterBtn');
+      var mainEl = document.querySelector('main');
 
       var activeFilter = 'all';
+      var bgRequestToken = 0;
 
-      var SUN_ICON = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
-      var MOON_ICON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      var systemLightMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
 
       function safeGet(key) {
         try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -920,31 +1423,189 @@
         try { localStorage.setItem(key, val); } catch (e) {}
       }
 
-      function applyTheme(theme) {
-        var next = theme === 'light' ? 'light' : 'dark';
-        htmlEl.setAttribute('data-theme', next);
-        safeSet('ruang_irgi_theme', next);
+      function safeRemove(key) {
+        try { localStorage.removeItem(key); } catch (e) {}
+      }
 
-        if (next === 'light') {
-          themeLabel.textContent = 'Mode Gelap';
-          themeIcon.innerHTML = MOON_ICON;
-          themeToggle.setAttribute('aria-pressed', 'true');
-          if (metaThemeColor) metaThemeColor.setAttribute('content', '#e9f4ec');
+      function getSavedTheme() {
+        var raw = safeGet(KEYS.theme);
+        if (raw === 'dark') return 'cyber-dark';
+        if (raw === 'light') return 'cyber-light';
+        return VALID_THEMES.indexOf(raw) !== -1 ? raw : null;
+      }
+
+      function getSystemTheme() {
+        return (systemLightMq && systemLightMq.matches) ? 'cyber-light' : 'cyber-dark';
+      }
+
+      function updateThemeChips(activeChoice) {
+        themeChips.forEach(function (chip) {
+          var isSelected = chip.getAttribute('data-theme-choice') === activeChoice;
+          chip.classList.toggle('active', isSelected);
+          chip.setAttribute('aria-pressed', String(isSelected));
+        });
+      }
+
+      function applyTheme(choice, shouldPersist) {
+        var effectiveTheme;
+        var chipState;
+
+        if (choice === 'auto') {
+          effectiveTheme = getSystemTheme();
+          chipState = 'auto';
+          if (shouldPersist) safeRemove(KEYS.theme);
         } else {
-          themeLabel.textContent = 'Mode Terang';
-          themeIcon.innerHTML = SUN_ICON;
-          themeToggle.setAttribute('aria-pressed', 'false');
-          if (metaThemeColor) metaThemeColor.setAttribute('content', '#07110b');
+          effectiveTheme = VALID_THEMES.indexOf(choice) !== -1 ? choice : getSystemTheme();
+          chipState = effectiveTheme;
+          if (shouldPersist) safeSet(KEYS.theme, effectiveTheme);
         }
+
+        htmlEl.setAttribute('data-theme', effectiveTheme);
+        if (metaThemeColor && META_COLORS[effectiveTheme]) {
+          metaThemeColor.setAttribute('content', META_COLORS[effectiveTheme]);
+        }
+        updateThemeChips(chipState);
       }
 
       function applyBg(bgVal) {
         var valid = (bgVal === '1' || bgVal === '2') ? bgVal : 'polos';
+        var token = ++bgRequestToken;
+
         bodyEl.setAttribute('data-bg', valid);
+        bodyEl.removeAttribute('data-bg-failed');
         bgSelect.value = valid;
-        safeSet('ruang_irgi_bg', valid);
+        bgStatus.hidden = true;
+        bgStatus.textContent = '';
+        safeSet(KEYS.bg, valid);
+
+        if (valid === 'polos') return;
+
+        var testImg = new Image();
+        testImg.onerror = function () {
+          if (token !== bgRequestToken) return;
+          bodyEl.setAttribute('data-bg-failed', 'true');
+          bgStatus.textContent = 'Gambar gagal dimuat, memakai latar tema.';
+          bgStatus.hidden = false;
+        };
+        testImg.src = BG_URLS[valid];
       }
 
+      /* Fallback thumbnail apabila gambar gagal dimuat sebelum JS selesai dieksekusi */
+      function verifyImages() {
+        var imgs = document.querySelectorAll('img[data-fallback-img]');
+        Array.prototype.forEach.call(imgs, function (img) {
+          if (img.complete && img.naturalWidth === 0) {
+            img.hidden = true;
+            if (img.nextElementSibling) img.nextElementSibling.removeAttribute('hidden');
+          }
+        });
+      }
+
+      /* Progres [✓] di localStorage */
+      function loadDoneSet() {
+        try {
+          var parsed = JSON.parse(safeGet(KEYS.done) || '[]');
+          return Array.isArray(parsed) ? parsed.filter(function (v) { return typeof v === 'string'; }) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveDoneSet(list) {
+        safeSet(KEYS.done, JSON.stringify(list));
+      }
+
+      function renderProgress() {
+        var doneList = loadDoneSet();
+        var doneCount = 0;
+
+        doneButtons.forEach(function (btn) {
+          var id = btn.getAttribute('data-done-toggle');
+          var isDone = doneList.indexOf(id) !== -1;
+          var iconEl = btn.querySelector('.done-icon');
+          var textEl = btn.querySelector('.done-text');
+          var cardEl = btn.closest('.card');
+
+          btn.classList.toggle('is-done', isDone);
+          btn.setAttribute('aria-pressed', String(isDone));
+          if (iconEl) iconEl.textContent = isDone ? '[✓]' : '[ ]';
+          if (textEl) textEl.textContent = isDone ? 'Selesai' : 'Tandai';
+          if (cardEl) cardEl.classList.toggle('is-done', isDone);
+          if (isDone) doneCount++;
+        });
+
+        if (doneButtons.length === 0) {
+          progressSummary.hidden = true;
+        } else {
+          progressSummary.hidden = false;
+          progressSummary.textContent = 'Progres: ' + doneCount + '/' + doneButtons.length + ' selesai';
+        }
+      }
+
+      /* Riwayat Terakhir Dibuka di localStorage */
+      function formatTime(ts) {
+        if (!ts || isNaN(ts)) return '';
+        var d = new Date(ts);
+        var now = new Date();
+        var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+        var jam = pad(d.getHours()) + ':' + pad(d.getMinutes());
+
+        var sameDay = d.getFullYear() === now.getFullYear() &&
+          d.getMonth() === now.getMonth() &&
+          d.getDate() === now.getDate();
+        if (sameDay) return 'Hari ini, ' + jam;
+
+        var yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+        var isYesterday = d.getFullYear() === yesterday.getFullYear() &&
+          d.getMonth() === yesterday.getMonth() &&
+          d.getDate() === yesterday.getDate();
+        if (isYesterday) return 'Kemarin, ' + jam;
+
+        return d.getDate() + ' ' + BULAN[d.getMonth()] + ' ' + d.getFullYear() + ', ' + jam;
+      }
+
+      function findCardById(id) {
+        for (var i = 0; i < cards.length; i++) {
+          if (cards[i].getAttribute('data-id') === id) return cards[i];
+        }
+        return null;
+      }
+
+      function saveLastOpened(id) {
+        if (!id) return;
+        safeSet(KEYS.lastOpened, JSON.stringify({ id: id, ts: Date.now() }));
+      }
+
+      function renderResumeBar() {
+        var raw = safeGet(KEYS.lastOpened);
+        if (!raw) {
+          resumeBar.hidden = true;
+          return;
+        }
+        var data = null;
+        try { data = JSON.parse(raw); } catch (e) { data = null; }
+        if (!data || !data.id) {
+          resumeBar.hidden = true;
+          return;
+        }
+
+        var card = findCardById(data.id);
+        var href = card ? card.getAttribute('data-href') : '';
+        if (!card || !href) {
+          resumeBar.hidden = true;
+          return;
+        }
+
+        resumeTitle.textContent = card.getAttribute('data-title') || data.id;
+        var catLabel = card.getAttribute('data-cat-label') || '';
+        var timeText = formatTime(data.ts);
+        resumeMeta.textContent = timeText ? (catLabel + ' • ' + timeText) : catLabel;
+        resumeLink.setAttribute('href', href);
+        resumeLink.setAttribute('data-resume-id', data.id);
+        resumeBar.hidden = false;
+      }
+
+      /* Pencarian & Filter */
       function applyFilters() {
         var query = searchInput.value.trim().toLowerCase();
         var totalVisible = 0;
@@ -971,19 +1632,71 @@
         emptyState.hidden = (totalVisible !== 0);
       }
 
-      // Inisialisasi status awal
-      applyTheme(htmlEl.getAttribute('data-theme') || 'dark');
-      applyBg(safeGet('ruang_irgi_bg') || 'polos');
+      /* Inisialisasi awal (tidak menyimpan tema ke localStorage sebelum pengguna memilih) */
+      var savedTheme = getSavedTheme();
+      applyTheme(savedTheme || 'auto', false);
+      applyBg(safeGet(KEYS.bg) || 'polos');
+      verifyImages();
+      renderProgress();
+      renderResumeBar();
       applyFilters();
 
-      // Event listeners
-      themeToggle.addEventListener('click', function () {
-        var current = htmlEl.getAttribute('data-theme');
-        applyTheme(current === 'dark' ? 'light' : 'dark');
+      /* Ikuti perubahan tema perangkat hanya jika pengguna masih mode Auto */
+      if (systemLightMq) {
+        var handleSystemChange = function () {
+          if (!getSavedTheme()) applyTheme('auto', false);
+        };
+        if (typeof systemLightMq.addEventListener === 'function') {
+          systemLightMq.addEventListener('change', handleSystemChange);
+        } else if (typeof systemLightMq.addListener === 'function') {
+          systemLightMq.addListener(handleSystemChange);
+        }
+      }
+
+      /* Event Listener */
+      themeChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var choice = chip.getAttribute('data-theme-choice');
+          applyTheme(choice, true);
+        });
       });
 
       bgSelect.addEventListener('change', function () {
         applyBg(bgSelect.value);
+      });
+
+      mainEl.addEventListener('click', function (e) {
+        var doneBtn = e.target.closest('.done-btn');
+        if (doneBtn) {
+          var id = doneBtn.getAttribute('data-done-toggle');
+          var list = loadDoneSet();
+          var idx = list.indexOf(id);
+          if (idx === -1) list.push(id);
+          else list.splice(idx, 1);
+          saveDoneSet(list);
+          renderProgress();
+          return;
+        }
+
+        var trackLink = e.target.closest('a[data-track-open]');
+        if (trackLink) {
+          var card = trackLink.closest('.card');
+          var targetId = card ? card.getAttribute('data-id') : trackLink.getAttribute('data-resume-id');
+          if (targetId) {
+            saveLastOpened(targetId);
+            renderResumeBar();
+          }
+        }
+      });
+
+      clearResumeBtn.addEventListener('click', function () {
+        safeRemove(KEYS.lastOpened);
+        renderResumeBar();
+      });
+
+      window.addEventListener('pageshow', function () {
+        renderProgress();
+        renderResumeBar();
       });
 
       searchInput.addEventListener('input', applyFilters);
