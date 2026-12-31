@@ -1,90 +1,1024 @@
-<html>
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="title" content="ruang irgi">
-	<meta name="description" content="ruang-irgi, ruang irgi, kalkulator irgi">
-	<meta name="robots" content="index, follow">
-	<title>Ruang Irgi</title>
-<script>
-	function ubahBg(){
-		let bg = document.getElementById('jenis').value;
-		if (bg == 2) document.getElementById('body1').style.backgroundImage = "url('https://ruang-irgi.github.io/g4.jpg')";
-		else if (bg == 1) document.getElementById('body1').style.backgroundImage = "url('https://ruang-irgi.github.io/g1.png')";
-	}
-</script>
-<style>
-	a.fitur:link, a.fitur:visited {
-		color: rgb(10,230,100);
-		text-decoration: none;
-	}
-	a.fitur:hover, a.fitur:active {
-		background-color: white;
-	}
-	a.gambar:link, a.gambar:visited {
-		opacity: 0.1;
-	}
-	a.gambar:hover, a.gambar:active {
-		opacity: 1;
-	}
-	body {
-		background-image: url('https://ruang-irgi.github.io/g1.png');
-		background-size: auto 100%;
-		background-attachment: fixed;
-	}
-	footer {
-		background-color: rgba(250,10,10,0.3);
-		padding-bottom: 15px;
-		text-align: center;
-		position: sticky;
-		bottom: 0;
-		width: 100%;
-	}
-	img {
-		width: 90%;
-		opacity: 1;
-	}
-	td {
-		text-align: center;
-	}
-	#span1 {
-		border-radius: 10px;
-		color: rgb(10,230,100);
-		font-size: 130%;
-		padding-left: 5px;
-		padding-right: 5px;
-	}
-	#jenis {
-		background-color: rgba(10,230,100,0.8);
-		border: none;
-		border-radius: 10px;
-	}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="title" content="Ruang Irgi">
+  <meta name="description" content="ruang-irgi, ruang irgi, kalkulator irgi, quote acak, tabel cayley, latihan skd tiu figural">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07110b" id="metaThemeColor">
+  <title>Ruang Irgi</title>
+
+  <!-- Terapkan tema tersimpan sebelum halaman dirender agar tidak berkedip -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('ruang_irgi_theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+          var meta = document.getElementById('metaThemeColor');
+          if (meta) meta.setAttribute('content', savedTheme === 'light' ? '#e9f4ec' : '#07110b');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    :root,
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg-base: #07110b;
+      --bg-grid: rgba(10, 230, 100, 0.075);
+      --bg-overlay: rgba(5, 14, 9, 0.80);
+      --surface: rgba(10, 26, 16, 0.92);
+      --surface-hover: rgba(15, 38, 24, 0.98);
+      --surface-alt: #0b1f13;
+      --border: #1e5934;
+      --border-bright: #0ae664;
+      --accent: #0ae664;
+      --accent-dim: rgba(10, 230, 100, 0.14);
+      --accent-text: #041209;
+      --highlight-warn: #ffe047;
+      --highlight-warn-bg: rgba(255, 224, 71, 0.14);
+      --text-primary: #dcffe8;
+      --text-secondary: #86cfa2;
+      --text-muted: #589972;
+      --shadow-hard: 4px 4px 0 rgba(10, 230, 100, 0.25);
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, 'Courier New', monospace;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg-base: #e9f4ec;
+      --bg-grid: rgba(6, 125, 57, 0.11);
+      --bg-overlay: rgba(233, 244, 236, 0.85);
+      --surface: rgba(246, 252, 248, 0.95);
+      --surface-hover: #ffffff;
+      --surface-alt: #dff0e4;
+      --border: #76af88;
+      --border-bright: #067d39;
+      --accent: #067d39;
+      --accent-dim: rgba(6, 125, 57, 0.12);
+      --accent-text: #f3fff7;
+      --highlight-warn: #8a5600;
+      --highlight-warn-bg: rgba(179, 114, 0, 0.12);
+      --text-primary: #092113;
+      --text-secondary: #225438;
+      --text-muted: #457359;
+      --shadow-hard: 4px 4px 0 rgba(6, 125, 57, 0.22);
+      --shadow-card: 0 3px 12px rgba(6, 56, 26, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Layer background terpisah agar halus di HP (pengganti background-attachment: fixed) */
+    .bg-layer,
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .bg-layer {
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .bg-overlay {
+      background-color: var(--bg-overlay);
+      opacity: 0;
+      transition: opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    body[data-bg="1"] .bg-layer {
+      background-image: url('https://ruang-irgi.github.io/g1.png');
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    body[data-bg="2"] .bg-layer {
+      background-image: url('https://ruang-irgi.github.io/g4.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    body[data-bg="1"] .bg-overlay,
+    body[data-bg="2"] .bg-overlay {
+      opacity: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Aksesibilitas */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Header & Toolbar */
+    .site-header {
+      padding: 24px 0 16px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      min-width: 220px;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      background-color: var(--accent-dim);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 8px;
+      margin-bottom: 8px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+    }
+
+    .brand h1 .prompt {
+      opacity: 0.75;
+      margin-right: 6px;
+    }
+
+    .brand p {
+      margin: 6px 0 0;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 520px;
+    }
+
+    .controls-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .control-btn,
+    .bg-select {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .control-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .control-btn:hover,
+    .bg-select:hover {
+      border-color: var(--border-bright);
+      background-color: var(--accent-dim);
+    }
+
+    .control-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .bg-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 22px 0 40px;
+    }
+
+    /* Search & Filter */
+    .filter-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px;
+      margin-bottom: 26px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--surface);
+      box-shadow: var(--shadow-card);
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-prefix {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px 8px 30px;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--surface-alt);
+      color: var(--text-primary);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--border-bright);
+    }
+
+    .result-count {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-bright);
+      color: var(--text-primary);
+      background-color: var(--accent-dim);
+    }
+
+    .filter-btn.active {
+      border-color: var(--accent);
+      background-color: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    /* Sections & Card Grid */
+    .category-section {
+      margin-bottom: 30px;
+    }
+
+    .category-section:last-of-type {
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .section-title .slash {
+      opacity: 0.65;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--surface);
+      color: var(--text-primary);
+      text-decoration: none;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    a.card:hover {
+      transform: translate(-2px, -2px);
+      border-color: var(--border-bright);
+      background-color: var(--surface-hover);
+      box-shadow: var(--shadow-hard);
+    }
+
+    .card-soon {
+      border-style: dashed;
+      opacity: 0.88;
+    }
+
+    .card-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      background-color: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 1;
+      transition: transform 0.2s ease;
+    }
+
+    a.card:hover .card-thumb img {
+      transform: scale(1.03);
+    }
+
+    .card-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid currentColor;
+    }
+
+    .badge-new {
+      background-color: var(--highlight-warn-bg);
+      color: var(--highlight-warn);
+      backdrop-filter: blur(2px);
+    }
+
+    .badge-soon {
+      background-color: var(--surface);
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 14px 16px 16px;
+    }
+
+    .card-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-family: var(--font-mono);
+      font-size: 1.12rem;
+      color: var(--text-primary);
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .card-action {
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-soon .card-action {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      padding: 36px 20px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      background-color: var(--surface);
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    .footer-author {
+      margin: 0 0 10px;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--highlight-warn);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-link {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--surface-alt);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .footer-link:hover {
+      border-color: var(--border-bright);
+      background-color: var(--accent-dim);
+    }
+
+    .footer-copy {
+      margin: 12px 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 540px) {
+      .container {
+        padding: 0 14px;
+      }
+
+      .site-header {
+        padding: 18px 0 14px;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bg-wrap {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .bg-select {
+        flex: 1;
+      }
+
+      .controls-top {
+        width: 100%;
+      }
+
+      .control-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
-<body id='body1'>
-	<h1 style="background-color: rgba(0,0,0,0.35); color: rgb(230,50,100); position: sticky; text-align: center; top: 0;" onclick="alert('2024 penuh tantangan\n2023 tinggal kenangan')">Selamat Datang di<br>Ruang Irgi</h1>
-	<h2 style="color: rgb(10,230,100); margin-bottom: 2px;">Fitur yang tersedia:</h2>
-	<a href="https://ruang-irgi.github.io/cayley.html">Tabel Cayley (Baru!!!)</a>
-	<br>
-	<span id='span1'>Ganti Background: 
-		<select id='jenis' onchange='ubahBg()'>
-			<option value=1>1</option>
-			<option value=2>2</option>
-		</select>
-	</span><br><br>
-	<table>
-		<tr>
-			<td><a class='fitur' href="https://ruang-irgi.github.io/calc_irgi.html" style="font-size: 200%">Kalkulator</a></td>
-			<td><a class='fitur' href="https://ruang-irgi.github.io/quotes_irgi.html" style="font-size: 200%">Quote Acak</a></td>
-		</tr><tr>
-			<td><a class='gambar' href="https://ruang-irgi.github.io/calc_irgi.html"><img src='https://ruang-irgi.github.io/g2.jpg'></a></td>
-			<td><a class='gambar' href="https://ruang-irgi.github.io/quotes_irgi.html"><img src='https://ruang-irgi.github.io/g3.jpg'></a></td>
-		</tr>
-	</table>
-	<footer>
-		<h2 style="color: yellow; margin-bottom: 5px;">Author: Irgian Saputra</h2>
-		<a class="fitur" href="https://wa.me/6282284965036">WhatsApp</a><br>
-		<a class="fitur" href="https://github.com/ruang-irgi">Github</a>
-	</footer>
+<body data-bg="polos">
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-tag">ruang-irgi.github.io</span>
+          <h1><span class="prompt">&gt;</span>Ruang Irgi</h1>
+          <p>Kumpulan alat bantu sederhana, catatan matematika, dan latihan SKD TIU Figural.</p>
+        </div>
+
+        <div class="controls-top">
+          <button type="button" class="control-btn" id="themeToggle" aria-pressed="false" aria-label="Ganti tema terang atau gelap">
+            <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span id="themeLabel">Mode Terang</span>
+          </button>
+
+          <label class="bg-wrap" for="bgSelect">
+            <span>BG:</span>
+            <select id="bgSelect" class="bg-select">
+              <option value="polos">Polos (Grid)</option>
+              <option value="1">Gambar 1</option>
+              <option value="2">Gambar 2</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- Panel Pencarian & Filter Kategori -->
+      <section class="filter-panel" aria-label="Pencarian dan filter konten">
+        <div class="search-row">
+          <div class="search-box">
+            <label for="searchInput" class="sr-only">Cari fitur atau latihan</label>
+            <span class="search-prefix" aria-hidden="true">&gt;</span>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Cari kalkulator, cayley, figural..."
+              autocomplete="off"
+            >
+          </div>
+          <span class="result-count" id="resultCount">Menampilkan 6 dari 6 item</span>
+        </div>
+
+        <div class="filter-bar" id="filterBar" role="group" aria-label="Filter kategori">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Semua</button>
+          <button type="button" class="filter-btn" data-filter="alat" aria-pressed="false">Alat &amp; Utilitas</button>
+          <button type="button" class="filter-btn" data-filter="matematika" aria-pressed="false">Matematika</button>
+          <button type="button" class="filter-btn" data-filter="skd" aria-pressed="false">SKD TIU Figural</button>
+        </div>
+      </section>
+
+      <!-- Kategori: Alat & Utilitas -->
+      <section class="category-section" data-section="alat">
+        <h2 class="section-title"><span class="slash">//</span> Alat &amp; Utilitas</h2>
+        <div class="card-grid">
+          <a href="https://ruang-irgi.github.io/calc_irgi.html" class="card" data-category="alat" data-keywords="kalkulator hitung matematika alat">
+            <div class="card-thumb">
+              <img src="https://ruang-irgi.github.io/g2.jpg" alt="Pratinjau Kalkulator" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="card-meta">Alat &amp; Utilitas</span>
+              <h3 class="card-title">Kalkulator</h3>
+              <p class="card-desc">Alat hitung cepat berbasis web untuk kebutuhan perhitungan sehari-hari.</p>
+              <span class="card-action">Buka &rarr;</span>
+            </div>
+          </a>
+
+          <a href="https://ruang-irgi.github.io/quotes_irgi.html" class="card" data-category="alat" data-keywords="quote acak kutipan random motivasi">
+            <div class="card-thumb">
+              <img src="https://ruang-irgi.github.io/g3.jpg" alt="Pratinjau Quote Acak" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="card-meta">Alat &amp; Utilitas</span>
+              <h3 class="card-title">Quote Acak</h3>
+              <p class="card-desc">Generator kutipan acak yang bisa dibuka kapan saja saat butuh bacaan singkat.</p>
+              <span class="card-action">Buka &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Kategori: Matematika -->
+      <section class="category-section" data-section="matematika">
+        <h2 class="section-title"><span class="slash">//</span> Matematika</h2>
+        <div class="card-grid">
+          <a href="https://ruang-irgi.github.io/cayley.html" class="card" data-category="matematika" data-keywords="tabel cayley aljabar abstrak grup operasi">
+            <div class="card-thumb">
+              <span class="badge badge-new">BARU</span>
+              <svg viewBox="0 0 320 200" aria-hidden="true">
+                <rect width="320" height="200" fill="var(--surface-alt)"></rect>
+                <g transform="translate(80, 20)" font-family="monospace" font-size="16" text-anchor="middle" dominant-baseline="central">
+                  <rect x="0" y="0" width="160" height="160" fill="none" stroke="var(--accent)" stroke-width="2"></rect>
+                  <line x1="40" y1="0" x2="40" y2="160" stroke="var(--border)" stroke-width="1.5"></line>
+                  <line x1="80" y1="0" x2="80" y2="160" stroke="var(--border)" stroke-width="1"></line>
+                  <line x1="120" y1="0" x2="120" y2="160" stroke="var(--border)" stroke-width="1"></line>
+                  <line x1="0" y1="40" x2="160" y2="40" stroke="var(--border)" stroke-width="1.5"></line>
+                  <line x1="0" y1="80" x2="160" y2="80" stroke="var(--border)" stroke-width="1"></line>
+                  <line x1="0" y1="120" x2="160" y2="120" stroke="var(--border)" stroke-width="1"></line>
+                  <rect x="0" y="0" width="40" height="40" fill="var(--accent-dim)"></rect>
+                  <text x="20" y="20" fill="var(--accent)" font-weight="700">*</text>
+                  <text x="60" y="20" fill="var(--accent)" font-weight="700">e</text>
+                  <text x="100" y="20" fill="var(--accent)" font-weight="700">a</text>
+                  <text x="140" y="20" fill="var(--accent)" font-weight="700">b</text>
+                  <text x="20" y="60" fill="var(--accent)" font-weight="700">e</text>
+                  <text x="60" y="60" fill="var(--text-primary)">e</text>
+                  <text x="100" y="60" fill="var(--text-primary)">a</text>
+                  <text x="140" y="60" fill="var(--text-primary)">b</text>
+                  <text x="20" y="100" fill="var(--accent)" font-weight="700">a</text>
+                  <text x="60" y="100" fill="var(--text-primary)">a</text>
+                  <text x="100" y="100" fill="var(--text-primary)">b</text>
+                  <text x="140" y="100" fill="var(--text-primary)">e</text>
+                  <text x="20" y="140" fill="var(--accent)" font-weight="700">b</text>
+                  <text x="60" y="140" fill="var(--text-primary)">b</text>
+                  <text x="100" y="140" fill="var(--text-primary)">e</text>
+                  <text x="140" y="140" fill="var(--text-primary)">a</text>
+                </g>
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="card-meta">Matematika</span>
+              <h3 class="card-title">Tabel Cayley</h3>
+              <p class="card-desc">Bantu menyusun dan memeriksa tabel operasi biner pada struktur aljabar/grup.</p>
+              <span class="card-action">Buka &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Kategori: Latihan SKD TIU Figural -->
+      <section class="category-section" data-section="skd">
+        <h2 class="section-title"><span class="slash">//</span> Latihan SKD — TIU Figural</h2>
+        <div class="card-grid">
+          <!--
+            CARA MENGAKTIFKAN KARTU:
+            Setelah file HTML diunggah ke repo, ubah <article class="card card-soon" ...>
+            menjadi <a href="https://ruang-irgi.github.io/nama_file.html" class="card" ...>,
+            hapus <span class="badge badge-soon">SEGERA</span>, dan ganti "Belum diunggah" menjadi "Mulai Latihan &rarr;".
+          -->
+          <article class="card card-soon" data-category="skd" data-keywords="skd cpns tiu figural deret rotasi serial latihan 1">
+            <div class="card-thumb">
+              <span class="badge badge-soon">SEGERA</span>
+              <svg viewBox="0 0 320 200" aria-hidden="true">
+                <rect width="320" height="200" fill="var(--surface-alt)"></rect>
+                <g transform="translate(24, 66)">
+                  <rect x="0" y="0" width="56" height="56" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>
+                  <path d="M28 12v28M18 22l10-10 10 10" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                  <rect x="72" y="0" width="56" height="56" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>
+                  <path d="M84 28h28M102 18l10 10-10 10" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                  <rect x="144" y="0" width="56" height="56" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>
+                  <path d="M172 16v28M162 34l10 10 10-10" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                  <rect x="216" y="0" width="56" height="56" rx="6" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"></rect>
+                  <text x="244" y="34" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle" fill="var(--accent)">?</text>
+                </g>
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="card-meta">SKD TIU Figural</span>
+              <h3 class="card-title">Latihan Figural 01</h3>
+              <p class="card-desc">Slot siap pakai untuk file HTML latihan serial dan pola rotasi gambar.</p>
+              <span class="card-action">Belum diunggah</span>
+            </div>
+          </article>
+
+          <article class="card card-soon" data-category="skd" data-keywords="skd cpns tiu figural analogi perbandingan latihan 2">
+            <div class="card-thumb">
+              <span class="badge badge-soon">SEGERA</span>
+              <svg viewBox="0 0 320 200" aria-hidden="true">
+                <rect width="320" height="200" fill="var(--surface-alt)"></rect>
+                <g transform="translate(28, 66)">
+                  <rect x="0" y="0" width="52" height="52" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>
+                  <circle cx="26" cy="26" r="13" fill="none" stroke="var(--accent)" stroke-width="2.5"></circle>
+
+                  <line x1="60" y1="26" x2="72" y2="26" stroke="var(--text-muted)" stroke-width="2"></line>
+
+                  <rect x="80" y="0" width="52" height="52" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>
+                  <circle cx="106" cy="26" r="13" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"></circle>
+
+                  <text x="148" y="33" font-family="monospace" font-size="20" text-anchor="middle" fill="var(--text-muted)">:</text>
+
+                  <rect x="164" y="0" width="52" height="52" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>
+                  <polygon points="190,12 204,38 176,38" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"></polygon>
+
+                  <rect x="224" y="0" width="44" height="52" rx="6" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"></rect>
+                  <text x="246" y="34" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle" fill="var(--accent)">?</text>
+                </g>
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="card-meta">SKD TIU Figural</span>
+              <h3 class="card-title">Latihan Figural 02</h3>
+              <p class="card-desc">Slot siap pakai untuk file HTML latihan analogi gambar dan perubahan bentuk.</p>
+              <span class="card-action">Belum diunggah</span>
+            </div>
+          </article>
+
+          <article class="card card-soon" data-category="skd" data-keywords="skd cpns tiu figural matriks ketidaksamaan latihan 3">
+            <div class="card-thumb">
+              <span class="badge badge-soon">SEGERA</span>
+              <svg viewBox="0 0 320 200" aria-hidden="true">
+                <rect width="320" height="200" fill="var(--surface-alt)"></rect>
+                <g transform="translate(88, 28)">
+                  <rect x="0" y="0" width="144" height="144" rx="6" fill="none" stroke="var(--border)" stroke-width="2"></rect>
+                  <line x1="48" y1="0" x2="48" y2="144" stroke="var(--border)" stroke-width="1.5"></line>
+                  <line x1="96" y1="0" x2="96" y2="144" stroke="var(--border)" stroke-width="1.5"></line>
+                  <line x1="0" y1="48" x2="144" y2="48" stroke="var(--border)" stroke-width="1.5"></line>
+                  <line x1="0" y1="96" x2="144" y2="96" stroke="var(--border)" stroke-width="1.5"></line>
+
+                  <circle cx="24" cy="24" r="10" fill="none" stroke="var(--accent)" stroke-width="2"></circle>
+                  <rect x="62" y="14" width="20" height="20" fill="none" stroke="var(--accent)" stroke-width="2"></rect>
+                  <polygon points="120,13 131,34 109,34" fill="none" stroke="var(--accent)" stroke-width="2"></polygon>
+
+                  <rect x="14" y="62" width="20" height="20" fill="none" stroke="var(--accent)" stroke-width="2"></rect>
+                  <polygon points="72,61 83,82 61,82" fill="none" stroke="var(--accent)" stroke-width="2"></polygon>
+                  <circle cx="120" cy="72" r="10" fill="none" stroke="var(--accent)" stroke-width="2"></circle>
+
+                  <polygon points="24,109 35,130 13,130" fill="none" stroke="var(--accent)" stroke-width="2"></polygon>
+                  <circle cx="72" cy="120" r="10" fill="none" stroke="var(--accent)" stroke-width="2"></circle>
+                  <rect x="97" y="97" width="46" height="46" fill="var(--accent-dim)"></rect>
+                  <text x="120" y="128" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle" fill="var(--accent)">?</text>
+                </g>
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="card-meta">SKD TIU Figural</span>
+              <h3 class="card-title">Latihan Figural 03</h3>
+              <p class="card-desc">Slot siap pakai untuk file HTML latihan matriks atau ketidaksamaan gambar.</p>
+              <span class="card-action">Belum diunggah</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Pesan Kosong Saat Pencarian Tidak Ditemukan -->
+      <div class="empty-state" id="emptyState" hidden>
+        <p>[ ! ] Tidak ada item yang cocok dengan pencarianmu.</p>
+        <button type="button" class="control-btn" id="resetFilterBtn">Reset Pencarian &amp; Filter</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-author">Author: Irgian Saputra</p>
+      <div class="footer-links">
+        <a class="footer-link" href="https://wa.me/6282284965036" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="footer-link" href="https://github.com/ruang-irgi" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Ruang Irgi</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var htmlEl = document.documentElement;
+      var bodyEl = document.body;
+      var themeToggle = document.getElementById('themeToggle');
+      var themeIcon = document.getElementById('themeIcon');
+      var themeLabel = document.getElementById('themeLabel');
+      var metaThemeColor = document.getElementById('metaThemeColor');
+      var bgSelect = document.getElementById('bgSelect');
+      var searchInput = document.getElementById('searchInput');
+      var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+      var sections = Array.prototype.slice.call(document.querySelectorAll('.category-section'));
+      var resultCount = document.getElementById('resultCount');
+      var emptyState = document.getElementById('emptyState');
+      var resetFilterBtn = document.getElementById('resetFilterBtn');
+
+      var activeFilter = 'all';
+
+      var SUN_ICON = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+      var MOON_ICON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+      function safeGet(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      }
+
+      function safeSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+      }
+
+      function applyTheme(theme) {
+        var next = theme === 'light' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-theme', next);
+        safeSet('ruang_irgi_theme', next);
+
+        if (next === 'light') {
+          themeLabel.textContent = 'Mode Gelap';
+          themeIcon.innerHTML = MOON_ICON;
+          themeToggle.setAttribute('aria-pressed', 'true');
+          if (metaThemeColor) metaThemeColor.setAttribute('content', '#e9f4ec');
+        } else {
+          themeLabel.textContent = 'Mode Terang';
+          themeIcon.innerHTML = SUN_ICON;
+          themeToggle.setAttribute('aria-pressed', 'false');
+          if (metaThemeColor) metaThemeColor.setAttribute('content', '#07110b');
+        }
+      }
+
+      function applyBg(bgVal) {
+        var valid = (bgVal === '1' || bgVal === '2') ? bgVal : 'polos';
+        bodyEl.setAttribute('data-bg', valid);
+        bgSelect.value = valid;
+        safeSet('ruang_irgi_bg', valid);
+      }
+
+      function applyFilters() {
+        var query = searchInput.value.trim().toLowerCase();
+        var totalVisible = 0;
+
+        cards.forEach(function (card) {
+          var category = card.getAttribute('data-category') || '';
+          var keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+          var text = (card.textContent || '').toLowerCase();
+
+          var matchCategory = (activeFilter === 'all') || (category === activeFilter);
+          var matchQuery = !query || text.indexOf(query) !== -1 || keywords.indexOf(query) !== -1;
+          var visible = matchCategory && matchQuery;
+
+          card.hidden = !visible;
+          if (visible) totalVisible++;
+        });
+
+        sections.forEach(function (section) {
+          var visibleInSection = section.querySelectorAll('.card:not([hidden])').length;
+          section.hidden = (visibleInSection === 0);
+        });
+
+        resultCount.textContent = 'Menampilkan ' + totalVisible + ' dari ' + cards.length + ' item';
+        emptyState.hidden = (totalVisible !== 0);
+      }
+
+      // Inisialisasi status awal
+      applyTheme(htmlEl.getAttribute('data-theme') || 'dark');
+      applyBg(safeGet('ruang_irgi_bg') || 'polos');
+      applyFilters();
+
+      // Event listeners
+      themeToggle.addEventListener('click', function () {
+        var current = htmlEl.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      bgSelect.addEventListener('change', function () {
+        applyBg(bgSelect.value);
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && searchInput.value) {
+          searchInput.value = '';
+          applyFilters();
+        }
+      });
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          filterBtns.forEach(function (b) {
+            var isActive = (b === btn);
+            b.classList.toggle('active', isActive);
+            b.setAttribute('aria-pressed', String(isActive));
+          });
+          applyFilters();
+        });
+      });
+
+      resetFilterBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        activeFilter = 'all';
+        filterBtns.forEach(function (b) {
+          var isAll = b.getAttribute('data-filter') === 'all';
+          b.classList.toggle('active', isAll);
+          b.setAttribute('aria-pressed', String(isAll));
+        });
+        applyFilters();
+        searchInput.focus();
+      });
+    })();
+  </script>
 </body>
 </html>
