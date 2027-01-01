@@ -4819,6 +4819,8 @@
     //  APPLICATION STATE
     // =========================================================================
 
+    const STORAGE_KEY = 'tiu_figural_cpns_progress_v1';
+
     let state = {
       pack: 'paket5',         // 'paket1' | 'paket2' | 'paket3' | 'paket4' | 'paket5' | 'all' (default langsung Paket 5 baru!)
       mode: 'latihan',        // 'latihan' | 'ujian'
@@ -4829,6 +4831,58 @@
       hintShown: Array(QUESTIONS.length).fill(false),
       finishedPacks: { paket1: false, paket2: false, paket3: false, paket4: false, paket5: false, all: false },
     };
+
+    /** Simpan progres & titik terakhir ke localStorage */
+    function saveProgress() {
+      try {
+        const payload = {
+          pack: state.pack,
+          mode: state.mode,
+          filter: state.filter,
+          currentIndex: state.currentIndex,
+          answers: state.answers,
+          flagged: state.flagged,
+          hintShown: state.hintShown,
+          finishedPacks: state.finishedPacks,
+          savedAt: Date.now(),
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        // Abaikan jika penyimpanan lokal penuh atau diblokir oleh browser
+      }
+    }
+
+    /** Muat progres tersimpan dari localStorage (mengembalikan true jika berhasil) */
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        if (!data || typeof data !== 'object') return false;
+
+        if (typeof data.pack === 'string' && PACK_META[data.pack]) state.pack = data.pack;
+        if (data.mode === 'latihan' || data.mode === 'ujian') state.mode = data.mode;
+        if (typeof data.filter === 'string' && CATEGORY_META[data.filter]) state.filter = data.filter;
+        if (Number.isInteger(data.currentIndex) && data.currentIndex >= 0 && data.currentIndex < QUESTIONS.length) {
+          state.currentIndex = data.currentIndex;
+        }
+        if (Array.isArray(data.answers) && data.answers.length === QUESTIONS.length) {
+          state.answers = data.answers;
+        }
+        if (Array.isArray(data.flagged) && data.flagged.length === QUESTIONS.length) {
+          state.flagged = data.flagged;
+        }
+        if (Array.isArray(data.hintShown) && data.hintShown.length === QUESTIONS.length) {
+          state.hintShown = data.hintShown;
+        }
+        if (data.finishedPacks && typeof data.finishedPacks === 'object') {
+          state.finishedPacks = { ...state.finishedPacks, ...data.finishedPacks };
+        }
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
 
     const PACK_META = {
       paket1: { label: 'Paket 1', count: 20 },
@@ -5247,29 +5301,34 @@
     function selectOption(optionIdx) {
       if (isPackFinished()) return;
       state.answers[state.currentIndex] = optionIdx;
+      saveProgress();
       renderCurrentQuestion(false);
     }
 
     function clearCurrentAnswer() {
       if (isPackFinished()) return;
       state.answers[state.currentIndex] = null;
+      saveProgress();
       renderCurrentQuestion(false);
     }
 
     function toggleFlag() {
       if (isPackFinished()) return;
       state.flagged[state.currentIndex] = !state.flagged[state.currentIndex];
+      saveProgress();
       renderCurrentQuestion(false);
     }
 
     function toggleHint() {
       state.hintShown[state.currentIndex] = !state.hintShown[state.currentIndex];
+      saveProgress();
       renderCurrentQuestion(false);
     }
 
     function goToQuestion(idx) {
       if (idx < 0 || idx >= QUESTIONS.length) return;
       state.currentIndex = idx;
+      saveProgress();
       renderCurrentQuestion(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -5312,6 +5371,7 @@
       state.filter = 'all';
       const packIndices = getPackIndices();
       state.currentIndex = packIndices[0];
+      saveProgress();
       renderPackBar();
       renderFilterBar();
       syncPackBannerAndButtons();
@@ -5326,12 +5386,14 @@
       if (!indices.includes(state.currentIndex) && indices.length > 0) {
         state.currentIndex = indices[0];
       }
+      saveProgress();
       renderCurrentQuestion(true);
     }
 
     function setMode(newMode) {
       if (state.mode === newMode) return;
       state.mode = newMode;
+      saveProgress();
       renderModeButtons();
       renderCurrentQuestion(false);
       showToast(
@@ -5388,6 +5450,7 @@
     function submitQuiz() {
       closeModal('finishModal');
       state.finishedPacks[state.pack] = true;
+      saveProgress();
 
       syncPackBannerAndButtons();
       renderCurrentQuestion(false);
@@ -5453,6 +5516,7 @@
       state.finishedPacks[state.pack] = false;
       state.filter = 'all';
       state.currentIndex = packIndices[0];
+      saveProgress();
 
       syncPackBannerAndButtons();
       renderPackBar();
@@ -5495,11 +5559,16 @@
 
     // Boot application
     window.addEventListener('DOMContentLoaded', () => {
+      const restored = loadProgress();
       renderPackBar();
       renderFilterBar();
       renderModeButtons();
       syncPackBannerAndButtons();
       renderCurrentQuestion(false);
+      if (restored) {
+        const q = QUESTIONS[state.currentIndex];
+        showToast(`Melanjutkan progres terakhir: Soal #${q.id} (${PACK_META[state.pack].label})`);
+      }
     });
   </script>
 </body>
